@@ -3,621 +3,282 @@
 <html lang="si">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0b211c">
-<title>A/L Study Command Center V7</title>
-<link rel="manifest" href="manifest.json">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#0b1714">
+<title>A/L Study Command Center</title>
 <style>
 :root{
---bg:#081713;--panel:#122820;--panel2:#19392d;
---line:#315447;--green:#48d6a2;--mint:#a0f0ce;
---text:#edf8f2;--muted:#a1b8ad;--blue:#78baff;
---gold:#f0c66d;--pink:#f28bb4;
+--bg:#091310;--panel:#11221c;--panel2:#172c24;
+--line:#294438;--green:#38d49b;--text:#edf8f1;
+--muted:#9bb4a5;--red:#ff7777;--gold:#e9c76b;
 }
 *{box-sizing:border-box}
-body{
-margin:0;min-height:100vh;color:var(--text);
-font-family:system-ui,"Noto Sans Sinhala",Arial,sans-serif;
-background-color:var(--bg);
-background-image:
-radial-gradient(ellipse at 10% 0%,#174334,transparent 38%),
-radial-gradient(ellipse at 100% 90%,#123a31,transparent 38%),
-url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cg fill='none' stroke='%2378b59a' stroke-opacity='.1' stroke-width='1.5'%3E%3Cpath d='M20 25c20-18 40 18 20 32s-40-8-20-32zm100 4h30m-15-15v30M20 125l20-20 20 20-20 20zM110 110c18-12 38 8 26 26s-38-8-26-26z'/%3E%3Ccircle cx='92' cy='145' r='13'/%3E%3C/g%3E%3C/svg%3E");
-background-attachment:fixed
-}
-button,input,select{font:inherit}
+body{margin:0;background:
+radial-gradient(circle at 15% 15%,#16392b55,transparent 30%),
+radial-gradient(circle at 85% 80%,#164b3850,transparent 32%),var(--bg);
+color:var(--text);font-family:Arial,"Noto Sans Sinhala",sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit}
 button{cursor:pointer}
+.app{max-width:850px;margin:auto;padding:14px 13px 90px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:5px 0 18px}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:42px;height:42px;border-radius:14px;background:#1c503c;display:grid;place-items:center;color:var(--green);font-weight:900;font-size:20px}
+.brand h1{font-size:16px;margin:0}
+.brand small{color:var(--muted);font-size:10px}
+.topbtn,.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:11px;padding:10px 13px}
+.btn.primary{background:var(--green);color:#062016;border:0;font-weight:bold}
+.btn.danger{color:#ff9b9b}
+.card{background:linear-gradient(145deg,#142820,#102019);border:1px solid var(--line);border-radius:17px;padding:15px;margin-bottom:13px}
+h2{font-size:18px;margin:5px 0 14px}
+h3{font-size:14px;margin:0 0 10px}
+p,.muted{color:var(--muted);font-size:12px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stat{background:#0d1c16;border:1px solid var(--line);border-radius:13px;padding:13px}
+.stat strong{font-size:23px;color:var(--green);display:block;margin-bottom:4px}
+.stat span{font-size:11px;color:var(--muted)}
+label{display:block;font-size:12px;color:var(--muted);margin:10px 0 5px}
+input,select,textarea{width:100%;background:#091710;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--green)}
+textarea{min-height:75px;resize:vertical}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row>*{flex:1}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#0b1914f5;border-top:1px solid var(--line);display:flex;justify-content:center;gap:3px;padding:7px 3px calc(7px + env(safe-area-inset-bottom));z-index:5}
+.nav button{flex:1;max-width:110px;border:0;background:transparent;color:var(--muted);font-size:10px;padding:8px 2px;border-radius:10px}
+.nav button.active{background:#1c3d2e;color:var(--green)}
+.nav button span{display:block;font-size:18px;margin-bottom:3px}
+.page{display:none}.page.active{display:block}
+.progress{height:8px;background:#263b30;border-radius:20px;overflow:hidden;margin:9px 0}
+.progress i{display:block;height:100%;background:var(--green);border-radius:20px}
+.item{padding:10px 0;border-bottom:1px solid #29443888}
+.item:last-child{border:0}
+.itemline{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.check{width:20px;height:20px;accent-color:var(--green)}
+.small{font-size:11px}
+table{width:100%;border-collapse:collapse;font-size:11px}
+td,th{padding:9px 5px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--muted)}
+canvas{width:100%;height:190px;display:block}
+.empty{text-align:center;padding:22px;color:var(--muted);font-size:12px}
 .hidden{display:none!important}
-input,select{
-width:100%;padding:12px;border-radius:10px;
-background:#0b211b;color:white;border:1px solid var(--line)
-}
-button{
-border:1px solid #3b8067;background:#174634;
-color:var(--mint);padding:10px 14px;border-radius:10px
-}
-button:hover{filter:brightness(1.15)}
-#auth{min-height:100vh;display:grid;place-items:center;padding:18px}
-.auth-card,.card{
-background:rgba(17,39,32,.95);border:1px solid var(--line);
-border-radius:18px;padding:18px
-}
-.auth-card{width:min(500px,100%)}
-.brand{color:var(--green);font-weight:bold;letter-spacing:2px}
-.muted,.small{color:var(--muted);font-size:12px;line-height:1.7}
-.field{margin:13px 0;display:grid;gap:7px}
-.stream-pick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.stream-option{
-background:#102820;border:1px solid var(--line);
-padding:14px;border-radius:13px;cursor:pointer
-}
-.stream-option.active{border-color:var(--green);background:#164333}
-.stream-option b{display:block;margin:5px 0}
-.stream-option small{color:var(--muted)}
-.full{width:100%}
-#app{display:none}
-.sidebar{
-position:fixed;top:0;bottom:0;left:0;width:235px;
-padding:17px;background:#0b211d;
-border-right:1px solid var(--line);z-index:5;overflow:auto
-}
-.logo{padding:10px;border-bottom:1px solid var(--line);margin-bottom:15px}
-.logo strong{color:var(--green);font-size:18px}
-.logo small{display:block;color:var(--muted);font-size:10px}
-.nav{
-display:block;width:100%;text-align:left;margin:4px 0;
-border:0;background:transparent;color:#c8dbd1
-}
-.nav.active,.nav:hover{background:#1b4033;color:var(--mint)}
-.main{margin-left:235px;padding:20px;max-width:1600px}
-.topbar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:20px}
-.topbar h1{margin:0;font-size:23px}
-.page{display:none}
-.page.active{display:block}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.stat{font-size:25px;font-weight:bold;margin:8px 0}
-.section-title{font-size:17px;margin:20px 0 12px}
-.grid2{display:grid;grid-template-columns:1.2fr 1fr;gap:12px}
-.subject-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.subject-card{background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:14px}
-.progress{height:7px;background:#29443a;border-radius:9px;overflow:hidden;margin:10px 0}
-.progress span{display:block;height:100%;background:var(--green)}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.fullrow{grid-column:1/-1}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.chart{width:100%;height:auto}
-.legend{font-size:12px;color:var(--muted);margin-top:8px}
-.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
-.list-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
-.empty{text-align:center;padding:20px;color:var(--muted)}
-.topic{padding:12px;border:1px solid var(--line);border-radius:11px;margin:8px 0;background:#102820}
-.topic label{display:flex;gap:10px;align-items:center}
-.topic input{width:auto}
-.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
-.tab{background:#102a21;border:1px solid var(--line)}
-.tab.active{border-color:var(--green);background:#174332}
-.bar{height:10px;background:#29443a;border-radius:10px;overflow:hidden;flex:1}
-.bar span{display:block;height:100%;background:var(--green)}
-.barrow{display:flex;align-items:center;gap:10px;margin:12px 0;font-size:12px}
-footer{text-align:center;border-top:1px solid var(--line);margin-top:28px;padding:20px;color:var(--muted);font-size:11px;line-height:2}
-footer strong{color:var(--green)}
-@media(max-width:1000px){
-.cards{grid-template-columns:1fr 1fr}
-.subject-grid{grid-template-columns:1fr 1fr}
-}
-@media(max-width:700px){
-.sidebar{transform:translateX(-110%);transition:.2s}
-.sidebar.open{transform:translateX(0)}
-.main{margin:0;padding:13px}
-.grid2{grid-template-columns:1fr}
-.subject-grid{grid-template-columns:1fr}
-.form-grid{grid-template-columns:1fr}
-.fullrow{grid-column:auto}
-.stream-pick{grid-template-columns:1fr}
-}
+footer{text-align:center;color:#799486;font-size:10px;padding:18px 0}
+@media(min-width:700px){.app{padding:22px 22px 95px}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 </head>
 <body>
-<div id="auth">
-<div class="auth-card">
-<div class="brand">◈ A/L COMMAND · V7</div>
-<h2 id="authTitle">ඔබේ අධ්‍යයන ගිණුම</h2>
-<p class="muted">ඔබගේම පුද්ගලික අධ්‍යයන මධ්‍යස්ථානය සාදන්න.</p>
-<div id="signup">
-<div class="field"><label>ඔබේ නම</label><input id="newName" placeholder="නම"></div>
-<div class="field"><label>A/L වර්ෂය</label>
-<select id="newBatch">
-<option>2027</option><option>2028</option><option>2029</option><option>2030</option><option>2031</option>
-</select></div>
-<div class="field"><label>විෂය ධාරාව</label>
-<div class="stream-pick">
-<div class="stream-option active" data-stream="bio">🧬 <b>Biology Stream</b><small>Biology, Physics, Chemistry</small></div>
-<div class="stream-option" data-stream="maths">📐 <b>Mathematics Stream</b><small>Combined Maths, Physics, Chemistry</small></div>
-</div></div>
-<div class="field"><label>PIN අංකය (4–8)</label><input id="newPin" type="password" maxlength="8" inputmode="numeric"></div>
-<button class="full" id="createProfile">ගිණුම සාදන්න</button>
-</div>
-<div id="login" class="hidden">
-<div class="field"><label>Profile</label><select id="profileSelect"></select></div>
-<div class="field"><label>PIN</label><input id="loginPin" type="password"></div>
-<button class="full" id="loginBtn">ඇතුළු වන්න</button>
-<button class="full" style="margin-top:8px" id="newProfileBtn">නව ගිණුමක්</button>
-</div>
-<p class="muted">දත්ත මෙම උපාංගයේ browser storage තුළ පමණක් තබාගනී. PIN එක සාමාන්‍ය local lock එකකි.</p>
-</div>
-</div>
-
-<div id="app">
-<aside class="sidebar" id="sidebar">
-<div class="logo"><strong>◈ A/L COMMAND</strong><small>STUDY CENTER · V7</small></div>
-<button class="nav active" data-page="dashboard">◈ Dashboard</button>
-<button class="nav" data-page="marks">▤ Marks & Papers</button>
-<button class="nav" data-page="mcq">▥ MCQ Tracker</button>
-<button class="nav" data-page="syllabus">☷ Syllabus</button>
-<button class="nav" data-page="planner">▦ Study Planner</button>
-<button class="nav" data-page="backup">⇅ Backup & Restore</button>
-<button class="nav" data-page="settings">⚙ Settings</button>
-</aside>
-<main class="main">
-<header class="topbar">
-<div class="row">
-<button id="menuBtn">☰</button>
-<div><h1 id="pageTitle">Dashboard</h1><span class="muted" id="pageSub"></span></div>
-</div>
-<span id="profileLabel" class="muted"></span>
+<div class="app">
+<header>
+ <div class="brand"><div class="logo">A+</div><div><h1>A/L STUDY COMMAND</h1><small>STUDY CENTER · V8</small></div></div>
+ <button class="topbtn" id="langBtn" onclick="toggleLang()">EN</button>
 </header>
 
+<section id="setup" class="card hidden">
+ <h2 data-si="ඔබේ Study Profile එක සකසන්න" data-en="Set up your study profile">ඔබේ Study Profile එක සකසන්න</h2>
+ <label data-si="නම" data-en="Name">නම</label><input id="setupName" placeholder="Your name">
+ <label data-si="A/L වර්ෂය" data-en="A/L Batch">A/L වර්ෂය</label>
+ <select id="setupBatch"><option>2027</option><option>2028</option><option>2029</option><option>2030</option><option>2031</option></select>
+ <label data-si="විෂය ධාරාව" data-en="Stream">විෂය ධාරාව</label>
+ <select id="setupStream"><option value="bio">ජීව විද්‍යා / Biology</option><option value="maths">ගණිත / Mathematics</option></select>
+ <label data-si="PIN අංකය (විකල්පයි)" data-en="PIN (optional)">PIN අංකය (විකල්පයි)</label>
+ <input id="setupPin" type="password" inputmode="numeric" maxlength="8" placeholder="4–8 digits">
+ <button class="btn primary" style="width:100%;margin-top:15px" onclick="createProfile()" data-si="ආරම්භ කරන්න" data-en="Get Started">ආරම්භ කරන්න</button>
+ <p>PIN එක මෙම උපාංගයේ පමණක් භාවිත වන සරල lock එකකි. එය encryption නොවේ.</p>
+</section>
+
+<section id="login" class="card hidden">
+ <h2 data-si="නැවත සාදරයෙන් පිළිගනිමු" data-en="Welcome back">නැවත සාදරයෙන් පිළිගනිමු</h2>
+ <p id="loginName"></p><label>PIN</label><input id="loginPin" type="password" inputmode="numeric">
+ <button class="btn primary" onclick="unlock()" data-si="විවෘත කරන්න" data-en="Unlock">විවෘත කරන්න</button>
+ <button class="btn" onclick="resetProfile()" data-si="Profile reset" data-en="Reset profile">Profile reset</button>
+</section>
+
+<main id="mainApp" class="hidden">
 <section class="page active" id="dashboard">
-<div class="cards">
-<div class="card"><span class="muted">A/L Year</span><div class="stat" id="dashBatch">2027</div></div>
-<div class="card"><span class="muted">Completed Tasks</span><div class="stat" id="dashDone">0</div></div>
-<div class="card"><span class="muted">Average Marks</span><div class="stat" id="dashAverage">--</div></div>
-<div class="card"><span class="muted">Syllabus Progress</span><div class="stat" id="dashSyllabus">0%</div></div>
-</div>
-<h2 class="section-title">Subject Progress · /100</h2>
-<div class="card"><div id="dashboardLine"></div>
-<div class="legend"><span class="dot" style="background:#48d6a2"></span><span id="legend1">Biology</span>　
-<span class="dot" style="background:#78baff"></span>Physics　
-<span class="dot" style="background:#f0c66d"></span>Chemistry</div></div>
-<h2 class="section-title">ඔබේ විෂයන්</h2>
-<div class="subject-grid" id="dashboardSubjects"></div>
-<div class="grid2" style="margin-top:14px">
-<div class="card"><h3>අද දින සැලැස්ම</h3><div id="todayTasks"></div></div>
-<div class="card"><h3>Quick Actions</h3>
-<button class="full" data-go="marks">+ ලකුණු ඇතුළත් කරන්න</button><br><br>
-<button class="full" data-go="planner">+ Study Plan</button><br><br>
-<button class="full" data-go="syllabus">Syllabus බලන්න</button>
-</div></div>
+ <div class="card">
+  <p id="welcome" class="muted"></p>
+  <h2 data-si="ඔබේ අධ්‍යයන තත්ත්වය" data-en="Your study overview">ඔබේ අධ්‍යයන තත්ත්වය</h2>
+  <div class="grid">
+   <div class="stat"><strong id="avgScore">0%</strong><span data-si="සාමාන්‍ය ලකුණු" data-en="Average score">සාමාන්‍ය ලකුණු</span></div>
+   <div class="stat"><strong id="doneTopics">0</strong><span data-si="සම්පූර්ණ කළ පාඩම්" data-en="Topics completed">සම්පූර්ණ කළ පාඩම්</span></div>
+   <div class="stat"><strong id="studyTasks">0</strong><span data-si="අද කළ යුතු වැඩ" data-en="Study tasks">අද කළ යුතු වැඩ</span></div>
+   <div class="stat"><strong id="testCount">0</strong><span data-si="ඇතුළත් කළ ප්‍රතිඵල" data-en="Recorded results">ඇතුළත් කළ ප්‍රතිඵල</span></div>
+  </div>
+ </div>
+ <div class="card"><h3 data-si="ප්‍රගති සටහන" data-en="Progress chart">ප්‍රගති සටහන</h3><canvas id="chart" width="700" height="190"></canvas><p class="small" data-si="ලකුණු ඇතුළත් කළ පසු ප්‍රස්ථාරය යාවත්කාලීන වේ." data-en="The chart updates when you add marks.">ලකුණු ඇතුළත් කළ පසු ප්‍රස්ථාරය යාවත්කාලීන වේ.</p></div>
+ <div class="card"><h3 data-si="ඉක්මන් සබැඳි" data-en="Quick actions">ඉක්මන් සබැඳි</h3><div class="row">
+ <button class="btn" onclick="showPage('marks')" data-si="ලකුණු ඇතුළත් කරන්න" data-en="Add marks">ලකුණු ඇතුළත් කරන්න</button>
+ <button class="btn" onclick="showPage('planner')" data-si="කාලසටහන" data-en="Planner">කාලසටහන</button></div></div>
 </section>
 
 <section class="page" id="marks">
-<div class="card">
-<h2>පරීක්ෂණ ලකුණු</h2><p class="muted" id="marksHint"></p>
-<div class="form-grid">
-<div class="field"><label>විෂයය</label><select id="markSubject"></select></div>
-<div class="field"><label>දිනය</label><input id="markDate" type="date"></div>
-<div class="field" id="mcqField"><label>MCQ /50</label><input id="markMcq" type="number" min="0" max="50"></div>
-<div class="field" id="writtenField"><label>Structured + Essay /50</label><input id="markWritten" type="number" min="0" max="50"></div>
-<div class="field hidden" id="pureField"><label>Pure Paper I /100</label><input id="markPure" type="number" min="0" max="100"></div>
-<div class="field hidden" id="appliedField"><label>Applied Paper II /100</label><input id="markApplied" type="number" min="0" max="100"></div>
-<div class="field fullrow"><label>පරීක්ෂණයේ නම</label><input id="markName"></div>
-<div class="field fullrow"><button id="saveMark">ලකුණු සුරකින්න</button></div>
-</div>
-<div class="muted" id="mathNotice">Combined Mathematics සඳහා Pure සහ Applied වෙන වෙනම ඇතුළත් කරන්න. MCQ නැත.</div>
-</div>
-<h2 class="section-title">ලකුණු ඉතිහාසය</h2><div class="card" id="markHistory"></div>
-</section>
-
-<section class="page" id="mcq">
-<div class="card"><h2>MCQ Tracker /50</h2>
-<p class="muted">Biology Stream: Biology, Physics, Chemistry. Maths Stream: Physics සහ Chemistry පමණයි.</p>
-<div class="form-grid">
-<div class="field"><label>විෂයය</label><select id="mcqSubject"></select></div>
-<div class="field"><label>ලකුණු /50</label><input id="mcqScore" type="number" min="0" max="50"></div>
-<div class="field"><label>දිනය</label><input id="mcqDate" type="date"></div>
-<div class="field"><label>පරීක්ෂණයේ නම</label><input id="mcqName"></div>
-<div class="field fullrow"><button id="saveMcq">MCQ සුරකින්න</button></div>
-</div></div>
-<h2 class="section-title">MCQ Bar Chart</h2><div class="card" id="mcqBars"></div>
-<h2 class="section-title">MCQ History</h2><div class="card" id="mcqHistory"></div>
+ <div class="card"><h2 data-si="ලකුණු සහ විභාග ප්‍රතිඵල" data-en="Marks & exam results">ලකුණු සහ විභාග ප්‍රතිඵල</h2>
+ <p data-si="Bio stream: MCQ /50 + ලිඛිත /50. Maths stream: Pure සහ Applied වෙන වෙනම /100." data-en="Biology stream: MCQ /50 + written /50. Maths stream: Pure and Applied separately /100.">Bio stream: MCQ /50 + ලිඛිත /50. Maths stream: Pure සහ Applied වෙන වෙනම /100.</p>
+ <label data-si="විෂය" data-en="Subject">විෂය</label><select id="markSubject"></select>
+ <label data-si="විභාගය / සටහන" data-en="Test name">විභාගය / සටහන</label><input id="markName" placeholder="Monthly test 1">
+ <div id="bioFields"><div class="row"><div><label>MCQ / 50</label><input id="mcq" type="number" min="0" max="50"></div><div><label data-si="ලිඛිත / 50" data-en="Written / 50">ලිඛිත / 50</label><input id="written" type="number" min="0" max="50"></div></div></div>
+ <div id="mathFields" class="hidden"><label data-si="ලකුණු / 100" data-en="Marks / 100">ලකුණු / 100</label><input id="mathMark" type="number" min="0" max="100"></div>
+ <button class="btn primary" style="margin-top:12px;width:100%" onclick="addMark()" data-si="ප්‍රතිඵලය සුරකින්න" data-en="Save result">ප්‍රතිඵලය සුරකින්න</button>
+ </div>
+ <div class="card"><h3 data-si="ප්‍රතිඵල ඉතිහාසය" data-en="Result history">ප්‍රතිඵල ඉතිහාසය</h3><div id="markList"></div></div>
 </section>
 
 <section class="page" id="syllabus">
-<div class="card"><h2>Syllabus Progress</h2>
-<p class="muted">පාඩම් අවසන් කළ විට සලකුණු කරන්න. ඔබට අමතර මාතෘකාද එක් කළ හැකිය.</p>
-<div class="tabs" id="syllabusTabs"></div>
-<div id="syllabusList"></div>
-<div class="field"><label>අමතර මාතෘකාව</label><input id="customTopic"></div>
-<button id="addTopic">+ මාතෘකාව එක් කරන්න</button>
-</div>
+ <div class="card"><h2 data-si="විෂය නිර්දේශ ප්‍රගතිය" data-en="Syllabus progress">විෂය නිර්දේශ ප්‍රගතිය</h2>
+ <p data-si="පාඩමක් අවසන් කළ විට checkbox එක සලකුණු කරන්න." data-en="Tick each topic when you complete it.">පාඩමක් අවසන් කළ විට checkbox එක සලකුණු කරන්න.</p>
+ <label data-si="විෂය තෝරන්න" data-en="Choose subject">විෂය තෝරන්න</label><select id="syllabusSubject" onchange="renderSyllabus()"></select>
+ <div id="syllabusList"></div>
+ <label data-si="ඔබේ අමතර පාඩමක් එක් කරන්න" data-en="Add a custom topic">ඔබේ අමතර පාඩමක් එක් කරන්න</label>
+ <div class="row"><input id="customTopic" placeholder="Topic name"><button class="btn" onclick="addTopic()">+</button></div>
+ </div>
 </section>
 
 <section class="page" id="planner">
-<div class="card"><h2>Study Planner</h2>
-<div class="form-grid">
-<div class="field"><label>විෂයය</label><select id="taskSubject"></select></div>
-<div class="field"><label>දිනය</label><input id="taskDate" type="date"></div>
-<div class="field"><label>පාඩම / කාර්යය</label><input id="taskName"></div>
-<div class="field"><label>කාලය (මිනිත්තු)</label><input id="taskDuration" type="number" value="60"></div>
-<div class="field fullrow"><button id="addTask">සැලසුම සුරකින්න</button></div>
-</div></div>
-<h2 class="section-title">සැලසුම් ලැයිස්තුව</h2><div class="card" id="taskHistory"></div>
+ <div class="card"><h2 data-si="අධ්‍යයන සැලසුම්කරු" data-en="Study planner">අධ්‍යයන සැලසුම්කරු</h2>
+ <label data-si="දිනය" data-en="Date">දිනය</label><input id="taskDate" type="date">
+ <label data-si="කාර්යය" data-en="Task">කාර්යය</label><input id="taskText" placeholder="Study Physics - Mechanics">
+ <label data-si="කාලය (මිනිත්තු)" data-en="Duration (minutes)">කාලය (මිනිත්තු)</label><input id="taskDuration" type="number" value="60" min="1">
+ <button class="btn primary" style="width:100%;margin-top:12px" onclick="addTask()" data-si="කාර්යය එක් කරන්න" data-en="Add task">කාර්යය එක් කරන්න</button>
+ </div>
+ <div class="card"><h3 data-si="ඔබේ සැලසුම්" data-en="Your tasks">ඔබේ සැලසුම්</h3><div id="taskList"></div></div>
 </section>
 
 <section class="page" id="backup">
-<div class="card"><h2>Data Safety Center</h2>
-<p class="muted">ඔබගේ සියලු දත්ත JSON backup එකක් ලෙස ලබාගන්න. වෙනත් උපාංගයකට ගෙන යාමට Restore කරන්න.</p>
-<button id="exportBtn">⬇ Backup ලබාගන්න</button>
-<button id="importBtn">⬆ Backup Restore</button>
-<input id="importFile" class="hidden" type="file" accept=".json,application/json">
-<p class="muted">Browser data clear කළහොත් දත්ත නැති විය හැක. නිතර Backup ගන්න.</p>
-</div>
+ <div class="card"><h2 data-si="දත්ත ආරක්ෂාව" data-en="Data safety">දත්ත ආරක්ෂාව</h2>
+ <p data-si="ඔබේ දත්ත මෙම browser එකේ පමණක් සුරැකේ. උපාංගය මාරු කරන විට backup එකක් ලබාගන්න." data-en="Your data is stored only in this browser. Export a backup before changing devices.">ඔබේ දත්ත මෙම browser එකේ පමණක් සුරැකේ. උපාංගය මාරු කරන විට backup එකක් ලබාගන්න.</p>
+ <button class="btn primary" style="width:100%" onclick="exportBackup()" data-si="Backup ලබාගන්න" data-en="Export backup">Backup ලබාගන්න</button>
+ <label data-si="Backup ගොනුවෙන් Restore කරන්න" data-en="Restore from backup file">Backup ගොනුවෙන් Restore කරන්න</label><input id="restoreFile" type="file" accept=".json,application/json" onchange="importBackup(event)">
+ <p class="small" data-si="Restore කිරීමේදී දැනට ඇති දත්ත වෙනුවට backup දත්ත ඇතුළත් වේ." data-en="Restoring replaces the current profile data with the backup.">Restore කිරීමේදී දැනට ඇති දත්ත වෙනුවට backup දත්ත ඇතුළත් වේ.</p>
+ </div>
+ <div class="card"><h3 data-si="Profile සැකසුම්" data-en="Profile settings">Profile සැකසුම්</h3><p id="profileInfo"></p><button class="btn danger" onclick="resetProfile()" data-si="සියලු දත්ත මකා Profile reset කරන්න" data-en="Delete all data and reset profile">සියලු දත්ත මකා Profile reset කරන්න</button></div>
 </section>
-
-<section class="page" id="settings">
-<div class="card"><h2>Profile Settings</h2>
-<div class="field"><label>නම</label><input id="settingName"></div>
-<div class="field"><label>A/L වර්ෂය</label><select id="settingBatch"><option>2027</option><option>2028</option><option>2029</option><option>2030</option><option>2031</option></select></div>
-<button id="saveSettings">සුරකින්න</button>
-<hr style="border-color:var(--line);margin:20px 0">
-<button id="switchProfile">වෙනත් Profile එකකට මාරු වන්න</button>
-<button id="logout">Logout</button>
-</div>
-</section>
-<footer>A/L STUDY COMMAND CENTER · V7<br>Independent A/L Student Productivity Tool<br><strong>Created & Developed by DULEN SATHMIRA</strong><br>All Rights Reserved</footer>
 </main>
+<footer>Created &amp; Developed by DULEN SATHMIRA</footer>
 </div>
+
+<nav class="nav hidden" id="nav">
+<button class="active" onclick="showPage('dashboard',this)"><span>⌂</span><b data-si="මුල් පිටුව" data-en="Home">මුල් පිටුව</b></button>
+<button onclick="showPage('marks',this)"><span>▤</span><b data-si="ලකුණු" data-en="Marks">ලකුණු</b></button>
+<button onclick="showPage('syllabus',this)"><span>☑</span><b data-si="විෂය නිර්දේශය" data-en="Syllabus">විෂය නිර්දේශය</b></button>
+<button onclick="showPage('planner',this)"><span>◷</span><b data-si="සැලසුම්" data-en="Planner">සැලසුම්</b></button>
+<button onclick="showPage('backup',this)"><span>⚙</span><b data-si="තවත්" data-en="More">තවත්</b></button>
+</nav>
 
 <script>
-"use strict";
+const KEY="asc_v8_profile";
+const syllabi={
+bio:{
+"Biology":["Introduction to Biology","Chemical and Cellular Basis of Life","Evolution and Diversity of Organisms","Plant Form and Function","Animal Form and Function","Genetics","Molecular Biology and Recombinant DNA Technology","Environmental Biology","Microbiology","Applied Biology"],
+physics:["Measurement","Mechanics","Oscillations and Waves","Thermal Physics","Gravitational Field","Electrostatic Field","Magnetic Field","Current Electricity","Electronics","Mechanical Properties of Matter","Matter and Radiation"],
+chemistry:["Atomic Structure","Structure and Bonding","Chemical Calculations","Gaseous State of Matter","Energetics","Chemistry of s, p and d Block Elements","Basic Concepts of Organic Chemistry","Hydrocarbons and Halohydrocarbons","Oxygen Containing Organic Compounds","Nitrogen Containing Organic Compounds","Chemical Kinetics","Equilibrium","Electrochemistry","Industrial Chemistry and Environmental Pollution"]
+},
+maths:{
+"Combined Mathematics – Pure":["Real Numbers","Functions","Angular Measurements","Rectangular Cartesian System and Straight Line","Circular Functions","Sine Rule and Cosine Rule","Polynomials","Trigonometric Identities","Rational Functions","Index Laws and Logarithmic Laws","Inequalities","Solving Trigonometric Equations","Quadratic Functions and Equations","Inverse Trigonometric Functions","Limits","Derivatives","Applications of Derivatives","Integration","Circle","Permutations and Combinations","Mathematical Induction","Series","Binomial Expansion","Complex Numbers","Matrices"],
+"Combined Mathematics – Applied":["Vectors","Coplanar Forces Acting at a Point","Coplanar Forces Acting on a Rigid Body","Motion in a Straight Line","Projectiles","Equilibrium of Three Coplanar Forces","Friction","Relative Motion","Newton's Laws of Motion","Jointed Rods","Frameworks","Impulse and Collision","Work, Power and Energy","Circular Motion","Simple Harmonic Motion","Centre of Mass","Probability","Statistics"],
+physics:["Measurement","Mechanics","Oscillations and Waves","Thermal Physics","Gravitational Field","Electrostatic Field","Magnetic Field","Current Electricity","Electronics","Mechanical Properties of Matter","Matter and Radiation"],
+chemistry:["Atomic Structure","Structure and Bonding","Chemical Calculations","Gaseous State of Matter","Energetics","Chemistry of s, p and d Block Elements","Basic Concepts of Organic Chemistry","Hydrocarbons and Halohydrocarbons","Oxygen Containing Organic Compounds","Nitrogen Containing Organic Compounds","Chemical Kinetics","Equilibrium","Electrochemistry","Industrial Chemistry and Environmental Pollution"]
+}
+};
+let data=null,lang="si";
 const $=id=>document.getElementById(id);
-const STORE="asc_v7_profiles_v1";
-const STREAMS={
-bio:{name:"Biology Stream",subjects:["Biology","Physics","Chemistry"]},
-maths:{name:"Mathematics Stream",subjects:["Combined Mathematics","Physics","Chemistry"]}
-};
-const SYLLABUS={
-Biology:[
-"Unit 01 – Introduction to Biology",
-"Unit 02 – Chemical and Cellular Basis of Life",
-"Unit 03 – Evolution and Diversity of Organisms",
-"Unit 04 – Plant Form and Function",
-"Unit 05 – Animal Form and Function",
-"Unit 06 – Genetics",
-"Unit 07 – Molecular Biology",
-"Unit 08 – Environmental Biology",
-"Unit 09 – Microbiology",
-"Unit 10 – Applied Biology"
-],
-Chemistry:[
-"Unit 01 – Atomic Structure",
-"Unit 02 – Structure and Bonding",
-"Unit 03 – Chemical Calculations",
-"Unit 04 – Gaseous State",
-"Unit 05 – Energetics",
-"Unit 06 – s, p and d Block Elements",
-"Unit 07 – Basic Organic Chemistry",
-"Unit 08 – Hydrocarbons and Halohydrocarbons",
-"Unit 09 – Oxygen Containing Compounds",
-"Unit 10 – Nitrogen Containing Compounds",
-"Unit 11 – Chemical Kinetics",
-"Unit 12 – Equilibrium",
-"Unit 13 – Electrochemistry",
-"Unit 14 – Industrial Chemistry"
-],
-Physics:[
-"Unit 01 – Measurement",
-"Unit 02 – Mechanics",
-"Unit 03 – Oscillations and Waves",
-"Unit 04 – Thermal Physics",
-"Unit 05 – Gravitational Field",
-"Unit 06 – Electrostatic Field",
-"Unit 07 – Magnetic Field",
-"Unit 08 – Current Electricity",
-"Unit 09 – Electronics",
-"Unit 10 – Mechanical Properties of Matter",
-"Unit 11 – Matter and Radiation"
-],
-"Combined Mathematics":[
-"Pure 01 – Real Numbers",
-"Pure 02 – Functions",
-"Pure 03 – Angular Measurements",
-"Pure 04 – Cartesian System and Straight Line",
-"Pure 05 – Circular Functions",
-"Pure 06 – Sine Rule and Cosine Rule",
-"Pure 07 – Polynomials",
-"Pure 08 – Trigonometric Identities",
-"Pure 09 – Rational Functions",
-"Pure 10 – Indices and Logarithms",
-"Pure 11 – Inequalities",
-"Pure 12 – Trigonometric Equations",
-"Pure 13 – Quadratic Functions",
-"Pure 14 – Inverse Trigonometric Functions",
-"Pure 15 – Limits",
-"Pure 16 – Derivatives",
-"Pure 17 – Applications of Derivatives",
-"Pure 18 – Integration",
-"Pure 19 – Permutations and Combinations",
-"Pure 20 – Mathematical Induction",
-"Pure 21 – Series",
-"Pure 22 – Binomial Expansion",
-"Pure 23 – Complex Numbers",
-"Pure 24 – Matrices",
-"Applied 01 – Vectors",
-"Applied 02 – Coplanar Forces",
-"Applied 03 – Forces on Rigid Bodies",
-"Applied 04 – Motion in a Straight Line",
-"Applied 05 – Projectiles",
-"Applied 06 – Equilibrium",
-"Applied 07 – Friction",
-"Applied 08 – Relative Motion",
-"Applied 09 – Newton's Laws",
-"Applied 10 – Jointed Rods",
-"Applied 11 – Frameworks",
-"Applied 12 – Impulse and Collision",
-"Applied 13 – Work, Power and Energy",
-"Applied 14 – Circular Motion",
-"Applied 15 – Probability",
-"Applied 16 – Simple Harmonic Motion",
-"Applied 17 – Centre of Mass",
-"Applied 18 – Statistics"
-]};
-let profiles={},profileId=null,data=null,stream="bio",syllabusSubject="";
-const today=()=>new Date().toISOString().slice(0,10);
-function defaults(){return {settings:{name:"",batch:"2027"},marks:[],mcq:[],tasks:[],syllabus:{},custom:{}}}
-function subjects(){return STREAMS[stream].subjects}
-function save(){if(!profileId)return;profiles[profileId].data=data;profiles[profileId].name=data.settings.name;profiles[profileId].batch=data.settings.batch;localStorage.setItem(STORE,JSON.stringify(profiles))}
-function loadProfiles(){try{profiles=JSON.parse(localStorage.getItem(STORE)||"{}")||{}}catch(e){profiles={}}}
-function auth(mode){
-$("auth").style.display="grid";$("app").style.display="none";
-$("signup").classList.toggle("hidden",mode!=="signup");
-$("login").classList.toggle("hidden",mode!=="login");
-$("authTitle").textContent=mode==="signup"?"ඔබේ අධ්‍යයන ගිණුම":"නැවත සාදරයෙන් පිළිගනිමු";
-if(mode==="login"){
-$("profileSelect").innerHTML="";
-Object.entries(profiles).forEach(([id,p])=>{
-let o=document.createElement("option");o.value=id;
-o.textContent=p.name+" · "+p.batch+" · "+p.stream;
-$("profileSelect").append(o);
-});
+function save(){localStorage.setItem(KEY,JSON.stringify(data));refresh();}
+function subjects(){return data.stream==="bio"?["Biology","Physics","Chemistry"]:["Combined Mathematics – Pure","Combined Mathematics – Applied","Physics","Chemistry"]}
+function t(si,en){return lang==="si"?si:en}
+function toggleLang(){lang=lang==="si"?"en":"si";$("langBtn").textContent=lang==="si"?"EN":"සිං";document.querySelectorAll("[data-si]").forEach(e=>e.textContent=e.dataset[lang]);refresh()}
+function init(){
+ let raw=localStorage.getItem(KEY);
+ if(!raw){$("setup").classList.remove("hidden");return}
+ try{data=JSON.parse(raw)}catch(e){$("setup").classList.remove("hidden");return}
+ if(data.pin){$("login").classList.remove("hidden");$("loginName").textContent=data.name;return}
+ openApp();
 }
+function createProfile(){
+ let pin=$("setupPin").value;
+ if(pin&&(!/^\d{4,8}$/.test(pin))){alert("PIN must be 4–8 digits.");return}
+ data={name:$("setupName").value.trim()||"Student",batch:$("setupBatch").value,stream:$("setupStream").value,pin,marks:[],tasks:[],done:{},custom:{}};
+ save();$("setup").classList.add("hidden");openApp()
 }
-document.querySelectorAll(".stream-option").forEach(el=>el.onclick=()=>{
-document.querySelectorAll(".stream-option").forEach(x=>x.classList.remove("active"));
-el.classList.add("active");stream=el.dataset.stream;
-});
-$("createProfile").onclick=()=>{
-let name=$("newName").value.trim(),pin=$("newPin").value;
-if(!name)return alert("නම ඇතුළත් කරන්න");
-if(!/^\d{4,8}$/.test(pin))return alert("PIN අංක 4–8 අතර විය යුතුයි");
-let id="p"+Date.now();
-data=defaults();data.settings={name,batch:$("newBatch").value};
-profiles[id]={name,batch:data.settings.batch,stream,pin,data};
-profileId=id;save();enter();
-};
-$("newProfileBtn").onclick=()=>auth("signup");
-$("loginBtn").onclick=()=>{
-let id=$("profileSelect").value,p=profiles[id];
-if(!p||p.pin!==$("loginPin").value)return alert("PIN එක වැරදියි");
-profileId=id;data=p.data||defaults();stream=p.stream;enter();
-};
-function enter(){
-$("auth").style.display="none";$("app").style.display="block";
-data.marks=data.marks||[];data.mcq=data.mcq||[];data.tasks=data.tasks||[];
-data.syllabus=data.syllabus||{};data.custom=data.custom||{};
-setup();show("dashboard");
+function unlock(){if($("loginPin").value!==data.pin){alert("Incorrect PIN");return}openApp()}
+function openApp(){
+ $("setup").classList.add("hidden");$("login").classList.add("hidden");$("mainApp").classList.remove("hidden");$("nav").classList.remove("hidden");
+ $("welcome").textContent=data.name+" · A/L "+data.batch+" · "+(data.stream==="bio"?"Biology Stream":"Mathematics Stream");
+ buildSubjects();refresh()
 }
-function logout(){save();profileId=null;data=null;auth("login");}
-function show(id){
-document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));
-document.querySelectorAll(".nav").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
-$("pageTitle").textContent=id==="dashboard"?"Dashboard":id;
-$("pageSub").textContent=STREAMS[stream].name;
-$("sidebar").classList.remove("open");render();
+function resetProfile(){if(confirm("Delete all local data? Download a backup first if needed.")){localStorage.removeItem(KEY);location.reload()}}
+function buildSubjects(){
+ let opts=subjects().map(s=>`<option value="${s}">${s}</option>`).join("");
+ $("markSubject").innerHTML=opts;$("syllabusSubject").innerHTML=opts;
+ $("bioFields").classList.toggle("hidden",data.stream!=="bio");
+ $("mathFields").classList.toggle("hidden",data.stream==="bio");
 }
-document.querySelectorAll(".nav").forEach(b=>b.onclick=()=>show(b.dataset.page));
-document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>show(b.dataset.go));
-$("menuBtn").onclick=()=>$("sidebar").classList.toggle("open");
-function fillSelect(id,list){
-$(id).innerHTML="";
-list.forEach(s=>{let o=document.createElement("option");o.value=s;o.textContent=s;$(id).append(o)});
+function showPage(id,btn){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));$(id).classList.add("active");
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
+ if(btn)btn.classList.add("active");else document.querySelectorAll(".nav button").forEach(b=>{if(b.getAttribute("onclick").includes("'"+id+"'"))b.classList.add("active")});
+ refresh()
 }
-function setup(){
-fillSelect("markSubject",subjects());
-fillSelect("taskSubject",subjects());
-let mcqSubjects=stream==="bio"?subjects():["Physics","Chemistry"];
-fillSelect("mcqSubject",mcqSubjects);
-$("markDate").value=$("mcqDate").value=$("taskDate").value=today();
-$("marksHint").textContent=stream==="bio"?
-"Biology, Physics සහ Chemistry සඳහා MCQ 50 + Structured/Essay 50.":
-"Combined Mathematics සඳහා Pure Paper I සහ Applied Paper II වෙන වෙනම 100න්. Physics/Chemistry සඳහා MCQ 50 + Written 50.";
-toggleFields();
-}
-function toggleFields(){
-let isMath=stream==="maths"&&$("markSubject").value==="Combined Mathematics";
-$("mcqField").classList.toggle("hidden",isMath);
-$("writtenField").classList.toggle("hidden",isMath);
-$("pureField").classList.toggle("hidden",!isMath);
-$("appliedField").classList.toggle("hidden",!isMath);
-}
-$("markSubject").onchange=toggleFields;
-$("saveMark").onclick=()=>{
-let subject=$("markSubject").value,date=$("markDate").value||today();
-let r={id:Date.now(),subject,date,name:$("markName").value};
-let math=stream==="maths"&&subject==="Combined Mathematics";
-if(math){
-let p=Number($("markPure").value),a=Number($("markApplied").value);
-if($("markPure").value===""||$("markApplied").value===""||p<0||p>100||a<0||a>100)return alert("Paper දෙකේම ලකුණු 0–100 ඇතුළත් කරන්න");
-r.pure=p;r.applied=a;r.score=(p+a)/2;r.type="math";
-}else{
-let m=Number($("markMcq").value),w=Number($("markWritten").value);
-if($("markMcq").value===""||$("markWritten").value===""||m<0||m>50||w<0||w>50)return alert("ලකුණු 0–50 අතර ඇතුළත් කරන්න");
-r.mcq=m;r.written=w;r.score=m+w;r.type="science";
-data.mcq.push({id:Date.now()+1,subject,date,score:m,name:r.name||"Full Paper MCQ"});
-}
-data.marks.push(r);save();render();
-alert("ලකුණු සුරකින ලදී");
-};
-function average(s){
-let a=data.marks.filter(x=>x.subject===s);
-return a.length?a.reduce((n,x)=>n+x.score,0)/a.length:null;
-}
-function chart(){
-let dates=[...new Set(data.marks.map(x=>x.date))].sort().slice(-8);
-let colors=["#48d6a2","#78baff","#f0c66d"],w=700,h=260,L=40,R=15,T=15,B=30,pw=w-L-R,ph=h-T-B;
-let out=`<svg class="chart" viewBox="0 0 ${w} ${h}">`;
-[0,25,50,75,100].forEach(v=>{
-let y=T+ph*(1-v/100);
-out+=`<line x1="${L}" y1="${y}" x2="${w-R}" y2="${y}" stroke="#355346" stroke-dasharray="4 5"/><text x="5" y="${y+4}" fill="#9db5a8" font-size="11">${v}</text>`;
-});
-if(!dates.length)out+=`<text x="350" y="130" text-anchor="middle" fill="#a1b8ad">ලකුණු ඇතුළත් කළ පසු Chart එක පෙන්වයි</text>`;
-subjects().forEach((s,si)=>{
-let points=[];
-dates.forEach((d,i)=>{
-let a=data.marks.filter(x=>x.subject===s&&x.date===d);
-if(a.length){
-let v=a[a.length-1].score,x=L+(dates.length===1?pw/2:i*pw/(dates.length-1));
-points.push([x,T+ph*(1-v/100)]);
-}
-});
-for(let i=1;i<points.length;i++)out+=`<line x1="${points[i-1][0]}" y1="${points[i-1][1]}" x2="${points[i][0]}" y2="${points[i][1]}" stroke="${colors[si]}" stroke-width="3"/>`;
-points.forEach(p=>out+=`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="${colors[si]}"/>`);
-});
-dates.forEach((d,i)=>{let x=L+(dates.length===1?pw/2:i*pw/(dates.length-1));out+=`<text x="${x}" y="${h-5}" fill="#9db5a8" font-size="10" text-anchor="middle">${d.slice(5)}</text>`});
-return out+"</svg>";
-}
-function renderDashboard(){
-$("dashBatch").textContent=data.settings.batch;
-$("dashDone").textContent=data.tasks.filter(x=>x.done).length;
-$("dashAverage").textContent=data.marks.length?(data.marks.reduce((n,x)=>n+x.score,0)/data.marks.length).toFixed(1):"--";
-let items=Object.values(data.syllabus).flat(),done=items.filter(x=>x.done).length;
-$("dashSyllabus").textContent=items.length?Math.round(done/items.length*100)+"%":"0%";
-$("dashboardLine").innerHTML=chart();
-$("legend1").textContent=stream==="bio"?"Biology":"Combined Maths";
-$("profileLabel").textContent=data.settings.name+" · "+STREAMS[stream].name;
-$("dashboardSubjects").innerHTML="";
-subjects().forEach((s,i)=>{
-let a=average(s),el=document.createElement("div");el.className="subject-card";
-el.innerHTML=`<h3>${s}</h3><div class="stat">${a===null?"--":a.toFixed(1)+"/100"}</div><div class="progress"><span style="width:${a||0}%"></span></div><small class="muted">${data.marks.filter(x=>x.subject===s).length} Tests</small>`;
-$("dashboardSubjects").append(el);
-});
-let t=data.tasks.filter(x=>x.date===today());
-$("todayTasks").innerHTML=t.length?t.map(x=>`<div class="list-item">${x.name}<span>${x.done?"Done":"Pending"}</span></div>`).join(""):'<div class="empty">අදට සැලසුම් නැත</div>';
+function addMark(){
+ let subject=$("markSubject").value,name=$("markName").value.trim()||"Test",score,max;
+ if(data.stream==="bio"){
+ let m=Number($("mcq").value),w=Number($("written").value);
+ if($("mcq").value===""||$("written").value===""){alert("Enter both marks.");return}
+ if(m<0||m>50||w<0||w>50){alert("Marks must be between 0 and 50.");return}
+ score=m+w;max=100
+ }else{
+ if($("mathMark").value===""){alert("Enter marks.");return}
+ score=Number($("mathMark").value);max=100;if(score<0||score>100){alert("Marks must be 0–100.");return}
+ }
+ data.marks.push({subject,name,score,max,date:new Date().toISOString().slice(0,10)});$("markName").value="";$("mcq").value="";$("written").value="";$("mathMark").value="";save()
 }
 function renderMarks(){
-$("markHistory").innerHTML="";
-if(!data.marks.length){$("markHistory").innerHTML='<div class="empty">ලකුණු නැත</div>';return;}
-data.marks.slice().reverse().forEach(r=>{
-let el=document.createElement("div");el.className="list-item";
-el.innerHTML=`<span><b>${r.subject}</b><small class="small" style="display:block">${r.date} · ${r.type==="math"?"Pure "+r.pure+" / Applied "+r.applied:r.mcq+" MCQ + "+r.written+" Written"}</small></span><b>${r.score.toFixed(1)}/100</b>`;
-let b=document.createElement("button");b.textContent="මකන්න";b.onclick=()=>{data.marks=data.marks.filter(x=>x.id!==r.id);save();render()};
-el.append(b);$("markHistory").append(el);
-});
+ $("markList").innerHTML=data.marks.length?data.marks.slice().reverse().map((m,i)=>`<div class="item"><div class="itemline"><b>${esc(m.subject)}</b><b style="color:var(--green)">${m.score}/${m.max}</b></div><div class="muted">${esc(m.name)} · ${m.date} · <button class="btn danger small" onclick="deleteMark(${data.marks.length-1-i})">Delete</button></div></div>`).join(""):`<div class="empty">No results yet.</div>`
 }
-function renderMcq(){
-let list=stream==="bio"?subjects():["Physics","Chemistry"];
-$("mcqBars").innerHTML="";
-list.forEach(s=>{
-let a=data.mcq.filter(x=>x.subject===s),avg=a.length?a.reduce((n,x)=>n+x.score,0)/a.length:0;
-let el=document.createElement("div");el.className="barrow";
-el.innerHTML=`<b style="width:120px">${s}</b><div class="bar"><span style="width:${avg/50*100}%"></span></div><b>${a.length?avg.toFixed(1)+"/50":"--"}</b>`;
-$("mcqBars").append(el);
-});
-$("mcqHistory").innerHTML="";
-data.mcq.slice().reverse().forEach(r=>{
-let el=document.createElement("div");el.className="list-item";
-el.innerHTML=`<span>${r.subject} · ${r.date}</span><b>${r.score}/50</b>`;
-let b=document.createElement("button");b.textContent="මකන්න";b.onclick=()=>{data.mcq=data.mcq.filter(x=>x.id!==r.id);save();render()};
-el.append(b);$("mcqHistory").append(el);
-});
-if(!data.mcq.length)$("mcqHistory").innerHTML='<div class="empty">MCQ දත්ත නැත</div>';
-}
-$("saveMcq").onclick=()=>{
-let score=Number($("mcqScore").value);
-if($("mcqScore").value===""||score<0||score>50)return alert("ලකුණු 0–50 අතර ඇතුළත් කරන්න");
-data.mcq.push({id:Date.now(),subject:$("mcqSubject").value,score,date:$("mcqDate").value||today(),name:$("mcqName").value});
-save();render();$("mcqScore").value="";alert("MCQ සුරකින ලදී");
-};
+function deleteMark(i){data.marks.splice(i,1);save()}
+function getTopics(subject){return [...(syllabi[data.stream][subject]||[]),...(data.custom[subject]||[])]}
 function renderSyllabus(){
-$("syllabusTabs").innerHTML="";
-subjects().forEach(s=>{
-let b=document.createElement("button");b.className="tab"+(s===syllabusSubject?" active":"");b.textContent=s;
-b.onclick=()=>{syllabusSubject=s;renderSyllabus()};$("syllabusTabs").append(b);
-});
-let base=[...(SYLLABUS[syllabusSubject]||[]),...(data.custom[syllabusSubject]||[])];
-data.syllabus[syllabusSubject]=data.syllabus[syllabusSubject]||base.map(title=>({title,done:false}));
-base.forEach(title=>{if(!data.syllabus[syllabusSubject].some(x=>x.title===title))data.syllabus[syllabusSubject].push({title,done:false})});
-$("syllabusList").innerHTML="";
-data.syllabus[syllabusSubject].forEach(item=>{
-let el=document.createElement("div");el.className="topic";
-let label=document.createElement("label"),cb=document.createElement("input");
-cb.type="checkbox";cb.checked=!!item.done;
-cb.onchange=()=>{item.done=cb.checked;save();renderDashboard()};
-let span=document.createElement("span");span.textContent=item.title;
-label.append(cb,span);el.append(label);$("syllabusList").append(el);
-});
-save();
+ let s=$("syllabusSubject").value,topics=getTopics(s);let done=data.done[s]||[];
+ $("syllabusList").innerHTML=topics.map((topic,i)=>`<div class="item itemline"><label style="margin:0;display:flex;align-items:center;gap:9px;color:var(--text)"><input class="check" type="checkbox" ${done.includes(topic)?"checked":""} onchange="toggleTopic('${escJs(s)}','${escJs(topic)}',this.checked)">${esc(topic)}</label></div>`).join("");
 }
-$("addTopic").onclick=()=>{
-let t=$("customTopic").value.trim();if(!t)return alert("මාතෘකාව ඇතුළත් කරන්න");
-data.custom[syllabusSubject]=data.custom[syllabusSubject]||[];
-data.custom[syllabusSubject].push(t);data.syllabus[syllabusSubject]=data.syllabus[syllabusSubject]||[];
-data.syllabus[syllabusSubject].push({title:t,done:false});$("customTopic").value="";save();renderSyllabus();
-};
+function toggleTopic(s,topic,on){let a=data.done[s]||[];data.done[s]=on?[...new Set([...a,topic])]:a.filter(x=>x!==topic);save()}
+function addTopic(){let s=$("syllabusSubject").value,v=$("customTopic").value.trim();if(!v)return;data.custom[s]=data.custom[s]||[];data.custom[s].push(v);$("customTopic").value="";save()}
+function addTask(){
+ let date=$("taskDate").value||new Date().toISOString().slice(0,10),text=$("taskText").value.trim(),duration=Number($("taskDuration").value)||60;
+ if(!text){alert("Enter a task.");return}
+ data.tasks.push({date,text,duration,done:false});$("taskText").value="";save()
+}
 function renderTasks(){
-$("taskHistory").innerHTML="";
-if(!data.tasks.length){$("taskHistory").innerHTML='<div class="empty">සැලසුම් නැත</div>';return;}
-data.tasks.forEach(t=>{
-let el=document.createElement("div");el.className="list-item";
-el.innerHTML=`<span><b>${t.name}</b><small class="small" style="display:block">${t.subject} · ${t.date} · ${t.duration} min</small></span>`;
-let b=document.createElement("button");b.textContent=t.done?"Undo":"Done";
-b.onclick=()=>{t.done=!t.done;save();render()};
-let d=document.createElement("button");d.textContent="×";
-d.onclick=()=>{data.tasks=data.tasks.filter(x=>x.id!==t.id);save();render()};
-el.append(b,d);$("taskHistory").append(el);
-});
+ $("taskList").innerHTML=data.tasks.length?data.tasks.map((x,i)=>`<div class="item itemline"><label style="margin:0;display:flex;align-items:center;gap:8px;color:var(--text)"><input class="check" type="checkbox" ${x.done?"checked":""} onchange="toggleTask(${i},this.checked)"><span style="${x.done?"text-decoration:line-through;opacity:.6":""}">${esc(x.text)}<small class="muted" style="display:block">${x.date} · ${x.duration} min</small></span></label><button class="btn danger small" onclick="deleteTask(${i})">×</button></div>`).join(""):`<div class="empty">No study tasks added.</div>`
 }
-$("addTask").onclick=()=>{
-let name=$("taskName").value.trim(),duration=Number($("taskDuration").value);
-if(!name||duration<5)return alert("කාර්යය සහ කාලය නිවැරදිව ඇතුළත් කරන්න");
-data.tasks.push({id:Date.now(),name,subject:$("taskSubject").value,date:$("taskDate").value||today(),duration,done:false});
-$("taskName").value="";save();render();
-};
-$("saveSettings").onclick=()=>{
-let n=$("settingName").value.trim();if(!n)return alert("නම ඇතුළත් කරන්න");
-data.settings.name=n;data.settings.batch=$("settingBatch").value;
-profiles[profileId].name=n;profiles[profileId].batch=data.settings.batch;save();render();
-alert("සුරකින ලදී");
-};
-$("exportBtn").onclick=()=>{
-save();let blob=new Blob([JSON.stringify({app:"ALSCV7",stream,data},null,2)],{type:"application/json"});
-let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="AL-Study-Backup.json";a.click();URL.revokeObjectURL(a.href);
-};
-$("importBtn").onclick=()=>$("importFile").click();
-$("importFile").onchange=async e=>{
-try{
-let x=JSON.parse(await e.target.files[0].text());
-if(x.app!=="ALSCV7"||x.stream!==stream||!x.data)throw Error();
-if(!confirm("දැනට ඇති දත්ත වෙනුවට Backup දත්ත Restore කරන්නද?"))return;
-data=x.data;save();render();alert("Restore සාර්ථකයි");
-}catch(err){alert("Backup ගොනුව වැරදියි හෝ වෙනත් Stream එකකට අයත්ය");}
-e.target.value="";
-};
-$("switchProfile").onclick=logout;$("logout").onclick=logout;
-function render(){
-if(!data)return;
-setup();
-$("settingName").value=data.settings.name;
-$("settingBatch").value=data.settings.batch;
-renderDashboard();renderMarks();renderMcq();renderSyllabus();renderTasks();
+function toggleTask(i,on){data.tasks[i].done=on;save()}
+function deleteTask(i){data.tasks.splice(i,1);save()}
+function refresh(){
+ if(!data)return;
+ if($("mainApp").classList.contains("hidden"))return;
+ let avg=data.marks.length?Math.round(data.marks.reduce((a,m)=>a+m.score/m.max*100,0)/data.marks.length):0;
+ $("avgScore").textContent=avg+"%";$("testCount").textContent=data.marks.length;
+ let total=0,complete=0;subjects().forEach(s=>{let ts=getTopics(s);total+=ts.length;complete+=(data.done[s]||[]).length});
+ $("doneTopics").textContent=complete+"/"+total;
+ let today=new Date().toISOString().slice(0,10);$("studyTasks").textContent=data.tasks.filter(x=>x.date===today&&!x.done).length;
+ $("profileInfo").textContent=data.name+" · "+data.batch+" · "+data.stream;
+ renderMarks();renderSyllabus();renderTasks();drawChart()
 }
-loadProfiles();
-if(Object.keys(profiles).length)auth("login");else auth("signup");
-</script>
-<script>
-if("serviceWorker" in navigator){
-window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+function drawChart(){
+ let c=$("chart"),ctx=c.getContext("2d"),w=c.width,h=c.height;ctx.clearRect(0,0,w,h);
+ ctx.strokeStyle="#294438";ctx.fillStyle="#9bb4a5";ctx.font="13px Arial";
+ for(let i=0;i<=4;i++){let y=15+i*38;ctx.beginPath();ctx.moveTo(35,y);ctx.lineTo(w-10,y);ctx.stroke();ctx.fillText(100-i*25,4,y+4)}
+ let names=subjects().filter(s=>data.marks.some(m=>m.subject===s));
+ if(!names.length){ctx.fillText("Add marks to display your progress",170,100);return}
+ let colors=["#38d49b","#e9c76b","#7da8ff","#e889b6"];
+ names.forEach((s,k)=>{let arr=data.marks.filter(m=>m.subject===s).slice(-10);ctx.strokeStyle=colors[k%4];ctx.lineWidth=3;ctx.beginPath();arr.forEach((m,i)=>{let x=45+i*(w-65)/Math.max(1,arr.length-1),y=15+(100-m.score/m.max*100)*1.52;if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)});ctx.stroke();arr.forEach((m,i)=>{let x=45+i*(w-65)/Math.max(1,arr.length-1),y=15+(100-m.score/m.max*100)*1.52;ctx.fillStyle=colors[k%4];ctx.beginPath();ctx.arc(x,y,4,0,Math.PI*2);ctx.fill()})})
 }
+function exportBackup(){
+ let blob=new Blob([JSON.stringify({app:"A/L Study Command Center",version:8,data},null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download="AL-Study-Backup-"+new Date().toISOString().slice(0,10)+".json";a.click();URL.revokeObjectURL(url)
+}
+function importBackup(e){
+ let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);let d=x.data||x;if(!d.name||!d.stream||!Array.isArray(d.marks)||!Array.isArray(d.tasks))throw Error();if(confirm("Replace current data with this backup?")){data=d;save();alert("Restore successful.")}}catch(err){alert("Invalid backup file.")}};r.readAsText(f)
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function escJs(s){return String(s).replace(/\\/g,"\\\\").replace(/'/g,"\\'")}
+init();
 </script>
 </body>
 </html>
