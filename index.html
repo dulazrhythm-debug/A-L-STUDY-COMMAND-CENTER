@@ -7,41 +7,30 @@
 <meta name="theme-color" content="#0b1714">
 <title>A/L Study Command Center</title>
 <style>
-:root{
---bg:#091310;--panel:#11221c;--panel2:#172c24;
---line:#294438;--green:#38d49b;--text:#edf8f1;
---muted:#9bb4a5;--red:#ff7777;--gold:#e9c76b;
-}
+:root{--bg:#091310;--panel:#11221c;--panel2:#172c24;--line:#294438;--green:#38d49b;--text:#edf8f1;--muted:#9bb4a5;--red:#ff7777;--gold:#e9c76b}
 *{box-sizing:border-box}
-body{margin:0;background:
-radial-gradient(circle at 15% 15%,#16392b55,transparent 30%),
-radial-gradient(circle at 85% 80%,#164b3850,transparent 32%),var(--bg);
-color:var(--text);font-family:Arial,"Noto Sans Sinhala",sans-serif;min-height:100vh}
+body{margin:0;background:radial-gradient(circle at 15% 15%,#16392b55,transparent 30%),radial-gradient(circle at 85% 80%,#164b3850,transparent 32%),var(--bg);color:var(--text);font-family:Arial,"Noto Sans Sinhala",sans-serif;min-height:100vh}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
-.app{max-width:850px;margin:auto;padding:14px 13px 90px}
+.app{max-width:850px;margin:auto;padding:14px 13px 95px}
 header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:5px 0 18px}
 .brand{display:flex;align-items:center;gap:10px}
 .logo{width:42px;height:42px;border-radius:14px;background:#1c503c;display:grid;place-items:center;color:var(--green);font-weight:900;font-size:20px}
-.brand h1{font-size:16px;margin:0}
-.brand small{color:var(--muted);font-size:10px}
+.brand h1{font-size:16px;margin:0}.brand small{color:var(--muted);font-size:10px}
 .topbtn,.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:11px;padding:10px 13px}
 .btn.primary{background:var(--green);color:#062016;border:0;font-weight:bold}
 .btn.danger{color:#ff9b9b}
 .card{background:linear-gradient(145deg,#142820,#102019);border:1px solid var(--line);border-radius:17px;padding:15px;margin-bottom:13px}
-h2{font-size:18px;margin:5px 0 14px}
-h3{font-size:14px;margin:0 0 10px}
+h2{font-size:18px;margin:5px 0 14px}h3{font-size:14px;margin:0 0 10px}
 p,.muted{color:var(--muted);font-size:12px;line-height:1.6}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .stat{background:#0d1c16;border:1px solid var(--line);border-radius:13px;padding:13px}
-.stat strong{font-size:23px;color:var(--green);display:block;margin-bottom:4px}
-.stat span{font-size:11px;color:var(--muted)}
+.stat strong{font-size:23px;color:var(--green);display:block;margin-bottom:4px}.stat span{font-size:11px;color:var(--muted)}
 label{display:block;font-size:12px;color:var(--muted);margin:10px 0 5px}
 input,select,textarea{width:100%;background:#091710;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px;outline:none}
-input:focus,select:focus,textarea:focus{border-color:var(--green)}
+input:focus,select:focus{border-color:var(--green)}
 textarea{min-height:75px;resize:vertical}
-.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.row>*{flex:1}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}
 .nav{position:fixed;bottom:0;left:0;right:0;background:#0b1914f5;border-top:1px solid var(--line);display:flex;justify-content:center;gap:3px;padding:7px 3px calc(7px + env(safe-area-inset-bottom));z-index:5}
 .nav button{flex:1;max-width:110px;border:0;background:transparent;color:var(--muted);font-size:10px;padding:8px 2px;border-radius:10px}
 .nav button.active{background:#1c3d2e;color:var(--green)}
@@ -49,18 +38,14 @@ textarea{min-height:75px;resize:vertical}
 .page{display:none}.page.active{display:block}
 .progress{height:8px;background:#263b30;border-radius:20px;overflow:hidden;margin:9px 0}
 .progress i{display:block;height:100%;background:var(--green);border-radius:20px}
-.item{padding:10px 0;border-bottom:1px solid #29443888}
-.item:last-child{border:0}
+.item{padding:10px 0;border-bottom:1px solid #29443888}.item:last-child{border:0}
 .itemline{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .check{width:20px;height:20px;accent-color:var(--green)}
-.small{font-size:11px}
-table{width:100%;border-collapse:collapse;font-size:11px}
+.small{font-size:11px}table{width:100%;border-collapse:collapse;font-size:11px}
 td,th{padding:9px 5px;border-bottom:1px solid var(--line);text-align:left}
-th{color:var(--muted)}
-canvas{width:100%;height:190px;display:block}
+th{color:var(--muted)}canvas{width:100%;height:190px;display:block}
 .empty{text-align:center;padding:22px;color:var(--muted);font-size:12px}
-.hidden{display:none!important}
-footer{text-align:center;color:#799486;font-size:10px;padding:18px 0}
+.hidden{display:none!important}footer{text-align:center;color:#799486;font-size:10px;padding:18px 0}
 @media(min-width:700px){.app{padding:22px 22px 95px}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 </head>
@@ -167,34 +152,33 @@ const KEY="asc_v8_profile";
 const syllabi={
 bio:{
 "Biology":["Introduction to Biology","Chemical and Cellular Basis of Life","Evolution and Diversity of Organisms","Plant Form and Function","Animal Form and Function","Genetics","Molecular Biology and Recombinant DNA Technology","Environmental Biology","Microbiology","Applied Biology"],
-physics:["Measurement","Mechanics","Oscillations and Waves","Thermal Physics","Gravitational Field","Electrostatic Field","Magnetic Field","Current Electricity","Electronics","Mechanical Properties of Matter","Matter and Radiation"],
-chemistry:["Atomic Structure","Structure and Bonding","Chemical Calculations","Gaseous State of Matter","Energetics","Chemistry of s, p and d Block Elements","Basic Concepts of Organic Chemistry","Hydrocarbons and Halohydrocarbons","Oxygen Containing Organic Compounds","Nitrogen Containing Organic Compounds","Chemical Kinetics","Equilibrium","Electrochemistry","Industrial Chemistry and Environmental Pollution"]
+"Physics":["Measurement","Mechanics","Oscillations and Waves","Thermal Physics","Gravitational Field","Electrostatic Field","Magnetic Field","Current Electricity","Electronics","Mechanical Properties of Matter","Matter and Radiation"],
+"Chemistry":["Atomic Structure","Structure and Bonding","Chemical Calculations","Gaseous State of Matter","Energetics","Chemistry of s, p and d Block Elements","Basic Concepts of Organic Chemistry","Hydrocarbons and Halohydrocarbons","Oxygen Containing Organic Compounds","Nitrogen Containing Organic Compounds","Chemical Kinetics","Equilibrium","Electrochemistry","Industrial Chemistry and Environmental Pollution"]
 },
 maths:{
 "Combined Mathematics – Pure":["Real Numbers","Functions","Angular Measurements","Rectangular Cartesian System and Straight Line","Circular Functions","Sine Rule and Cosine Rule","Polynomials","Trigonometric Identities","Rational Functions","Index Laws and Logarithmic Laws","Inequalities","Solving Trigonometric Equations","Quadratic Functions and Equations","Inverse Trigonometric Functions","Limits","Derivatives","Applications of Derivatives","Integration","Circle","Permutations and Combinations","Mathematical Induction","Series","Binomial Expansion","Complex Numbers","Matrices"],
 "Combined Mathematics – Applied":["Vectors","Coplanar Forces Acting at a Point","Coplanar Forces Acting on a Rigid Body","Motion in a Straight Line","Projectiles","Equilibrium of Three Coplanar Forces","Friction","Relative Motion","Newton's Laws of Motion","Jointed Rods","Frameworks","Impulse and Collision","Work, Power and Energy","Circular Motion","Simple Harmonic Motion","Centre of Mass","Probability","Statistics"],
-physics:["Measurement","Mechanics","Oscillations and Waves","Thermal Physics","Gravitational Field","Electrostatic Field","Magnetic Field","Current Electricity","Electronics","Mechanical Properties of Matter","Matter and Radiation"],
-chemistry:["Atomic Structure","Structure and Bonding","Chemical Calculations","Gaseous State of Matter","Energetics","Chemistry of s, p and d Block Elements","Basic Concepts of Organic Chemistry","Hydrocarbons and Halohydrocarbons","Oxygen Containing Organic Compounds","Nitrogen Containing Organic Compounds","Chemical Kinetics","Equilibrium","Electrochemistry","Industrial Chemistry and Environmental Pollution"]
+"Physics":["Measurement","Mechanics","Oscillations and Waves","Thermal Physics","Gravitational Field","Electrostatic Field","Magnetic Field","Current Electricity","Electronics","Mechanical Properties of Matter","Matter and Radiation"],
+"Chemistry":["Atomic Structure","Structure and Bonding","Chemical Calculations","Gaseous State of Matter","Energetics","Chemistry of s, p and d Block Elements","Basic Concepts of Organic Chemistry","Hydrocarbons and Halohydrocarbons","Oxygen Containing Organic Compounds","Nitrogen Containing Organic Compounds","Chemical Kinetics","Equilibrium","Electrochemistry","Industrial Chemistry and Environmental Pollution"]
 }
 };
 let data=null,lang="si";
 const $=id=>document.getElementById(id);
-function save(){localStorage.setItem(KEY,JSON.stringify(data));refresh();}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));refresh()}
 function subjects(){return data.stream==="bio"?["Biology","Physics","Chemistry"]:["Combined Mathematics – Pure","Combined Mathematics – Applied","Physics","Chemistry"]}
-function t(si,en){return lang==="si"?si:en}
 function toggleLang(){lang=lang==="si"?"en":"si";$("langBtn").textContent=lang==="si"?"EN":"සිං";document.querySelectorAll("[data-si]").forEach(e=>e.textContent=e.dataset[lang]);refresh()}
 function init(){
  let raw=localStorage.getItem(KEY);
  if(!raw){$("setup").classList.remove("hidden");return}
  try{data=JSON.parse(raw)}catch(e){$("setup").classList.remove("hidden");return}
  if(data.pin){$("login").classList.remove("hidden");$("loginName").textContent=data.name;return}
- openApp();
+ openApp()
 }
 function createProfile(){
  let pin=$("setupPin").value;
  if(pin&&(!/^\d{4,8}$/.test(pin))){alert("PIN must be 4–8 digits.");return}
  data={name:$("setupName").value.trim()||"Student",batch:$("setupBatch").value,stream:$("setupStream").value,pin,marks:[],tasks:[],done:{},custom:{}};
- save();$("setup").classList.add("hidden");openApp()
+ $("setup").classList.add("hidden");openApp();save()
 }
 function unlock(){if($("loginPin").value!==data.pin){alert("Incorrect PIN");return}openApp()}
 function openApp(){
@@ -207,7 +191,7 @@ function buildSubjects(){
  let opts=subjects().map(s=>`<option value="${s}">${s}</option>`).join("");
  $("markSubject").innerHTML=opts;$("syllabusSubject").innerHTML=opts;
  $("bioFields").classList.toggle("hidden",data.stream!=="bio");
- $("mathFields").classList.toggle("hidden",data.stream==="bio");
+ $("mathFields").classList.toggle("hidden",data.stream==="bio")
 }
 function showPage(id,btn){
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));$(id).classList.add("active");
@@ -218,15 +202,17 @@ function showPage(id,btn){
 function addMark(){
  let subject=$("markSubject").value,name=$("markName").value.trim()||"Test",score,max;
  if(data.stream==="bio"){
- let m=Number($("mcq").value),w=Number($("written").value);
  if($("mcq").value===""||$("written").value===""){alert("Enter both marks.");return}
+ let m=Number($("mcq").value),w=Number($("written").value);
  if(m<0||m>50||w<0||w>50){alert("Marks must be between 0 and 50.");return}
  score=m+w;max=100
  }else{
  if($("mathMark").value===""){alert("Enter marks.");return}
- score=Number($("mathMark").value);max=100;if(score<0||score>100){alert("Marks must be 0–100.");return}
+ score=Number($("mathMark").value);max=100;
+ if(score<0||score>100){alert("Marks must be 0–100.");return}
  }
- data.marks.push({subject,name,score,max,date:new Date().toISOString().slice(0,10)});$("markName").value="";$("mcq").value="";$("written").value="";$("mathMark").value="";save()
+ data.marks.push({subject,name,score,max,date:new Date().toISOString().slice(0,10)});
+ $("markName").value="";$("mcq").value="";$("written").value="";$("mathMark").value="";save()
 }
 function renderMarks(){
  $("markList").innerHTML=data.marks.length?data.marks.slice().reverse().map((m,i)=>`<div class="item"><div class="itemline"><b>${esc(m.subject)}</b><b style="color:var(--green)">${m.score}/${m.max}</b></div><div class="muted">${esc(m.name)} · ${m.date} · <button class="btn danger small" onclick="deleteMark(${data.marks.length-1-i})">Delete</button></div></div>`).join(""):`<div class="empty">No results yet.</div>`
@@ -234,8 +220,9 @@ function renderMarks(){
 function deleteMark(i){data.marks.splice(i,1);save()}
 function getTopics(subject){return [...(syllabi[data.stream][subject]||[]),...(data.custom[subject]||[])]}
 function renderSyllabus(){
- let s=$("syllabusSubject").value,topics=getTopics(s);let done=data.done[s]||[];
- $("syllabusList").innerHTML=topics.map((topic,i)=>`<div class="item itemline"><label style="margin:0;display:flex;align-items:center;gap:9px;color:var(--text)"><input class="check" type="checkbox" ${done.includes(topic)?"checked":""} onchange="toggleTopic('${escJs(s)}','${escJs(topic)}',this.checked)">${esc(topic)}</label></div>`).join("");
+ let s=$("syllabusSubject").value;if(!s)return;
+ let topics=getTopics(s),done=data.done[s]||[];
+ $("syllabusList").innerHTML=topics.map(topic=>`<div class="item itemline"><label style="margin:0;display:flex;align-items:center;gap:9px;color:var(--text)"><input class="check" type="checkbox" ${done.includes(topic)?"checked":""} onchange="toggleTopic('${escJs(s)}','${escJs(topic)}',this.checked)">${esc(topic)}</label></div>`).join("")
 }
 function toggleTopic(s,topic,on){let a=data.done[s]||[];data.done[s]=on?[...new Set([...a,topic])]:a.filter(x=>x!==topic);save()}
 function addTopic(){let s=$("syllabusSubject").value,v=$("customTopic").value.trim();if(!v)return;data.custom[s]=data.custom[s]||[];data.custom[s].push(v);$("customTopic").value="";save()}
@@ -250,8 +237,7 @@ function renderTasks(){
 function toggleTask(i,on){data.tasks[i].done=on;save()}
 function deleteTask(i){data.tasks.splice(i,1);save()}
 function refresh(){
- if(!data)return;
- if($("mainApp").classList.contains("hidden"))return;
+ if(!data||$("mainApp").classList.contains("hidden"))return;
  let avg=data.marks.length?Math.round(data.marks.reduce((a,m)=>a+m.score/m.max*100,0)/data.marks.length):0;
  $("avgScore").textContent=avg+"%";$("testCount").textContent=data.marks.length;
  let total=0,complete=0;subjects().forEach(s=>{let ts=getTopics(s);total+=ts.length;complete+=(data.done[s]||[]).length});
@@ -274,7 +260,9 @@ function exportBackup(){
  a.href=url;a.download="AL-Study-Backup-"+new Date().toISOString().slice(0,10)+".json";a.click();URL.revokeObjectURL(url)
 }
 function importBackup(e){
- let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);let d=x.data||x;if(!d.name||!d.stream||!Array.isArray(d.marks)||!Array.isArray(d.tasks))throw Error();if(confirm("Replace current data with this backup?")){data=d;save();alert("Restore successful.")}}catch(err){alert("Invalid backup file.")}};r.readAsText(f)
+ let f=e.target.files[0];if(!f)return;let r=new FileReader();
+ r.onload=()=>{try{let x=JSON.parse(r.result),d=x.data||x;if(!d.name||!d.stream||!Array.isArray(d.marks)||!Array.isArray(d.tasks))throw Error();if(confirm("Replace current data with this backup?")){data=d;save();alert("Restore successful.")}}catch(err){alert("Invalid backup file.")}};
+ r.readAsText(f)
 }
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function escJs(s){return String(s).replace(/\\/g,"\\\\").replace(/'/g,"\\'")}
