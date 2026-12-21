@@ -1,5 +1,5 @@
 
-name: Build Android APK
+name: Build A-L Study Command Center APK
 
 on:
   workflow_dispatch:
@@ -12,14 +12,13 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout source
+      - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
-          cache: npm
+          node-version: 22
 
       - name: Setup Java
         uses: actions/setup-java@v4
@@ -29,17 +28,23 @@ jobs:
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v4
-        with:
-          packages: platform-tools
-          accept-android-sdk-licenses: true
 
       - name: Install dependencies
         run: npm install
 
+      - name: Prepare web application
+        run: |
+          mkdir -p www
+          cp index.html www/index.html
+
+      - name: Configure Capacitor web directory
+        run: |
+          node -e "const fs=require('fs'); const p=require('./capacitor.config.json'); p.webDir='www'; fs.writeFileSync('capacitor.config.json',JSON.stringify(p,null,2));"
+
       - name: Create Android project
         run: npx cap add android
 
-      - name: Sync application
+      - name: Sync Android project
         run: npx cap sync android
 
       - name: Build APK
