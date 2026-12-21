@@ -4,44 +4,32 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#102b27">
-<title>A/L Study Command Center</title>
-
+<title>A/L Study Command Center V2</title>
 <style>
 :root{
- --bg:#0b1514;--panel:#122320;--panel2:#192e29;
- --border:#29423b;--green:#36c995;--text:#f0f7f3;
- --muted:#9aafa6;--gold:#e5bd68;--red:#ef7777;
+--bg:#0b1514;--panel:#122320;--panel2:#192e29;
+--border:#29423b;--green:#36c995;--text:#f0f7f3;
+--muted:#9aafa6;--gold:#e5bd68;--red:#ef7777
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);
- font-family:Arial,"Noto Sans Sinhala",sans-serif}
-button,input,select{font:inherit}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,"Noto Sans Sinhala",sans-serif}
+button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 .app{min-height:100vh;display:flex}
-.sidebar{
- width:250px;background:#10221f;border-right:1px solid var(--border);
- padding:22px 15px;position:fixed;inset:0 auto 0 0;
- overflow-y:auto;z-index:5;transition:.25s
-}
+.sidebar{width:250px;background:#10221f;border-right:1px solid var(--border);padding:22px 15px;position:fixed;inset:0 auto 0 0;overflow-y:auto;z-index:5;transition:.25s}
 .brand{padding:8px 10px 25px;border-bottom:1px solid var(--border)}
 .brand h2{margin:0;color:var(--green);font-size:20px}
 .brand small{color:var(--muted)}
 .nav-title{color:var(--muted);font-size:11px;margin:25px 10px 10px;letter-spacing:1px}
-.nav-btn{
- display:flex;align-items:center;gap:12px;width:100%;border:0;
- background:transparent;color:#c1d1ca;padding:13px 12px;
- border-radius:10px;text-align:left;margin:3px 0
-}
+.nav-btn{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;color:#c1d1ca;padding:13px 12px;border-radius:10px;text-align:left;margin:3px 0}
 .nav-btn:hover,.nav-btn.active{background:#1c3a32;color:var(--green)}
 .main{width:calc(100% - 250px);margin-left:250px;padding:25px;max-width:1600px}
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:25px}
 .top-actions{display:flex;gap:9px;align-items:center}
-select,.control{
- background:var(--panel);border:1px solid var(--border);color:var(--text);
- padding:11px 13px;border-radius:9px;width:100%;min-width:0
-}
+select,.control,textarea{background:var(--panel);border:1px solid var(--border);color:var(--text);padding:11px 13px;border-radius:9px;width:100%;min-width:0}
+textarea{min-height:75px;resize:vertical}
 .top-actions select{width:auto}
-input::placeholder{color:#82988e}
+input::placeholder,textarea::placeholder{color:#82988e}
 .page-title{font-size:25px;margin:0 0 7px}
 .subtitle{color:var(--muted);font-size:13px;line-height:1.7}
 .card{background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:20px}
@@ -51,29 +39,20 @@ input::placeholder{color:#82988e}
 .stat-note{font-size:12px;color:var(--green)}
 .section-title{font-size:17px;margin:25px 0 14px}
 .subject-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
-.subject{
- background:var(--panel2);border:1px solid var(--border);
- border-radius:13px;padding:18px;min-width:0
-}
+.subject{background:var(--panel2);border:1px solid var(--border);border-radius:13px;padding:18px;min-width:0}
 .subject-icon{font-size:26px}
 .subject h3{margin:12px 0 6px;font-size:17px}
 .subject p{font-size:12px;color:var(--muted)}
 .progress{background:#294139;height:8px;border-radius:10px;overflow:hidden;margin:12px 0}
 .progress div{height:100%;background:var(--green);width:0%;transition:.3s}
 .panel-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:15px}
-.action{
- background:#1c4035;color:var(--green);border:1px solid #315c4c;
- padding:10px 14px;border-radius:9px
-}
+.action{background:#1c4035;color:var(--green);border:1px solid #315c4c;padding:10px 14px;border-radius:9px}
 .action:hover{background:#285444}
 .danger{color:var(--red);border-color:#754242;background:#382323}
 .secondary{background:#253630;color:var(--text);border-color:var(--border)}
 .page{display:none}
 .page.active{display:block}
-.list-row{
- padding:13px 0;border-bottom:1px solid var(--border);
- display:flex;justify-content:space-between;align-items:center;gap:12px
-}
+.list-row{padding:13px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:12px}
 .empty{text-align:center;padding:35px 10px;color:var(--muted);line-height:1.8}
 .mobile-menu{display:none}
 .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
@@ -81,966 +60,447 @@ input::placeholder{color:#82988e}
 .field label{font-size:13px;color:var(--muted)}
 .full{grid-column:1/-1}
 .subject-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
-.subject-tab{
- padding:10px 14px;border-radius:9px;background:var(--panel2);
- border:1px solid var(--border);color:var(--text)
-}
+.subject-tab{padding:10px 14px;border-radius:9px;background:var(--panel2);border:1px solid var(--border);color:var(--text)}
 .subject-tab.active{border-color:var(--green);color:var(--green);background:#1c4035}
-.topic-card{
- background:var(--panel2);border:1px solid var(--border);
- border-radius:12px;padding:15px;margin:11px 0
-}
+.topic-card{background:var(--panel2);border:1px solid var(--border);border-radius:12px;padding:15px;margin:11px 0}
 .topic-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
 .topic-name{font-weight:bold;overflow-wrap:anywhere}
-.topic-meta{font-size:12px;color:var(--muted);margin-top:7px}
+.topic-meta{font-size:12px;color:var(--muted);margin-top:7px;line-height:1.8}
 .topic-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
 .small-btn{padding:7px 10px;font-size:12px}
-.tag{
- display:inline-block;font-size:11px;padding:5px 8px;border-radius:20px;
- background:#294139;color:var(--green);margin:4px 3px 0 0
-}
+.tag{display:inline-block;font-size:11px;padding:5px 8px;border-radius:20px;background:#294139;color:var(--green);margin:4px 3px 0 0}
 .tag.weak{background:#49342a;color:#ffc17c}
 .tag.done{background:#1c4035;color:var(--green)}
 .tag.pending{background:#303b38;color:#c0ccc6}
 .progress-line{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--muted)}
-.notice{
- background:#192e29;border:1px solid var(--border);padding:13px;
- border-radius:10px;color:var(--muted);font-size:12px;line-height:1.7
-}
+.notice{background:#192e29;border:1px solid var(--border);padding:13px;border-radius:10px;color:var(--muted);font-size:12px;line-height:1.7}
+.check-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.check-item{background:#10221f;border:1px solid var(--border);border-radius:9px;padding:10px;font-size:12px;display:flex;align-items:center;gap:7px}
+.check-item input{accent-color:var(--green)}
+.badge-line{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.filter-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0}
 footer{margin-top:35px;padding:18px 0;border-top:1px solid var(--border);color:var(--muted);font-size:11px;text-align:center;line-height:2}
 footer strong{color:var(--green);letter-spacing:1px}
-@media(max-width:1000px){
- .grid{grid-template-columns:repeat(2,1fr)}
- .subject-grid{grid-template-columns:1fr}
-}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}.subject-grid{grid-template-columns:1fr}}
 @media(max-width:700px){
- .sidebar{transform:translateX(-100%)}
- .sidebar.open{transform:translateX(0)}
- .main{margin:0;width:100%;padding:16px}
- .mobile-menu{display:block}
- .panel-grid{grid-template-columns:1fr}
- .page-title{font-size:21px}
- .grid{gap:9px}
- .card{padding:14px}
- .stat-value{font-size:22px}
- .topbar{align-items:flex-start}
- .form-grid{grid-template-columns:1fr}
- .full{grid-column:auto}
+.sidebar{transform:translateX(-100%)}
+.sidebar.open{transform:translateX(0)}
+.main{margin:0;width:100%;padding:16px}
+.mobile-menu{display:block}
+.panel-grid{grid-template-columns:1fr}
+.page-title{font-size:21px}
+.grid{gap:9px}
+.card{padding:14px}
+.stat-value{font-size:22px}
+.topbar{align-items:flex-start}
+.form-grid{grid-template-columns:1fr}
+.full{grid-column:auto}
+.check-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 </style>
 </head>
-
 <body>
 <div class="app">
-
 <aside class="sidebar" id="sidebar">
- <div class="brand">
-  <h2>◈ A/L COMMAND</h2>
-  <small>STUDY CENTER</small>
- </div>
-
- <div class="nav-title" data-i="overview">ප්‍රධාන මෙනුව</div>
- <button class="nav-btn active" data-page="dashboard">◈ <span data-i="dashboard">Dashboard</span></button>
- <button class="nav-btn" data-page="planner">▦ <span data-i="planner">Study Planner</span></button>
- <button class="nav-btn" data-page="subjects">◉ <span data-i="subjects">Subjects</span></button>
-
- <div class="nav-title" data-i="performance">කාර්යසාධනය</div>
- <button class="nav-btn" data-page="mcq">✎ <span data-i="mcq">MCQ Tracker</span></button>
- <button class="nav-btn" data-page="weak">⌁ <span data-i="weak">Weak Areas</span></button>
- <button class="nav-btn" data-page="reports">▥ <span data-i="reports">Reports</span></button>
-
- <div class="nav-title" data-i="resources">ඉගෙනුම් සම්පත්</div>
- <button class="nav-btn" data-page="library">▤ <span data-i="library">NIE Library</span></button>
- <button class="nav-btn" data-page="settings">⚙ <span data-i="settings">Settings</span></button>
+<div class="brand"><h2>◈ A/L COMMAND</h2><small>STUDY CENTER · V2</small></div>
+<div class="nav-title">ප්‍රධාන මෙනුව</div>
+<button class="nav-btn active" data-page="dashboard">◈ Dashboard</button>
+<button class="nav-btn" data-page="planner">▦ Study Planner</button>
+<button class="nav-btn" data-page="subjects">◉ Subjects & Syllabus</button>
+<div class="nav-title">කාර්යසාධනය</div>
+<button class="nav-btn" data-page="mcq">✎ MCQ Tracker</button>
+<button class="nav-btn" data-page="weak">⌁ Weak Areas</button>
+<button class="nav-btn" data-page="reports">▥ Reports</button>
+<div class="nav-title">සම්පත්</div>
+<button class="nav-btn" data-page="library">▤ NIE Library</button>
+<button class="nav-btn" data-page="settings">⚙ Settings</button>
 </aside>
 
 <main class="main">
 <header class="topbar">
- <div style="display:flex;gap:12px;align-items:center">
-  <button class="action mobile-menu" id="menuBtn">☰</button>
-  <div>
-   <h1 class="page-title" id="pageTitle">ආයුබෝවන්!</h1>
-   <div class="subtitle" id="pageSub">ඔබගේ අධ්‍යයන මධ්‍යස්ථානයට සාදරයෙන් පිළිගනිමු.</div>
-  </div>
- </div>
- <div class="top-actions">
-  <select id="batchSelect" aria-label="A/L Batch">
-   <option value="2027">2027 A/L</option>
-   <option value="2028">2028 A/L</option>
-   <option value="2029">2029 A/L</option>
-   <option value="2030">2030 A/L</option>
-   <option value="2031">2031 A/L</option>
-  </select>
-  <button class="action" id="langBtn">EN</button>
- </div>
+<div style="display:flex;gap:12px;align-items:center">
+<button class="action mobile-menu" id="menuBtn">☰</button>
+<div><h1 class="page-title" id="pageTitle">ආයුබෝවන්!</h1><div class="subtitle" id="pageSub">ඔබගේ අධ්‍යයන මධ්‍යස්ථානය</div></div>
+</div>
+<div class="top-actions">
+<select id="batchSelect">
+<option>2027</option><option>2028</option><option>2029</option><option>2030</option><option>2031</option>
+</select>
+<button class="action" id="langBtn">EN</button>
+</div>
 </header>
 
-<!-- DASHBOARD -->
 <section class="page active" id="dashboard">
- <div class="grid">
-  <div class="card">
-   <div class="stat-label" data-i="studytime">අධ්‍යයන පැය</div>
-   <div class="stat-value" id="studyHours">0.0 h</div>
-   <div class="stat-note" data-i="today">අද</div>
-  </div>
-  <div class="card">
-   <div class="stat-label" data-i="completed">සම්පූර්ණ කළ වැඩ</div>
-   <div class="stat-value" id="completedCount">0</div>
-   <div class="stat-note" data-i="tasks">සියලුම සැලසුම්</div>
-  </div>
-  <div class="card">
-   <div class="stat-label" data-i="mcqaverage">MCQ සාමාන්‍යය</div>
-   <div class="stat-value" id="mcqAverage">--%</div>
-   <div class="stat-note" data-i="performance">ප්‍රතිඵල</div>
-  </div>
-  <div class="card">
-   <div class="stat-label" data-i="batch">ඔබගේ කණ්ඩායම</div>
-   <div class="stat-value" id="batchValue">2027</div>
-   <div class="stat-note">G.C.E. A/L</div>
-  </div>
- </div>
-
- <h2 class="section-title" data-i="subjects">විෂයයන්</h2>
- <div class="subject-grid" id="dashboardSubjects"></div>
-
- <div class="panel-grid">
-  <div>
-   <h2 class="section-title" data-i="todayplan">අද දින සැලැස්ම</h2>
-   <div class="card" id="todayList"></div>
-  </div>
-  <div>
-   <h2 class="section-title" data-i="quick">ඉක්මන් ප්‍රවේශය</h2>
-   <div class="card">
-    <button class="action" onclick="showPage('planner')" style="width:100%;margin-bottom:10px" data-i="addStudy">+ පාඩමක් සැලසුම් කරන්න</button>
-    <button class="action" onclick="showPage('mcq')" style="width:100%;margin-bottom:10px" data-i="addMCQ">+ MCQ ප්‍රතිඵලයක්</button>
-    <button class="action" onclick="showPage('subjects')" style="width:100%" data-i="viewSubjects">විෂයයන් බලන්න</button>
-   </div>
-  </div>
- </div>
+<div class="grid">
+<div class="card"><div class="stat-label">අධ්‍යයන පැය අද</div><div class="stat-value" id="studyHours">0.0 h</div><div class="stat-note">අද සම්පූර්ණ කළ සැලසුම්</div></div>
+<div class="card"><div class="stat-label">සම්පූර්ණ කළ වැඩ</div><div class="stat-value" id="completedCount">0</div><div class="stat-note">සියලුම සැලසුම්</div></div>
+<div class="card"><div class="stat-label">MCQ සාමාන්‍යය</div><div class="stat-value" id="mcqAverage">--%</div><div class="stat-note">සියලුම ප්‍රතිඵල</div></div>
+<div class="card"><div class="stat-label">A/L කණ්ඩායම</div><div class="stat-value" id="batchValue">2027</div><div class="stat-note">G.C.E. A/L</div></div>
+</div>
+<h2 class="section-title">විෂය ප්‍රගතිය</h2>
+<div class="subject-grid" id="dashboardSubjects"></div>
+<div class="panel-grid">
+<div><h2 class="section-title">අද දින සැලැස්ම</h2><div class="card" id="todayList"></div></div>
+<div><h2 class="section-title">ඉක්මන් ප්‍රවේශය</h2><div class="card">
+<button class="action" onclick="showPage('planner')" style="width:100%;margin-bottom:10px">+ පාඩමක් සැලසුම් කරන්න</button>
+<button class="action" onclick="showPage('subjects')" style="width:100%;margin-bottom:10px">විෂය නිර්දේශ කළමනාකරණය</button>
+<button class="action" onclick="showPage('mcq')" style="width:100%">+ MCQ ප්‍රතිඵලයක්</button>
+</div></div>
+</div>
 </section>
 
-<!-- STUDY PLANNER -->
 <section class="page" id="planner">
- <div class="card">
-  <h2 data-i="planner">Study Planner</h2>
-  <p class="subtitle" data-i="plannerDesc">ඔබගේ දෛනික පාඩම් සැලසුම් කරන්න.</p>
-  <div style="display:grid;gap:12px;max-width:500px">
-   <label data-i="subject">විෂයය</label>
-   <select id="taskSubject">
-    <option value="Biology">Biology</option>
-    <option value="Chemistry">Chemistry</option>
-    <option value="Physics">Physics</option>
-   </select>
-   <label data-i="taskName">පාඩම / කාර්යය</label>
-   <input class="control" id="taskName" placeholder="පාඩමේ නම...">
-   <label data-i="taskDate">දිනය</label>
-   <input class="control" type="date" id="taskDate">
-   <label data-i="duration">කාලය (මිනිත්තු)</label>
-   <input class="control" type="number" min="1" max="1440" id="taskDuration" value="60">
-   <button class="action" id="addTask" data-i="saveTask">සැලසුම සුරකින්න</button>
-  </div>
-  <h3 class="section-title" data-i="allTasks">සියලුම සැලසුම්</h3>
-  <div id="taskList"></div>
- </div>
+<div class="card">
+<h2>Study Planner</h2><p class="subtitle">දෛනික පාඩම් සැලසුම් කරන්න.</p>
+<div style="display:grid;gap:12px;max-width:520px">
+<label>විෂයය</label><select id="taskSubject"><option>Biology</option><option>Chemistry</option><option>Physics</option></select>
+<label>පාඩම / කාර්යය</label><input class="control" id="taskName" placeholder="පාඩමේ නම">
+<label>දිනය</label><input class="control" type="date" id="taskDate">
+<label>කාලය (මිනිත්තු)</label><input class="control" type="number" min="1" max="1440" id="taskDuration" value="60">
+<button class="action" id="addTask">සැලසුම සුරකින්න</button>
+</div>
+<h3 class="section-title">සියලුම සැලසුම්</h3><div id="taskList"></div>
+</div>
 </section>
 
-<!-- SUBJECT MANAGER -->
 <section class="page" id="subjects">
- <div class="card">
-  <h2 data-i="subjectManager">විෂය කළමනාකරණය</h2>
-  <p class="subtitle" data-i="subjectInfo">පාඩම් එකතු කර ප්‍රගතිය නිරීක්ෂණය කරන්න.</p>
-
-  <div class="subject-tabs">
-   <button class="subject-tab active" data-subject="Biology">🧬 Biology</button>
-   <button class="subject-tab" data-subject="Chemistry">⚗️ Chemistry</button>
-   <button class="subject-tab" data-subject="Physics">⚛️ Physics</button>
-  </div>
-
-  <div id="subjectSummary"></div>
-
-  <h3 class="section-title" data-i="addLesson">+ අලුත් පාඩමක් එකතු කරන්න</h3>
-  <div class="form-grid">
-   <div class="field">
-    <label data-i="lessonName">පාඩමේ නම</label>
-    <input class="control" id="lessonName" maxlength="120" placeholder="උදා: සෛලය">
-   </div>
-   <div class="field">
-    <label data-i="lessonUnit">ඒකකය / පාඩම් අංකය (විකල්ප)</label>
-    <input class="control" id="lessonUnit" maxlength="80" placeholder="උදා: ඒකක 01">
-   </div>
-   <div class="field full">
-    <label data-i="lessonNote">සටහන (විකල්ප)</label>
-    <input class="control" id="lessonNote" maxlength="250" placeholder="අමතර සටහනක්...">
-   </div>
-   <div class="field full">
-    <button class="action" id="addLessonBtn">+ පාඩම සුරකින්න</button>
-   </div>
-  </div>
-
-  <h3 class="section-title" data-i="lessonList">පාඩම් ලැයිස්තුව</h3>
-  <div id="lessonList"></div>
- </div>
+<div class="card">
+<h2>විෂය හා විෂය නිර්දේශ කළමනාකරණය</h2>
+<p class="subtitle">12 / 13 ශ්‍රේණි අනුව ඒකක, පාඩම් සහ උපමාතෘකා සංවිධානය කරන්න.</p>
+<div class="subject-tabs">
+<button class="subject-tab active" data-subject="Biology">🧬 Biology</button>
+<button class="subject-tab" data-subject="Chemistry">⚗️ Chemistry</button>
+<button class="subject-tab" data-subject="Physics">⚛️ Physics</button>
+</div>
+<div id="subjectSummary"></div>
+<h3 class="section-title">+ නව පාඩමක් / උපමාතෘකාවක්</h3>
+<div class="form-grid">
+<div class="field"><label>ශ්‍රේණිය</label><select id="lessonGrade"><option value="12">12 ශ්‍රේණිය</option><option value="13">13 ශ්‍රේණිය</option></select></div>
+<div class="field"><label>ඒකක අංකය / නම</label><input class="control" id="lessonUnit" placeholder="උදා: ඒකක 01"></div>
+<div class="field"><label>පාඩමේ නම</label><input class="control" id="lessonName" maxlength="120" placeholder="පාඩමේ නම"></div>
+<div class="field"><label>උපමාතෘකාව</label><input class="control" id="lessonTopic" maxlength="120" placeholder="උපමාතෘකාව (විකල්ප)"></div>
+<div class="field full"><label>සටහන</label><textarea id="lessonNote" placeholder="ඔබගේ සටහනක්..."></textarea></div>
+<div class="field full"><button class="action" id="addLessonBtn">පාඩම සුරකින්න</button><button class="action secondary" id="cancelEdit" style="display:none">සංස්කරණය අවලංගු කරන්න</button></div>
+</div>
+<div class="notice" style="margin-top:14px">සටහන: දැනට ඔබට නිල NIE විෂය නිර්දේශයේ අනුපිළිවෙළට අනුව ඒකක සහ පාඩම් ඇතුළත් කළ හැකියි. නිල ලැයිස්තුව තහවුරු නොකර පෙරනිමි පාඩම් දත්ත ඇතුළත් කර නැත.</div>
+<div class="filter-row">
+<div class="field"><label>ශ්‍රේණිය අනුව පෙරන්න</label><select id="gradeFilter"><option value="all">සියලුම ශ්‍රේණි</option><option value="12">12 ශ්‍රේණිය</option><option value="13">13 ශ්‍රේණිය</option></select></div>
+<div class="field"><label>පාඩම් සොයන්න</label><input class="control" id="lessonSearch" placeholder="නම / ඒකකය..."></div>
+</div>
+<h3 class="section-title">පාඩම් ලැයිස්තුව</h3><div id="lessonList"></div>
+</div>
 </section>
 
-<!-- MCQ -->
 <section class="page" id="mcq">
- <div class="card">
-  <h2 data-i="mcq">MCQ Tracker</h2>
-  <p class="subtitle" data-i="mcqDesc">ඔබගේ MCQ ප්‍රතිඵල සටහන් කරන්න.</p>
-  <div style="display:grid;gap:12px;max-width:500px">
-   <label data-i="subject">විෂයය</label>
-   <select id="mcqSubject">
-    <option value="Biology">Biology</option>
-    <option value="Chemistry">Chemistry</option>
-    <option value="Physics">Physics</option>
-   </select>
-   <label data-i="marks">ලකුණු ලබාගත් ගණන</label>
-   <input class="control" type="number" id="mcqScore" min="0" placeholder="උදා: 35">
-   <label data-i="total">මුළු ප්‍රශ්න ගණන</label>
-   <input class="control" type="number" id="mcqTotal" min="1" value="50">
-   <button class="action" id="saveMcq" data-i="saveResult">ප්‍රතිඵලය සුරකින්න</button>
-  </div>
-  <h3 class="section-title" data-i="history">ප්‍රතිඵල ඉතිහාසය</h3>
-  <div id="mcqList"></div>
- </div>
+<div class="card"><h2>MCQ Tracker</h2><p class="subtitle">MCQ ප්‍රතිඵල සටහන් කරන්න.</p>
+<div style="display:grid;gap:12px;max-width:520px">
+<label>විෂයය</label><select id="mcqSubject"><option>Biology</option><option>Chemistry</option><option>Physics</option></select>
+<label>ලකුණු ලබාගත් ගණන</label><input class="control" type="number" id="mcqScore" min="0">
+<label>මුළු ප්‍රශ්න ගණන</label><input class="control" type="number" id="mcqTotal" min="1" value="50">
+<button class="action" id="saveMcq">ප්‍රතිඵලය සුරකින්න</button>
+</div><h3 class="section-title">ප්‍රතිඵල ඉතිහාසය</h3><div id="mcqList"></div>
+</div>
 </section>
 
-<!-- WEAK AREAS -->
-<section class="page" id="weak">
- <div class="card">
-  <h2 data-i="weak">දුර්වල පාඩම්</h2>
-  <p class="subtitle" data-i="weakDesc">ඔබ දුර්වල ලෙස සලකුණු කළ පාඩම් මෙහි පෙන්වයි.</p>
-  <div id="weakList"></div>
- </div>
-</section>
+<section class="page" id="weak"><div class="card"><h2>දුර්වල පාඩම්</h2><p class="subtitle">වැඩි අවධානයක් අවශ්‍ය පාඩම්.</p><div id="weakList"></div></div></section>
+<section class="page" id="reports"><div class="card"><h2>ප්‍රගති වාර්තා</h2><div id="reportContent"></div></div></section>
 
-<!-- REPORTS -->
-<section class="page" id="reports">
- <div class="card">
-  <h2 data-i="reports">ප්‍රගති වාර්තා</h2>
-  <div id="reportContent"></div>
- </div>
-</section>
+<section class="page" id="library"><div class="card">
+<h2>NIE Resource Library</h2><p class="subtitle">නිල විෂය නිර්දේශයට අදාළ සම්පත්.</p>
+<div class="list-row"><b>Biology</b><span class="stat-label">Grade 12 / 13</span></div>
+<div class="list-row"><b>Chemistry</b><span class="stat-label">Grade 12 / 13</span></div>
+<div class="list-row"><b>Physics</b><span class="stat-label">Grade 12 / 13</span></div>
+<div class="notice" style="margin-top:15px">නිල NIE සම්පත් පොත් සහ විෂය නිර්දේශ තහවුරු කරගෙන අදාළ පාඩම් ලැයිස්තු සහ සම්පත් සම්බන්ධ කරනු ඇත.</div>
+</div></section>
 
-<!-- LIBRARY -->
-<section class="page" id="library">
- <div class="card">
-  <h2 data-i="library">NIE Resource Library</h2>
-  <p class="subtitle" data-i="libraryDesc">නිල විෂය නිර්දේශයට අනුකූල අධ්‍යයන සම්පත්.</p>
-  <div class="list-row"><b>Biology</b><span class="stat-label">Grade 12 / 13</span></div>
-  <div class="list-row"><b>Chemistry</b><span class="stat-label">Grade 12 / 13</span></div>
-  <div class="list-row"><b>Physics</b><span class="stat-label">Grade 12 / 13</span></div>
-  <p class="notice" data-i="libraryComing">නිවැරදි NIE පාඩම් ඒකක සහ අන්තර්ගතය පසුව එකතු වේ.</p>
- </div>
-</section>
-
-<!-- SETTINGS -->
-<section class="page" id="settings">
- <div class="card">
-  <h2 data-i="settings">Settings</h2>
-  <p class="subtitle" data-i="settingsDesc">ඔබගේ අධ්‍යයන සැකසුම්.</p>
-  <div style="display:grid;gap:14px;max-width:450px">
-   <label data-i="batch">A/L කණ්ඩායම</label>
-   <select id="settingsBatch">
-    <option value="2027">2027</option>
-    <option value="2028">2028</option>
-    <option value="2029">2029</option>
-    <option value="2030">2030</option>
-    <option value="2031">2031</option>
-   </select>
-   <button class="action" id="saveSettings" data-i="saveSettings">සැකසුම් සුරකින්න</button>
-  </div>
-
-  <h3 class="section-title" data-i="backup">දත්ත ආරක්ෂාව</h3>
-  <p class="subtitle" data-i="backupDesc">ඔබගේ දත්ත JSON ගොනුවක් ලෙස Backup කරගන්න.</p>
-  <div style="display:flex;gap:10px;flex-wrap:wrap">
-   <button class="action" id="exportData" data-i="export">Backup ලබාගන්න</button>
-   <button class="action secondary" id="importButton" data-i="import">Backup නැවත ලබාගන්න</button>
-   <input type="file" id="importFile" accept=".json,application/json" hidden>
-  </div>
-  <p class="notice" style="margin-top:15px" data-i="backupWarning">Browser දත්ත මැකුණොත් තොරතුරු නැතිවිය හැක. නිතර Backup ලබාගන්න.</p>
- </div>
-</section>
+<section class="page" id="settings"><div class="card">
+<h2>Settings</h2><p class="subtitle">ඔබගේ අධ්‍යයන සැකසුම්.</p>
+<div style="display:grid;gap:12px;max-width:450px">
+<label>A/L කණ්ඩායම</label><select id="settingsBatch"><option>2027</option><option>2028</option><option>2029</option><option>2030</option><option>2031</option></select>
+<button class="action" id="saveSettings">සැකසුම් සුරකින්න</button>
+</div>
+<h3 class="section-title">දත්ත ආරක්ෂාව</h3><p class="subtitle">ඔබගේ සියලු දත්ත Backup කරගන්න.</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<button class="action" id="exportData">Backup ලබාගන්න</button>
+<button class="action secondary" id="importButton">Backup නැවත ලබාගන්න</button>
+<input type="file" id="importFile" accept=".json,application/json" hidden>
+</div>
+<p class="notice" style="margin-top:15px">දත්ත මෙම browser එකේ සුරැකේ. Browser දත්ත මැකුණොත් තොරතුරු නැතිවිය හැකි නිසා නිතර Backup ලබාගන්න.</p>
+</div></section>
 
 <footer>
- A/L STUDY COMMAND CENTER · FOUNDATION V1 + SUBJECT MANAGER V1<br>
- Independent student productivity tool<br>
- <strong>Created &amp; Developed by DULEN SATHMIRA</strong><br>
- All Rights Reserved
+A/L STUDY COMMAND CENTER · V2 NIE SYLLABUS MANAGER<br>
+Independent student productivity tool<br>
+<strong>Created &amp; Developed by DULEN SATHMIRA</strong><br>
+All Rights Reserved
 </footer>
-
 </main>
 </div>
 
 <script>
 "use strict";
-
 const $=id=>document.getElementById(id);
-
-const translations={
-si:{
- overview:"ප්‍රධාන මෙනුව",dashboard:"Dashboard",planner:"Study Planner",
- subjects:"විෂයයන්",performance:"කාර්යසාධනය",mcq:"MCQ Tracker",
- weak:"දුර්වල පාඩම්",reports:"ප්‍රගති වාර්තා",resources:"අධ්‍යයන සම්පත්",
- library:"NIE පුස්තකාලය",settings:"සැකසුම්",studytime:"අධ්‍යයන පැය",
- today:"අද",completed:"සම්පූර්ණ කළ වැඩ",tasks:"සියලුම සැලසුම්",
- mcqaverage:"MCQ සාමාන්‍යය",batch:"ඔබගේ කණ්ඩායම",
- todayplan:"අද දින සැලැස්ම",quick:"ඉක්මන් ප්‍රවේශය",
- addStudy:"+ පාඩමක් සැලසුම් කරන්න",addMCQ:"+ MCQ ප්‍රතිඵලයක්",
- viewSubjects:"විෂයයන් බලන්න",plannerDesc:"ඔබගේ දෛනික පාඩම් සැලසුම් කරන්න.",
- subject:"විෂයය",taskName:"පාඩම / කාර්යය",taskDate:"දිනය",
- duration:"කාලය (මිනිත්තු)",saveTask:"සැලසුම සුරකින්න",
- allTasks:"සියලුම සැලසුම්",subjectManager:"විෂය කළමනාකරණය",
- subjectInfo:"පාඩම් එකතු කර ප්‍රගතිය නිරීක්ෂණය කරන්න.",
- addLesson:"+ අලුත් පාඩමක් එකතු කරන්න",lessonName:"පාඩමේ නම",
- lessonUnit:"ඒකකය / පාඩම් අංකය (විකල්ප)",lessonNote:"සටහන (විකල්ප)",
- lessonList:"පාඩම් ලැයිස්තුව",mcqDesc:"ඔබගේ MCQ ප්‍රතිඵල සටහන් කරන්න.",
- marks:"ලකුණු ලබාගත් ගණන",total:"මුළු ප්‍රශ්න ගණන",
- saveResult:"ප්‍රතිඵලය සුරකින්න",history:"ප්‍රතිඵල ඉතිහාසය",
- weakDesc:"ඔබ දුර්වල ලෙස සලකුණු කළ පාඩම් මෙහි පෙන්වයි.",
- reportsDesc:"ඔබගේ විෂය ප්‍රගතියේ සාරාංශය.",
- libraryDesc:"නිල විෂය නිර්දේශයට අනුකූල අධ්‍යයන සම්පත්.",
- libraryComing:"නිවැරදි NIE පාඩම් ඒකක සහ අන්තර්ගතය පසුව එකතු වේ.",
- settingsDesc:"ඔබගේ අධ්‍යයන සැකසුම්.",saveSettings:"සැකසුම් සුරකින්න",
- backup:"දත්ත ආරක්ෂාව",backupDesc:"ඔබගේ දත්ත JSON ගොනුවක් ලෙස Backup කරගන්න.",
- export:"Backup ලබාගන්න",import:"Backup නැවත ලබාගන්න",
- backupWarning:"Browser දත්ත මැකුණොත් තොරතුරු නැතිවිය හැක. නිතර Backup ලබාගන්න.",
- noTasks:"අදට සැලසුම් කළ වැඩ නැත.",noLessons:"තවම පාඩම් එකතු කර නැත.",
- add:"එකතු කරන්න",done:"සම්පූර්ණයි",pending:"අසම්පූර්ණයි",
- weakTag:"දුර්වලයි",markWeak:"දුර්වල ලෙස සලකුණු කරන්න",
- unmarkWeak:"දුර්වල සලකුණ ඉවත් කරන්න",edit:"සංස්කරණය",
- delete:"මකන්න",completedLessons:"සම්පූර්ණ පාඩම්",
- totalLessons:"මුළු පාඩම්",progress:"ප්‍රගතිය",
- confirmDelete:"මෙම පාඩම මකා දැමීමට අවශ්‍යද?",
- editName:"පාඩමේ නම වෙනස් කරන්න",emptyWeak:"දුර්වල ලෙස සලකුණු කළ පාඩම් නැත.",
- save:"සුරකින්න",cancel:"අවලංගු කරන්න",
- todayTasks:"අද දින",taskDone:"සම්පූර්ණ කළා",taskUndo:"නැවත විවෘත කරන්න",
- noHistory:"තවම ප්‍රතිඵල නැත.",hours:"පැය",minutes:"මිනිත්තු",
- noTopic:"පාඩම් නොමැත",success:"සාර්ථකයි!",
- badFile:"Backup ගොනුව නිවැරදි නැත.",importConfirm:"දැනට ඇති දත්ත වෙනුවට Backup දත්ත ඇතුළත් කරන්නද?",
- exportSuccess:"Backup ගොනුව සකස් කර ඇත.",saved:"සුරකින ලදී."
-},
-en:{
- overview:"MAIN MENU",dashboard:"Dashboard",planner:"Study Planner",
- subjects:"Subjects",performance:"PERFORMANCE",mcq:"MCQ Tracker",
- weak:"Weak Areas",reports:"Progress Reports",resources:"RESOURCES",
- library:"NIE Library",settings:"Settings",studytime:"Study Hours",
- today:"Today",completed:"Completed Tasks",tasks:"All Plans",
- mcqaverage:"MCQ Average",batch:"Your Batch",
- todayplan:"Today's Plan",quick:"Quick Access",
- addStudy:"+ Add Study Task",addMCQ:"+ Add MCQ Result",
- viewSubjects:"View Subjects",plannerDesc:"Plan your daily study sessions.",
- subject:"Subject",taskName:"Lesson / Task",taskDate:"Date",
- duration:"Duration (minutes)",saveTask:"Save Plan",
- allTasks:"All Plans",subjectManager:"Subject Manager",
- subjectInfo:"Add lessons and track your progress.",
- addLesson:"+ Add New Lesson",lessonName:"Lesson Name",
- lessonUnit:"Unit / Lesson Number (optional)",lessonNote:"Note (optional)",
- lessonList:"Lesson List",mcqDesc:"Record your MCQ results.",
- marks:"Marks obtained",total:"Total questions",
- saveResult:"Save Result",history:"Result History",
- weakDesc:"Lessons marked as weak appear here.",
- reportsDesc:"Your subject progress summary.",
- libraryDesc:"Learning resources aligned with the official syllabus.",
- libraryComing:"NIE lesson units and content will be added later.",
- settingsDesc:"Manage your study settings.",saveSettings:"Save Settings",
- backup:"Data Backup",backupDesc:"Export your data as a JSON backup file.",
- export:"Export Backup",import:"Restore Backup",
- backupWarning:"Browser data may be lost if browser storage is cleared. Back up regularly.",
- noTasks:"No tasks planned for today.",noLessons:"No lessons added yet.",
- add:"Add",done:"Completed",pending:"Pending",
- weakTag:"Weak",markWeak:"Mark as weak",unmarkWeak:"Remove weak mark",
- edit:"Edit",delete:"Delete",confirmDelete:"Delete this lesson?",
- editName:"Change lesson name",save:"Save",cancel:"Cancel",
- emptyWeak:"No weak lessons marked.",completedLessons:"Completed lessons",
- totalLessons:"Total lessons",progress:"Progress",
- todayTasks:"Today",taskDone:"Complete",taskUndo:"Reopen",
- noHistory:"No results yet.",hours:"hours",minutes:"minutes",
- noTopic:"No lessons",success:"Success!",badFile:"Invalid backup file.",
- importConfirm:"Replace current data with backup data?",
- exportSuccess:"Backup file created.",saved:"Saved."
-}
+const SUBJECTS={
+Biology:{icon:"🧬",si:"ජීව විද්‍යාව",en:"Biology"},
+Chemistry:{icon:"⚗️",si:"රසායන විද්‍යාව",en:"Chemistry"},
+Physics:{icon:"⚛️",si:"භෞතික විද්‍යාව",en:"Physics"}
 };
-
-const pageTitles={
-dashboard:["ආයුබෝවන්!","ඔබගේ අධ්‍යයන මධ්‍යස්ථානය"],
-planner:["Study Planner","ඔබගේ දෛනික සැලැස්ම"],
-subjects:["විෂය කළමනාකරණය","විෂයයන් තුන"],
-mcq:["MCQ Tracker","ප්‍රතිඵල සටහන් කිරීම"],
-weak:["දුර්වල පාඩම්","ඔබගේ අවධානය යොමු කළ යුතු කොටස්"],
-reports:["ප්‍රගති වාර්තා","ඔබගේ අධ්‍යයන ප්‍රගතිය"],
-library:["NIE Library","විෂය සම්පත්"],
-settings:["සැකසුම්","App Settings"]
-};
-
-const englishTitles={
-dashboard:["Welcome!","Welcome to your study workspace."],
-planner:["Study Planner","Manage your daily study sessions."],
-subjects:["Subject Manager","Manage your A/L subjects."],
-mcq:["MCQ Tracker","Record your examination results."],
-weak:["Weak Areas","Identify topics needing attention."],
-reports:["Progress Reports","Review your learning progress."],
-library:["NIE Library","Study resources and syllabus."],
-settings:["Settings","Personalize your workspace."]
-};
-
-function getData(key,fallback){
- try{
-  const value=JSON.parse(localStorage.getItem(key));
-  return value===null?fallback:value;
- }catch(e){return fallback}
-}
-function saveData(key,value){
- try{
-  localStorage.setItem(key,JSON.stringify(value));
-  return true;
- }catch(e){
-  alert("Storage error. Please export a backup.");
-  return false;
- }
-}
-
-let lang=getData("asc_lang","si");
-if(!["si","en"].includes(lang))lang="si";
-let tasks=getData("asc_tasks",[]);
-let results=getData("asc_mcq",[]);
-let lessons=getData("asc_lessons",[]);
+const KEYS={tasks:"asc_tasks",results:"asc_mcq",lessons:"asc_lessons",batch:"asc_batch",lang:"asc_lang"};
+function getData(k,f){try{let x=JSON.parse(localStorage.getItem(k));return x===null?f:x}catch(e){return f}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){alert("දත්ත සුරැකීමට ඉඩ ප්‍රමාණවත් නැත. Backup ලබාගන්න.");return false}}
+let tasks=getData(KEYS.tasks,[]);
+let results=getData(KEYS.results,[]);
+let lessons=getData(KEYS.lessons,[]);
+let batch=String(getData(KEYS.batch,"2027"));
+let lang=getData(KEYS.lang,"si");
 if(!Array.isArray(tasks))tasks=[];
 if(!Array.isArray(results))results=[];
 if(!Array.isArray(lessons))lessons=[];
-
-let batch=String(getData("asc_batch","2027"));
-let currentPage="dashboard";
-let selectedSubject="Biology";
-let editingLessonId=null;
-
-const subjectInfo={
- Biology:{icon:"🧬",si:"ජීව විද්‍යාව",en:"Biology"},
- Chemistry:{icon:"⚗️",si:"රසායන විද්‍යාව",en:"Chemistry"},
- Physics:{icon:"⚛️",si:"භෞතික විද්‍යාව",en:"Physics"}
+if(!["si","en"].includes(lang))lang="si";
+let selectedSubject="Biology",editingId=null,currentPage="dashboard";
+const today=()=>{let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const sn=s=>SUBJECTS[s]?.[lang]||s;
+const T={
+si:{done:"සම්පූර්ණයි",pending:"අසම්පූර්ණයි",weak:"දුර්වලයි",markWeak:"දුර්වල ලෙස සලකුණු කරන්න",unweak:"දුර්වල සලකුණ ඉවත් කරන්න",complete:"සම්පූර්ණ කළා",reopen:"නැවත විවෘත කරන්න",edit:"සංස්කරණය",del:"මකන්න",save:"සුරකින්න",cancel:"අවලංගු කරන්න",noLessons:"පාඩම් එකතු කර නැත.",noTasks:"සැලසුම් නැත.",noResults:"ප්‍රතිඵල නැත.",progress:"ප්‍රගතිය",total:"මුළු පාඩම්",completed:"සම්පූර්ණ පාඩම්",confirm:"මෙය මකා දැමීමට අවශ්‍යද?",theory:"Theory",mcq:"MCQ",essay:"Essay",practical:"Practical"},
+en:{done:"Completed",pending:"Pending",weak:"Weak",markWeak:"Mark weak",unweak:"Remove weak",complete:"Complete",reopen:"Reopen",edit:"Edit",del:"Delete",save:"Save",cancel:"Cancel",noLessons:"No lessons added.",noTasks:"No tasks.",noResults:"No results.",progress:"Progress",total:"Total lessons",completed:"Completed lessons",confirm:"Delete this item?",theory:"Theory",mcq:"MCQ",essay:"Essay",practical:"Practical"}
 };
-
-function tr(key){
- return translations[lang][key]||key;
-}
-function subjectName(subject){
- return subjectInfo[subject]?.[lang]||subject;
-}
-function todayString(){
- const d=new Date();
- return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
-}
-function escapeText(value){
- return String(value??"").replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
-}
-
-function translate(){
- document.documentElement.lang=lang;
- document.querySelectorAll("[data-i]").forEach(el=>{
-  const key=el.dataset.i;
-  if(translations[lang][key])el.textContent=translations[lang][key];
- });
- $("langBtn").textContent=lang==="si"?"EN":"සිං";
- const t=lang==="si"?pageTitles[currentPage]:englishTitles[currentPage];
- $("pageTitle").textContent=t[0];
- $("pageSub").textContent=t[1];
-}
-
+const tr=k=>T[lang][k]||k;
+function subjectLessons(s){return lessons.filter(l=>l.subject===s)}
+function topicPercent(l){let a=l.work||{};return ["theory","mcq","essay","practical"].filter(k=>a[k]).length*25}
+function subjectPercent(s){let a=subjectLessons(s);if(!a.length)return 0;return Math.round(a.reduce((n,l)=>n+topicPercent(l),0)/(a.length*100)*100)}
 function showPage(id){
- if(!$ (id))return;
- currentPage=id;
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- document.querySelectorAll(".nav-btn").forEach(b=>b.classList.remove("active"));
- $(id).classList.add("active");
- const nav=document.querySelector(`[data-page="${id}"]`);
- if(nav)nav.classList.add("active");
- $("sidebar").classList.remove("open");
- translate();
- render();
- window.scrollTo(0,0);
+if(!$ (id))return;
+currentPage=id;
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
+$(id).classList.add("active");$("sidebar").classList.remove("open");
+const titles={dashboard:["ආයුබෝවන්!","ඔබගේ අධ්‍යයන මධ්‍යස්ථානය"],planner:["Study Planner","දෛනික සැලසුම්"],subjects:["විෂය හා විෂය නිර්දේශය","Syllabus Manager V2"],mcq:["MCQ Tracker","ප්‍රතිඵල සටහන් කිරීම"],weak:["දුර්වල පාඩම්","Weak Areas"],reports:["ප්‍රගති වාර්තා","Progress Reports"],library:["NIE Library","අධ්‍යයන සම්පත්"],settings:["සැකසුම්","App Settings"]};
+let t=titles[id];$("pageTitle").textContent=lang==="en"?({dashboard:"Welcome!",planner:"Study Planner",subjects:"Syllabus Manager",mcq:"MCQ Tracker",weak:"Weak Areas",reports:"Progress Reports",library:"NIE Library",settings:"Settings"}[id]):t[0];
+$("pageSub").textContent=lang==="en"?t[1]:t[1];
+render();window.scrollTo(0,0);
 }
-
-document.querySelectorAll(".nav-btn").forEach(btn=>{
- btn.addEventListener("click",()=>showPage(btn.dataset.page));
-});
+document.querySelectorAll(".nav-btn").forEach(b=>b.onclick=()=>showPage(b.dataset.page));
 $("menuBtn").onclick=()=>$("sidebar").classList.toggle("open");
-
-$("langBtn").onclick=()=>{
- lang=lang==="si"?"en":"si";
- saveData("asc_lang",lang);
- translate();
- render();
-};
-
-$("batchSelect").value=batch;
-$("settingsBatch").value=batch;
-$("batchValue").textContent=batch;
-
-$("batchSelect").onchange=()=>{
- batch=$("batchSelect").value;
- $("settingsBatch").value=batch;
- $("batchValue").textContent=batch;
- saveData("asc_batch",batch);
-};
-
-$("saveSettings").onclick=()=>{
- batch=$("settingsBatch").value;
- $("batchSelect").value=batch;
- $("batchValue").textContent=batch;
- saveData("asc_batch",batch);
- alert(tr("saved"));
-};
-
-$("taskDate").value=todayString();
+$("langBtn").onclick=()=>{lang=lang==="si"?"en":"si";save(KEYS.lang,lang);$("langBtn").textContent=lang==="si"?"EN":"සිං";render();};
+$("langBtn").textContent=lang==="si"?"EN":"සිං";
+$("batchSelect").value=batch;$("settingsBatch").value=batch;
+function setBatch(v){batch=v;save(KEYS.batch,batch);$("batchSelect").value=batch;$("settingsBatch").value=batch;$("batchValue").textContent=batch}
+$("batchSelect").onchange=e=>setBatch(e.target.value);
+$("saveSettings").onclick=()=>{setBatch($("settingsBatch").value);alert("සුරකින ලදී.");};
+$("taskDate").value=today();
 
 $("addTask").onclick=()=>{
- const name=$("taskName").value.trim();
- const subject=$("taskSubject").value;
- const date=$("taskDate").value;
- const duration=Number($("taskDuration").value);
-
- if(!name||!date||!Number.isInteger(duration)||duration<1||duration>1440){
-  alert(lang==="si"?"කරුණාකර නිවැරදි තොරතුරු ඇතුළත් කරන්න.":"Please enter valid details.");
-  return;
- }
- tasks.push({id:Date.now(),name,subject,date,duration,done:false});
- if(!saveData("asc_tasks",tasks))return;
- $("taskName").value="";
- render();
- alert(tr("saved"));
+let name=$("taskName").value.trim(),date=$("taskDate").value,duration=Number($("taskDuration").value);
+if(!name||!date||!Number.isInteger(duration)||duration<1||duration>1440){alert("නිවැරදි තොරතුරු ඇතුළත් කරන්න.");return}
+tasks.push({id:Date.now(),name,subject:$("taskSubject").value,date,duration,done:false});
+if(save(KEYS.tasks,tasks)){$("taskName").value="";render();alert("සුරකින ලදී.");}
 };
-
+function taskRow(t){
+let row=document.createElement("div");row.className="list-row";
+let info=document.createElement("div"),name=document.createElement("b"),meta=document.createElement("div");
+name.textContent=t.name;meta.className="stat-label";meta.textContent=`${sn(t.subject)} · ${t.date} · ${t.duration} min`;info.append(name,meta);
+let actions=document.createElement("div"),btn=document.createElement("button"),del=document.createElement("button");
+btn.className="action small-btn";btn.textContent=t.done?"✓":tr("complete");btn.onclick=()=>{t.done=!t.done;save(KEYS.tasks,tasks);render()};
+del.className="action danger small-btn";del.textContent="×";del.onclick=()=>{if(confirm(tr("confirm"))){tasks=tasks.filter(x=>x.id!==t.id);save(KEYS.tasks,tasks);render()}};
+actions.append(btn,del);row.append(info,actions);return row;
+}
+function renderTasks(){
+$("taskList").innerHTML="";$("todayList").innerHTML="";
+let sorted=tasks.slice().sort((a,b)=>a.date.localeCompare(b.date));
+if(!sorted.length)$("taskList").innerHTML=`<div class="empty">${tr("noTasks")}</div>`;
+sorted.forEach(t=>$("taskList").append(taskRow(t)));
+let todays=tasks.filter(t=>t.date===today());
+if(!todays.length)$("todayList").innerHTML=`<div class="empty">${tr("noTasks")}</div>`;
+todays.forEach(t=>$("todayList").append(taskRow(t)));
+}
 $("saveMcq").onclick=()=>{
- const subject=$("mcqSubject").value;
- const score=Number($("mcqScore").value);
- const total=Number($("mcqTotal").value);
-
- if(!Number.isInteger(score)||!Number.isInteger(total)||total<1||score<0||score>total){
-  alert(lang==="si"?"කරුණාකර නිවැරදි ලකුණු ඇතුළත් කරන්න.":"Please enter valid marks.");
-  return;
- }
- results.push({
-  id:Date.now(),subject,score,total,
-  percent:Math.round(score/total*100),
-  date:todayString()
- });
- if(!saveData("asc_mcq",results))return;
- $("mcqScore").value="";
- render();
- alert(tr("saved"));
+let score=Number($("mcqScore").value),total=Number($("mcqTotal").value);
+if(!Number.isInteger(score)||!Number.isInteger(total)||total<1||score<0||score>total){alert("නිවැරදි ලකුණු ඇතුළත් කරන්න.");return}
+results.push({id:Date.now(),subject:$("mcqSubject").value,score,total,percent:Math.round(score/total*100),date:today()});
+if(save(KEYS.results,results)){$("mcqScore").value="";render();alert("සුරකින ලදී.");}
 };
-
-/* SUBJECT MANAGER */
-
-document.querySelectorAll(".subject-tab").forEach(btn=>{
- btn.onclick=()=>{
-  selectedSubject=btn.dataset.subject;
-  document.querySelectorAll(".subject-tab").forEach(b=>b.classList.remove("active"));
-  btn.classList.add("active");
-  renderSubjects();
- };
+function renderMCQ(){
+let list=$("mcqList");list.innerHTML="";
+if(!results.length){list.innerHTML=`<div class="empty">${tr("noResults")}</div>`;return}
+results.slice().reverse().forEach(r=>{
+let row=document.createElement("div");row.className="list-row";
+let info=document.createElement("span");info.textContent=`${sn(r.subject)} · ${r.date}`;
+let score=document.createElement("b");score.textContent=`${r.score}/${r.total} (${r.percent}%)`;
+let del=document.createElement("button");del.className="action danger small-btn";del.textContent="×";
+del.onclick=()=>{if(confirm(tr("confirm"))){results=results.filter(x=>x.id!==r.id);save(KEYS.results,results);render()}};
+row.append(info,score,del);list.append(row);
 });
+}
 
+/* SUBJECT AND SYLLABUS */
+document.querySelectorAll(".subject-tab").forEach(b=>b.onclick=()=>{
+selectedSubject=b.dataset.subject;
+document.querySelectorAll(".subject-tab").forEach(x=>x.classList.toggle("active",x===b));
+renderSubjects();
+});
+function clearForm(){
+editingId=null;$("lessonName").value="";$("lessonUnit").value="";$("lessonTopic").value="";$("lessonNote").value="";
+$("lessonGrade").value="12";$("addLessonBtn").textContent="පාඩම සුරකින්න";$("cancelEdit").style.display="none";
+}
+$("cancelEdit").onclick=clearForm;
 $("addLessonBtn").onclick=()=>{
- const name=$("lessonName").value.trim();
- const unit=$("lessonUnit").value.trim();
- const note=$("lessonNote").value.trim();
-
- if(!name){
-  alert(lang==="si"?"පාඩමේ නම ඇතුළත් කරන්න.":"Enter a lesson name.");
-  $("lessonName").focus();
-  return;
- }
-
- if(editingLessonId!==null){
-  const lesson=lessons.find(l=>l.id===editingLessonId);
-  if(lesson){
-   lesson.name=name;
-   lesson.unit=unit;
-   lesson.note=note;
-  }
-  editingLessonId=null;
-  $("addLessonBtn").textContent=lang==="si"?"+ පාඩම සුරකින්න":"+ Save Lesson";
- }else{
-  lessons.push({
-   id:Date.now(),subject:selectedSubject,name,unit,note,
-   done:false,weak:false,created:todayString()
-  });
- }
-
- if(!saveData("asc_lessons",lessons))return;
- $("lessonName").value="";
- $("lessonUnit").value="";
- $("lessonNote").value="";
- render();
+let name=$("lessonName").value.trim();
+if(!name){alert("පාඩමේ නම ඇතුළත් කරන්න.");$("lessonName").focus();return}
+let item={
+grade:$("lessonGrade").value,unit:$("lessonUnit").value.trim(),
+name,topic:$("lessonTopic").value.trim(),note:$("lessonNote").value.trim()
 };
-
-function subjectLessons(subject){
- return lessons.filter(l=>l.subject===subject);
+if(editingId!==null){
+let l=lessons.find(x=>x.id===editingId);
+if(l)Object.assign(l,item);
+}else{
+lessons.push({id:Date.now(),subject:selectedSubject,...item,done:false,weak:false,work:{theory:false,mcq:false,essay:false,practical:false},created:today()});
 }
-function subjectProgress(subject){
- const arr=subjectLessons(subject);
- if(!arr.length)return 0;
- return Math.round(arr.filter(l=>l.done).length/arr.length*100);
-}
-
-function renderSubjects(){
- document.querySelectorAll(".subject-tab").forEach(b=>{
-  b.classList.toggle("active",b.dataset.subject===selectedSubject);
- });
-
- const arr=subjectLessons(selectedSubject);
- const completed=arr.filter(l=>l.done).length;
- const weak=arr.filter(l=>l.weak).length;
- const percent=arr.length?Math.round(completed/arr.length*100):0;
-
- $("subjectSummary").innerHTML=`
-  <div class="subject">
-   <div class="subject-icon">${subjectInfo[selectedSubject].icon}</div>
-   <h3>${subjectName(selectedSubject)}</h3>
-   <div class="progress-line">
-    <span>${tr("progress")}</span><b>${percent}%</b>
-   </div>
-   <div class="progress"><div style="width:${percent}%"></div></div>
-   <div class="progress-line">
-    <span>${tr("totalLessons")}: ${arr.length}</span>
-    <span>${tr("completedLessons")}: ${completed}</span>
-   </div>
-   <div class="progress-line" style="margin-top:8px">
-    <span>${tr("weakTag")}: ${weak}</span>
-    <span>${arr.length-completed} ${tr("pending")}</span>
-   </div>
-  </div>`;
-
- const list=$("lessonList");
- list.innerHTML="";
-
- if(!arr.length){
-  list.innerHTML=`<div class="empty">${tr("noLessons")}</div>`;
-  return;
- }
-
- arr.forEach(lesson=>{
-  const card=document.createElement("div");
-  card.className="topic-card";
-
-  const head=document.createElement("div");
-  head.className="topic-head";
-
-  const info=document.createElement("div");
-  info.style.minWidth="0";
-
-  const name=document.createElement("div");
-  name.className="topic-name";
-  name.textContent=lesson.name;
-
-  const meta=document.createElement("div");
-  meta.className="topic-meta";
-  meta.textContent=[lesson.unit,lesson.note].filter(Boolean).join(" · ");
-
-  const tags=document.createElement("div");
-  tags.innerHTML=`
-   <span class="tag ${lesson.done?"done":"pending"}">${lesson.done?tr("done"):tr("pending")}</span>
-   ${lesson.weak?`<span class="tag weak">${tr("weakTag")}</span>`:""}`;
-
-  info.append(name,meta,tags);
-  head.append(info);
-  card.append(head);
-
-  const actions=document.createElement("div");
-  actions.className="topic-actions";
-
-  const completeBtn=document.createElement("button");
-  completeBtn.className="action small-btn";
-  completeBtn.textContent=lesson.done?tr("taskUndo"):tr("taskDone");
-  completeBtn.onclick=()=>updateLesson(lesson.id,{done:!lesson.done});
-
-  const weakBtn=document.createElement("button");
-  weakBtn.className="action secondary small-btn";
-  weakBtn.textContent=lesson.weak?tr("unmarkWeak"):tr("markWeak");
-  weakBtn.onclick=()=>updateLesson(lesson.id,{weak:!lesson.weak});
-
-  const editBtn=document.createElement("button");
-  editBtn.className="action secondary small-btn";
-  editBtn.textContent=tr("edit");
-  editBtn.onclick=()=>editLesson(lesson.id);
-
-  const deleteBtn=document.createElement("button");
-  deleteBtn.className="action danger small-btn";
-  deleteBtn.textContent=tr("delete");
-  deleteBtn.onclick=()=>deleteLesson(lesson.id);
-
-  actions.append(completeBtn,weakBtn,editBtn,deleteBtn);
-  card.append(actions);
-  list.append(card);
- });
-}
-
-function updateLesson(id,changes){
- const lesson=lessons.find(l=>l.id===id);
- if(!lesson)return;
- Object.assign(lesson,changes);
- if(saveData("asc_lessons",lessons))render();
-}
+if(save(KEYS.lessons,lessons)){clearForm();render();alert("සුරකින ලදී.");}
+};
+$("gradeFilter").onchange=renderSubjects;
+$("lessonSearch").oninput=renderSubjects;
 
 function editLesson(id){
- const lesson=lessons.find(l=>l.id===id);
- if(!lesson)return;
- editingLessonId=id;
- $("lessonName").value=lesson.name;
- $("lessonUnit").value=lesson.unit||"";
- $("lessonNote").value=lesson.note||"";
- $("addLessonBtn").textContent=tr("save");
- $("lessonName").scrollIntoView({behavior:"smooth",block:"center"});
- $("lessonName").focus();
+let l=lessons.find(x=>x.id===id);if(!l)return;
+editingId=id;$("lessonGrade").value=l.grade||"12";$("lessonUnit").value=l.unit||"";
+$("lessonName").value=l.name;$("lessonTopic").value=l.topic||"";$("lessonNote").value=l.note||"";
+$("addLessonBtn").textContent=tr("save");$("cancelEdit").style.display="inline-block";
+$("lessonName").scrollIntoView({behavior:"smooth",block:"center"});
 }
-
-function deleteLesson(id){
- if(!confirm(tr("confirmDelete")))return;
- lessons=lessons.filter(l=>l.id!==id);
- if(editingLessonId===id)editingLessonId=null;
- saveData("asc_lessons",lessons);
- render();
+function changeWork(id,key,value){
+let l=lessons.find(x=>x.id===id);if(!l)return;
+if(!l.work)l.work={theory:false,mcq:false,essay:false,practical:false};
+l.work[key]=value;save(KEYS.lessons,lessons);render();
 }
-
-/* TASKS */
-
-function toggleTask(id){
- const task=tasks.find(t=>t.id===id);
- if(!task)return;
- task.done=!task.done;
- saveData("asc_tasks",tasks);
- render();
-}
-
-function renderTaskRow(task){
- const row=document.createElement("div");
- row.className="list-row";
-
- const info=document.createElement("div");
- const name=document.createElement("b");
- name.textContent=task.name;
- const detail=document.createElement("div");
- detail.className="stat-label";
- detail.textContent=`${subjectName(task.subject)} · ${task.date} · ${task.duration} ${tr("minutes")}`;
- info.append(name,detail);
-
- const button=document.createElement("button");
- button.className="action small-btn";
- button.textContent=task.done?"✓":tr("taskDone");
- button.onclick=()=>toggleTask(task.id);
-
- row.append(info,button);
- return row;
-}
-
-function renderTasks(){
- const list=$("taskList");
- const todayList=$("todayList");
- list.innerHTML="";
- todayList.innerHTML="";
-
- const sorted=tasks.slice().sort((a,b)=>a.date.localeCompare(b.date));
- if(!sorted.length){
-  list.innerHTML=`<div class="empty">${tr("noTasks")}</div>`;
- }else{
-  sorted.forEach(task=>list.append(renderTaskRow(task)));
- }
-
- const todays=tasks.filter(t=>t.date===todayString());
- if(!todays.length){
-  todayList.innerHTML=`<div class="empty">${tr("noTasks")}</div>`;
- }else{
-  todays.forEach(task=>todayList.append(renderTaskRow(task)));
- }
-}
-
-/* MCQ */
-
-function renderMCQ(){
- const list=$("mcqList");
- list.innerHTML="";
- if(!results.length){
-  list.innerHTML=`<div class="empty">${tr("noHistory")}</div>`;
-  return;
- }
-
- results.slice().reverse().forEach(r=>{
-  const row=document.createElement("div");
-  row.className="list-row";
-  const info=document.createElement("span");
-  info.textContent=`${subjectName(r.subject)} · ${r.date}`;
-  const score=document.createElement("b");
-  score.textContent=`${r.score}/${r.total} (${r.percent}%)`;
-  row.append(info,score);
-  list.append(row);
- });
+function renderSubjects(){
+document.querySelectorAll(".subject-tab").forEach(b=>b.classList.toggle("active",b.dataset.subject===selectedSubject));
+let all=subjectLessons(selectedSubject),complete=all.filter(l=>topicPercent(l)===100).length;
+let weak=all.filter(l=>l.weak).length,pct=subjectPercent(selectedSubject);
+$("subjectSummary").innerHTML=`<div class="subject">
+<div class="subject-icon">${SUBJECTS[selectedSubject].icon}</div><h3>${sn(selectedSubject)}</h3>
+<div class="progress-line"><span>${tr("progress")}</span><b>${pct}%</b></div>
+<div class="progress"><div style="width:${pct}%"></div></div>
+<div class="progress-line"><span>${tr("total")}: ${all.length}</span><span>${tr("completed")}: ${complete}</span></div>
+<div class="progress-line" style="margin-top:8px"><span>${tr("weak")}: ${weak}</span><span>${all.length-complete} ${tr("pending")}</span></div></div>`;
+let grade=$("gradeFilter").value,search=$("lessonSearch").value.toLowerCase().trim();
+let filtered=all.filter(l=>(grade==="all"||String(l.grade||"12")===grade)&&
+`${l.name} ${l.unit||""} ${l.topic||""}`.toLowerCase().includes(search));
+let list=$("lessonList");list.innerHTML="";
+if(!filtered.length){list.innerHTML=`<div class="empty">${tr("noLessons")}</div>`;return}
+filtered.sort((a,b)=>Number(a.grade||12)-Number(b.grade||12)||(a.unit||"").localeCompare(b.unit||""));
+filtered.forEach(l=>{
+if(!l.work)l.work={theory:false,mcq:false,essay:false,practical:false};
+let card=document.createElement("div");card.className="topic-card";
+let head=document.createElement("div");head.className="topic-head";
+let info=document.createElement("div");info.style.minWidth="0";
+let title=document.createElement("div");title.className="topic-name";title.textContent=l.name;
+let meta=document.createElement("div");meta.className="topic-meta";
+meta.textContent=`${l.grade||"12"} ශ්‍රේණිය · ${l.unit||"ඒකකයක් නැත"}${l.topic?" · "+l.topic:""}${l.note?" · "+l.note:""}`;
+info.append(title,meta);head.append(info);card.append(head);
+let tags=document.createElement("div");tags.className="badge-line";
+tags.innerHTML=`<span class="tag">${topicPercent(l)}% ${tr("progress")}</span>${l.weak?`<span class="tag weak">${tr("weak")}</span>`:""}`;
+card.append(tags);
+let checks=document.createElement("div");checks.className="check-grid";
+[["theory","Theory"],["mcq","MCQ"],["essay","Essay"],["practical","Practical"]].forEach(([key,label])=>{
+let wrap=document.createElement("label");wrap.className="check-item";
+let cb=document.createElement("input");cb.type="checkbox";cb.checked=!!l.work[key];
+cb.onchange=()=>changeWork(l.id,key,cb.checked);
+let text=document.createElement("span");text.textContent=label;
+wrap.append(cb,text);checks.append(wrap);
+});
+card.append(checks);
+let actions=document.createElement("div");actions.className="topic-actions";
+let weakBtn=document.createElement("button");weakBtn.className="action secondary small-btn";weakBtn.textContent=l.weak?tr("unweak"):tr("markWeak");weakBtn.onclick=()=>{l.weak=!l.weak;save(KEYS.lessons,lessons);render()};
+let edit=document.createElement("button");edit.className="action secondary small-btn";edit.textContent=tr("edit");edit.onclick=()=>editLesson(l.id);
+let del=document.createElement("button");del.className="action danger small-btn";del.textContent=tr("del");del.onclick=()=>{if(confirm(tr("confirm"))){lessons=lessons.filter(x=>x.id!==l.id);save(KEYS.lessons,lessons);render()}};
+actions.append(weakBtn,edit,del);card.append(actions);list.append(card);
+});
 }
 
 /* WEAK AREAS */
-
 function renderWeak(){
- const list=$("weakList");
- list.innerHTML="";
- const weakLessons=lessons.filter(l=>l.weak);
-
- if(!weakLessons.length){
-  list.innerHTML=`<div class="empty">${tr("emptyWeak")}</div>`;
-  return;
- }
-
- weakLessons.forEach(l=>{
-  const row=document.createElement("div");
-  row.className="list-row";
-  const info=document.createElement("div");
-  const name=document.createElement("b");
-  name.textContent=l.name;
-  const detail=document.createElement("div");
-  detail.className="stat-label";
-  detail.textContent=subjectName(l.subject)+(l.unit?" · "+l.unit:"");
-  info.append(name,detail);
-
-  const button=document.createElement("button");
-  button.className="action secondary small-btn";
-  button.textContent=tr("unmarkWeak");
-  button.onclick=()=>updateLesson(l.id,{weak:false});
-  row.append(info,button);
-  list.append(row);
- });
+let list=$("weakList");list.innerHTML="";
+let arr=lessons.filter(l=>l.weak);
+if(!arr.length){list.innerHTML='<div class="empty">දුර්වල ලෙස සලකුණු කළ පාඩම් නැත.</div>';return}
+arr.forEach(l=>{
+let row=document.createElement("div");row.className="list-row";
+let info=document.createElement("div"),name=document.createElement("b"),meta=document.createElement("div");
+name.textContent=l.name;meta.className="stat-label";meta.textContent=`${sn(l.subject)} · ${l.grade||"12"} ශ්‍රේණිය · ${l.unit||""}`;
+info.append(name,meta);
+let btn=document.createElement("button");btn.className="action secondary small-btn";btn.textContent=tr("unweak");
+btn.onclick=()=>{l.weak=false;save(KEYS.lessons,lessons);render()};
+row.append(info,btn);list.append(row);
+});
 }
 
-/* REPORTS */
-
-function renderReports(){
- const content=$("reportContent");
- content.innerHTML="";
-
- Object.keys(subjectInfo).forEach(subject=>{
-  const arr=subjectLessons(subject);
-  const completed=arr.filter(l=>l.done).length;
-  const percent=arr.length?Math.round(completed/arr.length*100):0;
-  const weak=arr.filter(l=>l.weak).length;
-
-  const card=document.createElement("div");
-  card.className="subject";
-  card.style.marginBottom="12px";
-  card.innerHTML=`
-   <h3>${subjectInfo[subject].icon} ${subjectName(subject)}</h3>
-   <div class="progress-line">
-    <span>${tr("progress")}</span><b>${percent}%</b>
-   </div>
-   <div class="progress"><div style="width:${percent}%"></div></div>
-   <div class="progress-line">
-    <span>${tr("completedLessons")}: ${completed}/${arr.length}</span>
-    <span>${tr("weakTag")}: ${weak}</span>
-   </div>`;
-  content.append(card);
- });
-}
-
-/* DASHBOARD */
-
+/* DASHBOARD AND REPORTS */
 function renderDashboard(){
- const area=$("dashboardSubjects");
- area.innerHTML="";
-
- Object.keys(subjectInfo).forEach(subject=>{
-  const arr=subjectLessons(subject);
-  const percent=subjectProgress(subject);
-  const card=document.createElement("div");
-  card.className="subject";
-  card.innerHTML=`
-   <div class="subject-icon">${subjectInfo[subject].icon}</div>
-   <h3>${subjectName(subject)}</h3>
-   <p>${arr.length} ${tr("totalLessons")}</p>
-   <div class="progress"><div style="width:${percent}%"></div></div>
-   <div class="progress-line"><span>${tr("progress")}</span><b>${percent}%</b></div>`;
-  card.style.cursor="pointer";
-  card.onclick=()=>showPage("subjects");
-  area.append(card);
- });
-
- const completed=tasks.filter(t=>t.done).length;
- $("completedCount").textContent=completed;
-
- const todayTasks=tasks.filter(t=>t.date===todayString());
- const minutes=todayTasks.filter(t=>t.done).reduce((sum,t)=>sum+Number(t.duration||0),0);
- $("studyHours").textContent=(minutes/60).toFixed(1)+" h";
-
- const avg=results.length?
-  Math.round(results.reduce((s,r)=>s+r.percent,0)/results.length):null;
- $("mcqAverage").textContent=avg===null?"--%":avg+"%";
- $("batchValue").textContent=batch;
+$("dashboardSubjects").innerHTML="";
+Object.keys(SUBJECTS).forEach(s=>{
+let arr=subjectLessons(s),p=subjectPercent(s),card=document.createElement("div");
+card.className="subject";card.innerHTML=`<div class="subject-icon">${SUBJECTS[s].icon}</div><h3>${sn(s)}</h3>
+<p>${arr.length} ${tr("total")}</p><div class="progress"><div style="width:${p}%"></div></div>
+<div class="progress-line"><span>${tr("progress")}</span><b>${p}%</b></div>`;
+card.onclick=()=>{selectedSubject=s;showPage("subjects")};card.style.cursor="pointer";
+$("dashboardSubjects").append(card);
+});
+let done=tasks.filter(t=>t.done);$("completedCount").textContent=done.length;
+let mins=done.filter(t=>t.date===today()).reduce((n,t)=>n+Number(t.duration||0),0);
+$("studyHours").textContent=(mins/60).toFixed(1)+" h";
+let avg=results.length?Math.round(results.reduce((n,r)=>n+r.percent,0)/results.length):null;
+$("mcqAverage").textContent=avg===null?"--%":avg+"%";
+$("batchValue").textContent=batch;
 }
-
-/* BACKUP */
-
-$("exportData").onclick=()=>{
- const backup={
-  app:"AL Study Command Center",
-  version:1,
-  exportedAt:new Date().toISOString(),
-  tasks,results,lessons,batch,lang
- };
- const blob=new Blob([JSON.stringify(backup,null,2)],{type:"application/json"});
- const url=URL.createObjectURL(blob);
- const a=document.createElement("a");
- a.href=url;
- a.download="AL-Study-Command-Center-Backup.json";
- a.click();
- URL.revokeObjectURL(url);
- alert(tr("exportSuccess"));
-};
-
-$("importButton").onclick=()=>$("importFile").click();
-
-$("importFile").onchange=async e=>{
- const file=e.target.files[0];
- if(!file)return;
- try{
-  const data=JSON.parse(await file.text());
-  if(!data||!Array.isArray(data.tasks)||!Array.isArray(data.results)||!Array.isArray(data.lessons)){
-   throw new Error("Invalid backup");
-  }
-  if(!confirm(tr("importConfirm")))return;
-
-  tasks=data.tasks;
-  results=data.results;
-  lessons=data.lessons;
-  batch=String(data.batch||"2027");
-  if(!["2027","2028","2029","2030","2031"].includes(batch))batch="2027";
-  lang=["si","en"].includes(data.lang)?data.lang:lang;
-
-  saveData("asc_tasks",tasks);
-  saveData("asc_mcq",results);
-  saveData("asc_lessons",lessons);
-  saveData("asc_batch",batch);
-  saveData("asc_lang",lang);
-
-  $("batchSelect").value=batch;
-  $("settingsBatch").value=batch;
-  translate();
-  render();
-  alert(tr("saved"));
- }catch(err){
-  alert(tr("badFile"));
- }finally{
-  e.target.value="";
- }
-};
-
+function renderReports(){
+let area=$("reportContent");area.innerHTML="";
+Object.keys(SUBJECTS).forEach(s=>{
+let arr=subjectLessons(s),p=subjectPercent(s);
+let done=arr.filter(l=>topicPercent(l)===100).length;
+let card=document.createElement("div");card.className="subject";card.style.marginBottom="12px";
+card.innerHTML=`<h3>${SUBJECTS[s].icon} ${sn(s)}</h3>
+<div class="progress-line"><span>${tr("progress")}</span><b>${p}%</b></div>
+<div class="progress"><div style="width:${p}%"></div></div>
+<div class="progress-line"><span>${tr("completed")}: ${done}/${arr.length}</span><span>${tr("weak")}: ${arr.filter(l=>l.weak).length}</span></div>
+<div class="progress-line" style="margin-top:8px"><span>12 ශ්‍රේණිය: ${arr.filter(l=>l.grade==="12").length}</span><span>13 ශ්‍රේණිය: ${arr.filter(l=>l.grade==="13").length}</span></div>`;
+area.append(card);
+});
+}
 function render(){
- renderDashboard();
- renderTasks();
- renderSubjects();
- renderMCQ();
- renderWeak();
- renderReports();
+renderDashboard();renderTasks();renderSubjects();renderMCQ();renderWeak();renderReports();
 }
 
-translate();
+/* BACKUP: V1 DATA IS RETAINED */
+$("exportData").onclick=()=>{
+let data={app:"AL Study Command Center",version:2,exportedAt:new Date().toISOString(),tasks,results,lessons,batch,lang};
+let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+let url=URL.createObjectURL(blob),a=document.createElement("a");
+a.href=url;a.download="AL-Study-Command-Center-Backup.json";a.click();
+setTimeout(()=>URL.revokeObjectURL(url),1500);
+};
+$("importButton").onclick=()=>$("importFile").click();
+$("importFile").onchange=async e=>{
+let file=e.target.files[0];if(!file)return;
+try{
+let data=JSON.parse(await file.text());
+if(!data||!Array.isArray(data.tasks)||!Array.isArray(data.results)||!Array.isArray(data.lessons))throw Error("invalid");
+if(!confirm("දැනට ඇති දත්ත වෙනුවට Backup දත්ත ඇතුළත් කරන්නද?"))return;
+let newBatch=String(data.batch||"2027");
+if(!["2027","2028","2029","2030","2031"].includes(newBatch))newBatch="2027";
+if(!save(KEYS.tasks,data.tasks)||!save(KEYS.results,data.results)||!save(KEYS.lessons,data.lessons))throw Error("storage");
+tasks=data.tasks;results=data.results;lessons=data.lessons;batch=newBatch;
+lang=["si","en"].includes(data.lang)?data.lang:lang;
+save(KEYS.batch,batch);save(KEYS.lang,lang);
+$("batchSelect").value=batch;$("settingsBatch").value=batch;
+$("langBtn").textContent=lang==="si"?"EN":"සිං";
+render();alert("Backup සාර්ථකව ලබාගත්තා.");
+}catch(err){alert("Backup ගොනුව නිවැරදි නැත හෝ සුරැකීමට නොහැකි විය.");}
+finally{e.target.value=""}
+};
+
+$("batchValue").textContent=batch;
+$("langBtn").textContent=lang==="si"?"EN":"සිං";
 render();
 </script>
 </body>
