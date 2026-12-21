@@ -3,66 +3,98 @@
 <html lang="si">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#0b1714">
-<title>A/L Study Command Center</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#091510">
+<title>A/L Study Command Center V9</title>
 <style>
-:root{--bg:#091310;--panel:#11221c;--panel2:#172c24;--line:#294438;--green:#38d49b;--text:#edf8f1;--muted:#9bb4a5;--red:#ff7777;--gold:#e9c76b}
+:root{
+--bg:#091510;--panel:#11231b;--panel2:#193126;--line:#29483a;
+--green:#38d49b;--text:#edf8f1;--muted:#9bb4a5;
+--red:#ff7777;--gold:#e9c76b
+}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(circle at 15% 15%,#16392b55,transparent 30%),radial-gradient(circle at 85% 80%,#164b3850,transparent 32%),var(--bg);color:var(--text);font-family:Arial,"Noto Sans Sinhala",sans-serif;min-height:100vh}
+body{
+margin:0;color:var(--text);min-height:100vh;
+font-family:Arial,"Noto Sans Sinhala",sans-serif;
+background:
+radial-gradient(circle at 10% 10%,#1a513533,transparent 32%),
+radial-gradient(circle at 90% 75%,#17604433,transparent 35%),
+url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170' viewBox='0 0 170 170'%3E%3Cg fill='none' stroke='%2338d49b' stroke-opacity='.055' stroke-width='1.5'%3E%3Cpath d='M25 30l8-8 8 8-8 8zM120 30a12 12 0 1 0 0 24 12 12 0 0 0 0-24zM35 120h25m-12-12v24M110 110l20 20m0-20l-20 20M20 75q10-15 20 0t20 0M105 75q12-18 24 0t24 0'/%3E%3C/g%3E%3C/svg%3E"),
+var(--bg)
+}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
-.app{max-width:850px;margin:auto;padding:14px 13px 95px}
+.app{max-width:900px;margin:auto;padding:13px 12px 105px}
 header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:5px 0 18px}
 .brand{display:flex;align-items:center;gap:10px}
-.logo{width:42px;height:42px;border-radius:14px;background:#1c503c;display:grid;place-items:center;color:var(--green);font-weight:900;font-size:20px}
-.brand h1{font-size:16px;margin:0}.brand small{color:var(--muted);font-size:10px}
+.logo{width:43px;height:43px;border-radius:14px;background:#1c503c;display:grid;place-items:center;color:var(--green);font-weight:900;font-size:20px}
+.brand h1{font-size:15px;margin:0}.brand small{color:var(--muted);font-size:10px}
 .topbtn,.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:11px;padding:10px 13px}
 .btn.primary{background:var(--green);color:#062016;border:0;font-weight:bold}
 .btn.danger{color:#ff9b9b}
-.card{background:linear-gradient(145deg,#142820,#102019);border:1px solid var(--line);border-radius:17px;padding:15px;margin-bottom:13px}
+.btn:active,.topbtn:active{transform:scale(.97)}
+.card{background:linear-gradient(145deg,#142820f2,#102019f2);border:1px solid var(--line);border-radius:17px;padding:15px;margin-bottom:13px}
 h2{font-size:18px;margin:5px 0 14px}h3{font-size:14px;margin:0 0 10px}
 p,.muted{color:var(--muted);font-size:12px;line-height:1.6}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.stat{background:#0d1c16;border:1px solid var(--line);border-radius:13px;padding:13px}
-.stat strong{font-size:23px;color:var(--green);display:block;margin-bottom:4px}.stat span{font-size:11px;color:var(--muted)}
+.stat{background:#0d1c16;border:1px solid var(--line);border-radius:13px;padding:13px;min-width:0}
+.stat strong{font-size:23px;color:var(--green);display:block;margin-bottom:4px;overflow-wrap:anywhere}
+.stat span{font-size:11px;color:var(--muted)}
 label{display:block;font-size:12px;color:var(--muted);margin:10px 0 5px}
-input,select,textarea{width:100%;background:#091710;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px;outline:none}
-input:focus,select:focus{border-color:var(--green)}
+input,select,textarea{width:100%;background:#091710;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px;outline:none;min-width:0}
+input:focus,select:focus,textarea:focus{border-color:var(--green)}
 textarea{min-height:75px;resize:vertical}
-.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row>*{flex:1;min-width:0}
 .nav{position:fixed;bottom:0;left:0;right:0;background:#0b1914f5;border-top:1px solid var(--line);display:flex;justify-content:center;gap:3px;padding:7px 3px calc(7px + env(safe-area-inset-bottom));z-index:5}
-.nav button{flex:1;max-width:110px;border:0;background:transparent;color:var(--muted);font-size:10px;padding:8px 2px;border-radius:10px}
+.nav button{flex:1;max-width:120px;min-width:0;border:0;background:transparent;color:var(--muted);font-size:10px;padding:8px 2px;border-radius:10px}
 .nav button.active{background:#1c3d2e;color:var(--green)}
-.nav button span{display:block;font-size:18px;margin-bottom:3px}
+.nav button svg{display:block;width:21px;height:21px;margin:0 auto 4px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav button b{font-weight:600}
 .page{display:none}.page.active{display:block}
 .progress{height:8px;background:#263b30;border-radius:20px;overflow:hidden;margin:9px 0}
 .progress i{display:block;height:100%;background:var(--green);border-radius:20px}
-.item{padding:10px 0;border-bottom:1px solid #29443888}.item:last-child{border:0}
+.item{padding:10px 0;border-bottom:1px solid #29443888}
+.item:last-child{border:0}
 .itemline{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.check{width:20px;height:20px;accent-color:var(--green)}
-.small{font-size:11px}table{width:100%;border-collapse:collapse;font-size:11px}
+.itemline>*{min-width:0}
+.check{width:20px;height:20px;accent-color:var(--green);flex:0 0 20px}
+.small{font-size:11px}
+table{width:100%;border-collapse:collapse;font-size:11px}
 td,th{padding:9px 5px;border-bottom:1px solid var(--line);text-align:left}
-th{color:var(--muted)}canvas{width:100%;height:190px;display:block}
+th{color:var(--muted)}
+canvas{width:100%;height:190px;display:block}
 .empty{text-align:center;padding:22px;color:var(--muted);font-size:12px}
-.hidden{display:none!important}footer{text-align:center;color:#799486;font-size:10px;padding:18px 0}
-@media(min-width:700px){.app{padding:22px 22px 95px}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.hidden{display:none!important}
+.pagination{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}
+.pagination button{padding:8px 12px}
+footer{text-align:center;color:#799486;font-size:10px;padding:22px 0 10px;line-height:1.8}
+.footer-name{color:var(--green);font-weight:bold;font-size:12px}
+@media(min-width:700px){.app{padding:22px 22px 105px}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:370px){.nav button{font-size:9px}.nav button svg{width:19px;height:19px}.card{padding:12px}.brand h1{font-size:13px}}
 </style>
 </head>
 <body>
 <div class="app">
 <header>
- <div class="brand"><div class="logo">A+</div><div><h1>A/L STUDY COMMAND</h1><small>STUDY CENTER · V8</small></div></div>
+ <div class="brand">
+  <div class="logo">A+</div>
+  <div><h1>A/L STUDY COMMAND</h1><small>UNLIMITED EDITION · V9</small></div>
+ </div>
  <button class="topbtn" id="langBtn" onclick="toggleLang()">EN</button>
 </header>
 
 <section id="setup" class="card hidden">
  <h2 data-si="ඔබේ Study Profile එක සකසන්න" data-en="Set up your study profile">ඔබේ Study Profile එක සකසන්න</h2>
- <label data-si="නම" data-en="Name">නම</label><input id="setupName" placeholder="Your name">
+ <label data-si="නම" data-en="Name">නම</label>
+ <input id="setupName" placeholder="Your name">
  <label data-si="A/L වර්ෂය" data-en="A/L Batch">A/L වර්ෂය</label>
  <select id="setupBatch"><option>2027</option><option>2028</option><option>2029</option><option>2030</option><option>2031</option></select>
  <label data-si="විෂය ධාරාව" data-en="Stream">විෂය ධාරාව</label>
- <select id="setupStream"><option value="bio">ජීව විද්‍යා / Biology</option><option value="maths">ගණිත / Mathematics</option></select>
+ <select id="setupStream">
+  <option value="bio">ජීව විද්‍යා / Biology</option>
+  <option value="maths">ගණිත / Mathematics</option>
+ </select>
  <label data-si="PIN අංකය (විකල්පයි)" data-en="PIN (optional)">PIN අංකය (විකල්පයි)</label>
  <input id="setupPin" type="password" inputmode="numeric" maxlength="8" placeholder="4–8 digits">
  <button class="btn primary" style="width:100%;margin-top:15px" onclick="createProfile()" data-si="ආරම්භ කරන්න" data-en="Get Started">ආරම්භ කරන්න</button>
@@ -71,7 +103,8 @@ th{color:var(--muted)}canvas{width:100%;height:190px;display:block}
 
 <section id="login" class="card hidden">
  <h2 data-si="නැවත සාදරයෙන් පිළිගනිමු" data-en="Welcome back">නැවත සාදරයෙන් පිළිගනිමු</h2>
- <p id="loginName"></p><label>PIN</label><input id="loginPin" type="password" inputmode="numeric">
+ <p id="loginName"></p>
+ <label>PIN</label><input id="loginPin" type="password" inputmode="numeric">
  <button class="btn primary" onclick="unlock()" data-si="විවෘත කරන්න" data-en="Unlock">විවෘත කරන්න</button>
  <button class="btn" onclick="resetProfile()" data-si="Profile reset" data-en="Reset profile">Profile reset</button>
 </section>
@@ -84,71 +117,143 @@ th{color:var(--muted)}canvas{width:100%;height:190px;display:block}
   <div class="grid">
    <div class="stat"><strong id="avgScore">0%</strong><span data-si="සාමාන්‍ය ලකුණු" data-en="Average score">සාමාන්‍ය ලකුණු</span></div>
    <div class="stat"><strong id="doneTopics">0</strong><span data-si="සම්පූර්ණ කළ පාඩම්" data-en="Topics completed">සම්පූර්ණ කළ පාඩම්</span></div>
-   <div class="stat"><strong id="studyTasks">0</strong><span data-si="අද කළ යුතු වැඩ" data-en="Study tasks">අද කළ යුතු වැඩ</span></div>
+   <div class="stat"><strong id="studyTasks">0</strong><span data-si="අද කළ යුතු වැඩ" data-en="Today's tasks">අද කළ යුතු වැඩ</span></div>
    <div class="stat"><strong id="testCount">0</strong><span data-si="ඇතුළත් කළ ප්‍රතිඵල" data-en="Recorded results">ඇතුළත් කළ ප්‍රතිඵල</span></div>
   </div>
  </div>
- <div class="card"><h3 data-si="ප්‍රගති සටහන" data-en="Progress chart">ප්‍රගති සටහන</h3><canvas id="chart" width="700" height="190"></canvas><p class="small" data-si="ලකුණු ඇතුළත් කළ පසු ප්‍රස්ථාරය යාවත්කාලීන වේ." data-en="The chart updates when you add marks.">ලකුණු ඇතුළත් කළ පසු ප්‍රස්ථාරය යාවත්කාලීන වේ.</p></div>
- <div class="card"><h3 data-si="ඉක්මන් සබැඳි" data-en="Quick actions">ඉක්මන් සබැඳි</h3><div class="row">
- <button class="btn" onclick="showPage('marks')" data-si="ලකුණු ඇතුළත් කරන්න" data-en="Add marks">ලකුණු ඇතුළත් කරන්න</button>
- <button class="btn" onclick="showPage('planner')" data-si="කාලසටහන" data-en="Planner">කාලසටහන</button></div></div>
+ <div class="card">
+  <h3 data-si="ප්‍රගති සටහන" data-en="Progress chart">ප්‍රගති සටහන</h3>
+  <label data-si="කාලසීමාව" data-en="Date range">කාලසීමාව</label>
+  <select id="chartRange" onchange="drawChart()">
+   <option value="all">සියල්ල / All time</option>
+   <option value="30">අවසන් දින 30 / Last 30 days</option>
+   <option value="90">අවසන් දින 90 / Last 90 days</option>
+   <option value="365">අවසන් වසර / Last 365 days</option>
+  </select>
+  <canvas id="chart" width="700" height="190"></canvas>
+  <p class="small" data-si="ලකුණු ඇතුළත් කළ පසු ප්‍රස්ථාරය යාවත්කාලීන වේ." data-en="The chart updates when you add marks.">ලකුණු ඇතුළත් කළ පසු ප්‍රස්ථාරය යාවත්කාලීන වේ.</p>
+ </div>
+ <div class="card">
+  <h3 data-si="ඉක්මන් සබැඳි" data-en="Quick actions">ඉක්මන් සබැඳි</h3>
+  <div class="row">
+   <button class="btn" onclick="showPage('marks')" data-si="ලකුණු ඇතුළත් කරන්න" data-en="Add marks">ලකුණු ඇතුළත් කරන්න</button>
+   <button class="btn" onclick="showPage('planner')" data-si="කාලසටහන" data-en="Planner">කාලසටහන</button>
+  </div>
+ </div>
 </section>
 
 <section class="page" id="marks">
- <div class="card"><h2 data-si="ලකුණු සහ විභාග ප්‍රතිඵල" data-en="Marks & exam results">ලකුණු සහ විභාග ප්‍රතිඵල</h2>
- <p data-si="Bio stream: MCQ /50 + ලිඛිත /50. Maths stream: Pure සහ Applied වෙන වෙනම /100." data-en="Biology stream: MCQ /50 + written /50. Maths stream: Pure and Applied separately /100.">Bio stream: MCQ /50 + ලිඛිත /50. Maths stream: Pure සහ Applied වෙන වෙනම /100.</p>
- <label data-si="විෂය" data-en="Subject">විෂය</label><select id="markSubject"></select>
- <label data-si="විභාගය / සටහන" data-en="Test name">විභාගය / සටහන</label><input id="markName" placeholder="Monthly test 1">
- <div id="bioFields"><div class="row"><div><label>MCQ / 50</label><input id="mcq" type="number" min="0" max="50"></div><div><label data-si="ලිඛිත / 50" data-en="Written / 50">ලිඛිත / 50</label><input id="written" type="number" min="0" max="50"></div></div></div>
- <div id="mathFields" class="hidden"><label data-si="ලකුණු / 100" data-en="Marks / 100">ලකුණු / 100</label><input id="mathMark" type="number" min="0" max="100"></div>
- <button class="btn primary" style="margin-top:12px;width:100%" onclick="addMark()" data-si="ප්‍රතිඵලය සුරකින්න" data-en="Save result">ප්‍රතිඵලය සුරකින්න</button>
+ <div class="card">
+  <h2 data-si="ලකුණු සහ විභාග ප්‍රතිඵල" data-en="Marks & exam results">ලකුණු සහ විභාග ප්‍රතිඵල</h2>
+  <p data-si="Biology: MCQ /50 + ලිඛිත /50. Mathematics: Pure සහ Applied වෙන වෙනම /100." data-en="Biology: MCQ /50 + written /50. Mathematics: Pure and Applied separately /100.">Biology: MCQ /50 + ලිඛිත /50. Mathematics: Pure සහ Applied වෙන වෙනම /100.</p>
+  <label data-si="විෂය" data-en="Subject">විෂය</label><select id="markSubject"></select>
+  <label data-si="විභාගය / සටහන" data-en="Test name">විභාගය / සටහන</label><input id="markName" placeholder="Monthly test 1">
+  <label data-si="දිනය" data-en="Date">දිනය</label><input id="markDate" type="date">
+  <div id="bioFields">
+   <div class="row">
+    <div><label>MCQ / 50</label><input id="mcq" type="number" min="0" max="50"></div>
+    <div><label data-si="ලිඛිත / 50" data-en="Written / 50">ලිඛිත / 50</label><input id="written" type="number" min="0" max="50"></div>
+   </div>
+  </div>
+  <div id="mathFields" class="hidden">
+   <label data-si="ලකුණු / 100" data-en="Marks / 100">ලකුණු / 100</label>
+   <input id="mathMark" type="number" min="0" max="100">
+  </div>
+  <button class="btn primary" style="margin-top:12px;width:100%" onclick="addMark()" data-si="ප්‍රතිඵලය සුරකින්න" data-en="Save result">ප්‍රතිඵලය සුරකින්න</button>
  </div>
- <div class="card"><h3 data-si="ප්‍රතිඵල ඉතිහාසය" data-en="Result history">ප්‍රතිඵල ඉතිහාසය</h3><div id="markList"></div></div>
+ <div class="card">
+  <h3 data-si="ප්‍රතිඵල ඉතිහාසය" data-en="Result history">ප්‍රතිඵල ඉතිහාසය</h3>
+  <div id="markList"></div>
+  <div id="markPagination" class="pagination"></div>
+ </div>
 </section>
 
 <section class="page" id="syllabus">
- <div class="card"><h2 data-si="විෂය නිර්දේශ ප්‍රගතිය" data-en="Syllabus progress">විෂය නිර්දේශ ප්‍රගතිය</h2>
- <p data-si="පාඩමක් අවසන් කළ විට checkbox එක සලකුණු කරන්න." data-en="Tick each topic when you complete it.">පාඩමක් අවසන් කළ විට checkbox එක සලකුණු කරන්න.</p>
- <label data-si="විෂය තෝරන්න" data-en="Choose subject">විෂය තෝරන්න</label><select id="syllabusSubject" onchange="renderSyllabus()"></select>
- <div id="syllabusList"></div>
- <label data-si="ඔබේ අමතර පාඩමක් එක් කරන්න" data-en="Add a custom topic">ඔබේ අමතර පාඩමක් එක් කරන්න</label>
- <div class="row"><input id="customTopic" placeholder="Topic name"><button class="btn" onclick="addTopic()">+</button></div>
+ <div class="card">
+  <h2 data-si="විෂය නිර්දේශ ප්‍රගතිය" data-en="Syllabus progress">විෂය නිර්දේශ ප්‍රගතිය</h2>
+  <p data-si="පාඩමක් අවසන් කළ විට checkbox එක සලකුණු කරන්න." data-en="Tick each topic when you complete it.">පාඩමක් අවසන් කළ විට checkbox එක සලකුණු කරන්න.</p>
+  <label data-si="විෂය තෝරන්න" data-en="Choose subject">විෂය තෝරන්න</label>
+  <select id="syllabusSubject" onchange="renderSyllabus()"></select>
+  <div id="syllabusList"></div>
+  <label data-si="ඔබේ අමතර පාඩමක් එක් කරන්න" data-en="Add a custom topic">ඔබේ අමතර පාඩමක් එක් කරන්න</label>
+  <div class="row"><input id="customTopic" placeholder="Topic name"><button class="btn" onclick="addTopic()">+</button></div>
  </div>
 </section>
 
 <section class="page" id="planner">
- <div class="card"><h2 data-si="අධ්‍යයන සැලසුම්කරු" data-en="Study planner">අධ්‍යයන සැලසුම්කරු</h2>
- <label data-si="දිනය" data-en="Date">දිනය</label><input id="taskDate" type="date">
- <label data-si="කාර්යය" data-en="Task">කාර්යය</label><input id="taskText" placeholder="Study Physics - Mechanics">
- <label data-si="කාලය (මිනිත්තු)" data-en="Duration (minutes)">කාලය (මිනිත්තු)</label><input id="taskDuration" type="number" value="60" min="1">
- <button class="btn primary" style="width:100%;margin-top:12px" onclick="addTask()" data-si="කාර්යය එක් කරන්න" data-en="Add task">කාර්යය එක් කරන්න</button>
+ <div class="card">
+  <h2 data-si="අධ්‍යයන සැලසුම්කරු" data-en="Study planner">අධ්‍යයන සැලසුම්කරු</h2>
+  <label data-si="දිනය" data-en="Date">දිනය</label><input id="taskDate" type="date">
+  <label data-si="කාර්යය" data-en="Task">කාර්යය</label><input id="taskText" placeholder="Study Physics - Mechanics">
+  <label data-si="කාලය (මිනිත්තු)" data-en="Duration (minutes)">කාලය (මිනිත්තු)</label><input id="taskDuration" type="number" value="60" min="1">
+  <button class="btn primary" style="width:100%;margin-top:12px" onclick="addTask()" data-si="කාර්යය එක් කරන්න" data-en="Add task">කාර්යය එක් කරන්න</button>
  </div>
- <div class="card"><h3 data-si="ඔබේ සැලසුම්" data-en="Your tasks">ඔබේ සැලසුම්</h3><div id="taskList"></div></div>
+ <div class="card">
+  <h3 data-si="ඔබේ සැලසුම්" data-en="Your tasks">ඔබේ සැලසුම්</h3>
+  <label data-si="සෙවීම" data-en="Search">සෙවීම</label><input id="taskSearch" oninput="taskPage=0;renderTasks()" placeholder="Search tasks...">
+  <div id="taskList"></div>
+  <div id="taskPagination" class="pagination"></div>
+ </div>
 </section>
 
 <section class="page" id="backup">
- <div class="card"><h2 data-si="දත්ත ආරක්ෂාව" data-en="Data safety">දත්ත ආරක්ෂාව</h2>
- <p data-si="ඔබේ දත්ත මෙම browser එකේ පමණක් සුරැකේ. උපාංගය මාරු කරන විට backup එකක් ලබාගන්න." data-en="Your data is stored only in this browser. Export a backup before changing devices.">ඔබේ දත්ත මෙම browser එකේ පමණක් සුරැකේ. උපාංගය මාරු කරන විට backup එකක් ලබාගන්න.</p>
- <button class="btn primary" style="width:100%" onclick="exportBackup()" data-si="Backup ලබාගන්න" data-en="Export backup">Backup ලබාගන්න</button>
- <label data-si="Backup ගොනුවෙන් Restore කරන්න" data-en="Restore from backup file">Backup ගොනුවෙන් Restore කරන්න</label><input id="restoreFile" type="file" accept=".json,application/json" onchange="importBackup(event)">
- <p class="small" data-si="Restore කිරීමේදී දැනට ඇති දත්ත වෙනුවට backup දත්ත ඇතුළත් වේ." data-en="Restoring replaces the current profile data with the backup.">Restore කිරීමේදී දැනට ඇති දත්ත වෙනුවට backup දත්ත ඇතුළත් වේ.</p>
+ <div class="card">
+  <h2 data-si="දත්ත ආරක්ෂාව" data-en="Data safety">දත්ත ආරක්ෂාව</h2>
+  <p data-si="ඔබේ දත්ත මෙම උපාංගයේ browser storage තුළ සුරැකේ. උපාංගය මාරු කිරීමට පෙර backup එකක් ලබාගන්න." data-en="Your data is stored on this device. Export a backup before changing devices.">ඔබේ දත්ත මෙම උපාංගයේ browser storage තුළ සුරැකේ. උපාංගය මාරු කිරීමට පෙර backup එකක් ලබාගන්න.</p>
+  <button class="btn primary" style="width:100%" onclick="exportBackup()" data-si="Backup ලබාගන්න" data-en="Export backup">Backup ලබාගන්න</button>
+  <label data-si="Backup ගොනුවෙන් Restore කරන්න" data-en="Restore from backup file">Backup ගොනුවෙන් Restore කරන්න</label>
+  <input id="restoreFile" type="file" accept=".json,application/json" onchange="importBackup(event)">
+  <p class="small" data-si="Restore කිරීමට පෙර වත්මන් දත්තවල backup එකක් ස්වයංක්‍රීයව ලබාදේ." data-en="A backup of current data is downloaded before restoring.">Restore කිරීමට පෙර වත්මන් දත්තවල backup එකක් ස්වයංක්‍රීයව ලබාදේ.</p>
  </div>
- <div class="card"><h3 data-si="Profile සැකසුම්" data-en="Profile settings">Profile සැකසුම්</h3><p id="profileInfo"></p><button class="btn danger" onclick="resetProfile()" data-si="සියලු දත්ත මකා Profile reset කරන්න" data-en="Delete all data and reset profile">සියලු දත්ත මකා Profile reset කරන්න</button></div>
+ <div class="card">
+  <h3 data-si="Profile සැකසුම්" data-en="Profile settings">Profile සැකසුම්</h3>
+  <p id="profileInfo"></p>
+  <button class="btn danger" onclick="resetProfile()" data-si="සියලු දත්ත මකා Profile reset කරන්න" data-en="Delete all data and reset profile">සියලු දත්ත මකා Profile reset කරන්න</button>
+ </div>
+ <div class="card">
+  <h3>About / Credits</h3>
+  <p>A/L STUDY COMMAND CENTER</p>
+  <p>Independent A/L Student Productivity Platform</p>
+  <p class="footer-name">Created &amp; Developed by DULEN SATHMIRA</p>
+  <p>© 2026–2027 DULEN SATHMIRA · All Rights Reserved</p>
+ </div>
 </section>
 </main>
-<footer>Created &amp; Developed by DULEN SATHMIRA</footer>
+
+<footer>
+ A/L STUDY COMMAND CENTER · V9 UNLIMITED EDITION<br>
+ <span class="footer-name">Created &amp; Developed by DULEN SATHMIRA</span><br>
+ © 2026–2027 DULEN SATHMIRA · All Rights Reserved
+</footer>
 </div>
 
 <nav class="nav hidden" id="nav">
-<button class="active" onclick="showPage('dashboard',this)"><span>⌂</span><b data-si="මුල් පිටුව" data-en="Home">මුල් පිටුව</b></button>
-<button onclick="showPage('marks',this)"><span>▤</span><b data-si="ලකුණු" data-en="Marks">ලකුණු</b></button>
-<button onclick="showPage('syllabus',this)"><span>☑</span><b data-si="විෂය නිර්දේශය" data-en="Syllabus">විෂය නිර්දේශය</b></button>
-<button onclick="showPage('planner',this)"><span>◷</span><b data-si="සැලසුම්" data-en="Planner">සැලසුම්</b></button>
-<button onclick="showPage('backup',this)"><span>⚙</span><b data-si="තවත්" data-en="More">තවත්</b></button>
+<button class="active" onclick="showPage('dashboard',this)">
+<svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5M5.5 9v11h13V9M9 20v-7h6v7"/></svg>
+<b data-si="මුල් පිටුව" data-en="Home">මුල් පිටුව</b></button>
+<button onclick="showPage('marks',this)">
+<svg viewBox="0 0 24 24"><path d="M7 3h10l3 3v15H4V3zM8 10h8M8 14h8M8 18h5"/></svg>
+<b data-si="ලකුණු" data-en="Marks">ලකුණු</b></button>
+<button onclick="showPage('syllabus',this)">
+<svg viewBox="0 0 24 24"><path d="M5 4h14v17H5zM8 8l2 2 4-4M8 15h8"/></svg>
+<b data-si="විෂය නිර්දේශය" data-en="Syllabus">විෂය නිර්දේශය</b></button>
+<button onclick="showPage('planner',this)">
+<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+<b data-si="සැලසුම්" data-en="Planner">සැලසුම්</b></button>
+<button onclick="showPage('backup',this)">
+<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 13.5l2 1.5-2 4-2.5-1-2 1-.5 2h-4l-.5-2-2-1-2.5 1-2-4 2-1.5v-3L3 9l2-4 2.5 1 2-1L10 3h4l.5 2 2 1L19 5l2 4-2 1.5z"/></svg>
+<b data-si="තවත්" data-en="More">තවත්</b></button>
 </nav>
 
 <script>
+"use strict";
 const KEY="asc_v8_profile";
+const PAGE_SIZE=20;
+let data=null,lang="si",markPage=0,taskPage=0;
+
+const $=id=>document.getElementById(id);
+const today=()=>{let d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+
 const syllabi={
 bio:{
 "Biology":["Introduction to Biology","Chemical and Cellular Basis of Life","Evolution and Diversity of Organisms","Plant Form and Function","Animal Form and Function","Genetics","Molecular Biology and Recombinant DNA Technology","Environmental Biology","Microbiology","Applied Biology"],
@@ -162,110 +267,257 @@ maths:{
 "Chemistry":["Atomic Structure","Structure and Bonding","Chemical Calculations","Gaseous State of Matter","Energetics","Chemistry of s, p and d Block Elements","Basic Concepts of Organic Chemistry","Hydrocarbons and Halohydrocarbons","Oxygen Containing Organic Compounds","Nitrogen Containing Organic Compounds","Chemical Kinetics","Equilibrium","Electrochemistry","Industrial Chemistry and Environmental Pollution"]
 }
 };
-let data=null,lang="si";
-const $=id=>document.getElementById(id);
-function save(){localStorage.setItem(KEY,JSON.stringify(data));refresh()}
-function subjects(){return data.stream==="bio"?["Biology","Physics","Chemistry"]:["Combined Mathematics – Pure","Combined Mathematics – Applied","Physics","Chemistry"]}
-function toggleLang(){lang=lang==="si"?"en":"si";$("langBtn").textContent=lang==="si"?"EN":"සිං";document.querySelectorAll("[data-si]").forEach(e=>e.textContent=e.dataset[lang]);refresh()}
+
+function normalise(d){
+ if(!d||typeof d!=="object")throw Error("Invalid profile");
+ d.marks=Array.isArray(d.marks)?d.marks:[];
+ d.tasks=Array.isArray(d.tasks)?d.tasks:[];
+ d.done=d.done&&typeof d.done==="object"?d.done:{};
+ d.custom=d.custom&&typeof d.custom==="object"?d.custom:{};
+ d.name=String(d.name||"Student");
+ d.batch=String(d.batch||"2027");
+ d.stream=d.stream==="maths"?"maths":"bio";
+ return d;
+}
+function save(){
+ try{localStorage.setItem(KEY,JSON.stringify(data));refresh()}
+ catch(e){alert("Storage error. Please export a backup and check device storage.");}
+}
+function subjects(){
+ return data.stream==="bio"
+ ?["Biology","Physics","Chemistry"]
+ :["Combined Mathematics – Pure","Combined Mathematics – Applied","Physics","Chemistry"];
+}
+function toggleLang(){
+ lang=lang==="si"?"en":"si";
+ $("langBtn").textContent=lang==="si"?"EN":"සිං";
+ document.querySelectorAll("[data-si]").forEach(e=>e.textContent=e.dataset[lang]);
+}
 function init(){
  let raw=localStorage.getItem(KEY);
  if(!raw){$("setup").classList.remove("hidden");return}
- try{data=JSON.parse(raw)}catch(e){$("setup").classList.remove("hidden");return}
+ try{data=normalise(JSON.parse(raw))}
+ catch(e){alert("Profile data could not be read. Please restore a backup if available.");$("setup").classList.remove("hidden");return}
  if(data.pin){$("login").classList.remove("hidden");$("loginName").textContent=data.name;return}
- openApp()
+ openApp();
 }
 function createProfile(){
  let pin=$("setupPin").value;
- if(pin&&(!/^\d{4,8}$/.test(pin))){alert("PIN must be 4–8 digits.");return}
- data={name:$("setupName").value.trim()||"Student",batch:$("setupBatch").value,stream:$("setupStream").value,pin,marks:[],tasks:[],done:{},custom:{}};
- $("setup").classList.add("hidden");openApp();save()
+ if(pin&&!/^\d{4,8}$/.test(pin)){alert("PIN must be 4–8 digits.");return}
+ data=normalise({name:$("setupName").value.trim()||"Student",batch:$("setupBatch").value,stream:$("setupStream").value,pin,marks:[],tasks:[],done:{},custom:{}});
+ localStorage.setItem(KEY,JSON.stringify(data));
+ openApp();save();
 }
-function unlock(){if($("loginPin").value!==data.pin){alert("Incorrect PIN");return}openApp()}
+function unlock(){
+ if($("loginPin").value!==data.pin){alert("Incorrect PIN");return}
+ openApp();
+}
 function openApp(){
- $("setup").classList.add("hidden");$("login").classList.add("hidden");$("mainApp").classList.remove("hidden");$("nav").classList.remove("hidden");
+ $("setup").classList.add("hidden");$("login").classList.add("hidden");
+ $("mainApp").classList.remove("hidden");$("nav").classList.remove("hidden");
  $("welcome").textContent=data.name+" · A/L "+data.batch+" · "+(data.stream==="bio"?"Biology Stream":"Mathematics Stream");
- buildSubjects();refresh()
+ buildSubjects();
+ $("taskDate").value=today();$("markDate").value=today();
+ refresh();
 }
-function resetProfile(){if(confirm("Delete all local data? Download a backup first if needed.")){localStorage.removeItem(KEY);location.reload()}}
+function resetProfile(){
+ if(confirm("Delete all local data? Download a backup first if needed.")){
+  localStorage.removeItem(KEY);location.reload();
+ }
+}
 function buildSubjects(){
- let opts=subjects().map(s=>`<option value="${s}">${s}</option>`).join("");
+ let opts=subjects().map(s=>`<option value="${esc(s)}">${esc(s)}</option>`).join("");
  $("markSubject").innerHTML=opts;$("syllabusSubject").innerHTML=opts;
  $("bioFields").classList.toggle("hidden",data.stream!=="bio");
- $("mathFields").classList.toggle("hidden",data.stream==="bio")
+ $("mathFields").classList.toggle("hidden",data.stream==="bio");
 }
 function showPage(id,btn){
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));$(id).classList.add("active");
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ $(id).classList.add("active");
  document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
- if(btn)btn.classList.add("active");else document.querySelectorAll(".nav button").forEach(b=>{if(b.getAttribute("onclick").includes("'"+id+"'"))b.classList.add("active")});
- refresh()
+ if(btn)btn.classList.add("active");
+ else document.querySelectorAll(".nav button").forEach(b=>{
+  if(b.getAttribute("onclick").includes("'"+id+"'"))b.classList.add("active");
+ });
+ refresh();
+ window.scrollTo({top:0,behavior:"smooth"});
 }
 function addMark(){
- let subject=$("markSubject").value,name=$("markName").value.trim()||"Test",score,max;
+ let subject=$("markSubject").value,name=$("markName").value.trim()||"Test";
+ let score,max=100;
  if(data.stream==="bio"){
- if($("mcq").value===""||$("written").value===""){alert("Enter both marks.");return}
- let m=Number($("mcq").value),w=Number($("written").value);
- if(m<0||m>50||w<0||w>50){alert("Marks must be between 0 and 50.");return}
- score=m+w;max=100
+  if($("mcq").value===""||$("written").value===""){alert("Enter both marks.");return}
+  let m=Number($("mcq").value),w=Number($("written").value);
+  if(!Number.isFinite(m)||!Number.isFinite(w)||m<0||m>50||w<0||w>50){alert("Marks must be between 0 and 50.");return}
+  score=m+w;
  }else{
- if($("mathMark").value===""){alert("Enter marks.");return}
- score=Number($("mathMark").value);max=100;
- if(score<0||score>100){alert("Marks must be 0–100.");return}
+  if($("mathMark").value===""){alert("Enter marks.");return}
+  score=Number($("mathMark").value);
+  if(!Number.isFinite(score)||score<0||score>100){alert("Marks must be 0–100.");return}
  }
- data.marks.push({subject,name,score,max,date:new Date().toISOString().slice(0,10)});
- $("markName").value="";$("mcq").value="";$("written").value="";$("mathMark").value="";save()
+ data.marks.push({id:uid(),subject,name,score,max,date:$("markDate").value||today()});
+ $("markName").value="";$("mcq").value="";$("written").value="";$("mathMark").value="";
+ markPage=0;save();
 }
 function renderMarks(){
- $("markList").innerHTML=data.marks.length?data.marks.slice().reverse().map((m,i)=>`<div class="item"><div class="itemline"><b>${esc(m.subject)}</b><b style="color:var(--green)">${m.score}/${m.max}</b></div><div class="muted">${esc(m.name)} · ${m.date} · <button class="btn danger small" onclick="deleteMark(${data.marks.length-1-i})">Delete</button></div></div>`).join(""):`<div class="empty">No results yet.</div>`
+ let arr=data.marks.slice().reverse();
+ let start=markPage*PAGE_SIZE,part=arr.slice(start,start+PAGE_SIZE);
+ $("markList").innerHTML=part.length?part.map(m=>`
+ <div class="item">
+  <div class="itemline"><b>${esc(m.subject)}</b><b style="color:var(--green)">${Number(m.score)||0}/${Number(m.max)||100}</b></div>
+  <div class="muted">${esc(m.name)} · ${esc(m.date||"")} · <button class="btn danger small" onclick="deleteMark('${escJs(m.id)}')">Delete</button></div>
+ </div>`).join(""):`<div class="empty">No results yet.</div>`;
+ pager("markPagination",arr.length,markPage,"markPage","renderMarks");
 }
-function deleteMark(i){data.marks.splice(i,1);save()}
-function getTopics(subject){return [...(syllabi[data.stream][subject]||[]),...(data.custom[subject]||[])]}
+function deleteMark(id){
+ if(!confirm("Delete this result?"))return;
+ let i=data.marks.findIndex(m=>m.id===id);
+ if(i>=0)data.marks.splice(i,1);
+ markPage=0;save();
+}
+function getTopics(subject){
+ return [...(syllabi[data.stream][subject]||[]),...(data.custom[subject]||[])];
+}
 function renderSyllabus(){
  let s=$("syllabusSubject").value;if(!s)return;
  let topics=getTopics(s),done=data.done[s]||[];
- $("syllabusList").innerHTML=topics.map(topic=>`<div class="item itemline"><label style="margin:0;display:flex;align-items:center;gap:9px;color:var(--text)"><input class="check" type="checkbox" ${done.includes(topic)?"checked":""} onchange="toggleTopic('${escJs(s)}','${escJs(topic)}',this.checked)">${esc(topic)}</label></div>`).join("")
+ $("syllabusList").innerHTML=topics.map(topic=>`
+ <div class="item itemline">
+ <label style="margin:0;display:flex;align-items:center;gap:9px;color:var(--text)">
+ <input class="check" type="checkbox" ${done.includes(topic)?"checked":""} onchange="toggleTopic('${escJs(s)}','${escJs(topic)}',this.checked)">
+ ${esc(topic)}</label></div>`).join("");
 }
-function toggleTopic(s,topic,on){let a=data.done[s]||[];data.done[s]=on?[...new Set([...a,topic])]:a.filter(x=>x!==topic);save()}
-function addTopic(){let s=$("syllabusSubject").value,v=$("customTopic").value.trim();if(!v)return;data.custom[s]=data.custom[s]||[];data.custom[s].push(v);$("customTopic").value="";save()}
+function toggleTopic(s,topic,on){
+ let a=data.done[s]||[];
+ data.done[s]=on?[...new Set([...a,topic])]:a.filter(x=>x!==topic);
+ save();
+}
+function addTopic(){
+ let s=$("syllabusSubject").value,v=$("customTopic").value.trim();
+ if(!v)return;
+ data.custom[s]=data.custom[s]||[];
+ data.custom[s].push(v);
+ $("customTopic").value="";save();
+}
 function addTask(){
- let date=$("taskDate").value||new Date().toISOString().slice(0,10),text=$("taskText").value.trim(),duration=Number($("taskDuration").value)||60;
- if(!text){alert("Enter a task.");return}
- data.tasks.push({date,text,duration,done:false});$("taskText").value="";save()
+ let date=$("taskDate").value||today(),txt=$("taskText").value.trim();
+ let duration=Number($("taskDuration").value)||60;
+ if(!txt){alert("Enter a task.");return}
+ if(duration<1){alert("Duration must be at least one minute.");return}
+ data.tasks.push({id:uid(),date,text:txt,duration,done:false});
+ $("taskText").value="";taskPage=0;save();
 }
 function renderTasks(){
- $("taskList").innerHTML=data.tasks.length?data.tasks.map((x,i)=>`<div class="item itemline"><label style="margin:0;display:flex;align-items:center;gap:8px;color:var(--text)"><input class="check" type="checkbox" ${x.done?"checked":""} onchange="toggleTask(${i},this.checked)"><span style="${x.done?"text-decoration:line-through;opacity:.6":""}">${esc(x.text)}<small class="muted" style="display:block">${x.date} · ${x.duration} min</small></span></label><button class="btn danger small" onclick="deleteTask(${i})">×</button></div>`).join(""):`<div class="empty">No study tasks added.</div>`
+ let q=$("taskSearch").value.trim().toLowerCase();
+ let arr=data.tasks.filter(x=>(x.text||"").toLowerCase().includes(q)).slice().reverse();
+ let start=taskPage*PAGE_SIZE,part=arr.slice(start,start+PAGE_SIZE);
+ $("taskList").innerHTML=part.length?part.map(x=>`
+ <div class="item itemline">
+ <label style="margin:0;display:flex;align-items:center;gap:8px;color:var(--text)">
+ <input class="check" type="checkbox" ${x.done?"checked":""} onchange="toggleTask('${escJs(x.id)}',this.checked)">
+ <span style="${x.done?"text-decoration:line-through;opacity:.6":""}">${esc(x.text)}
+ <small class="muted" style="display:block">${esc(x.date||"")} · ${Number(x.duration)||60} min</small></span></label>
+ <button class="btn danger small" onclick="deleteTask('${escJs(x.id)}')">×</button>
+ </div>`).join(""):`<div class="empty">No study tasks found.</div>`;
+ pager("taskPagination",arr.length,taskPage,"taskPage","renderTasks");
 }
-function toggleTask(i,on){data.tasks[i].done=on;save()}
-function deleteTask(i){data.tasks.splice(i,1);save()}
+function toggleTask(id,on){
+ let x=data.tasks.find(t=>t.id===id);if(x)x.done=on;save();
+}
+function deleteTask(id){
+ if(!confirm("Delete this task?"))return;
+ let i=data.tasks.findIndex(t=>t.id===id);if(i>=0)data.tasks.splice(i,1);
+ taskPage=0;save();
+}
+function pager(id,total,page,state,render){
+ let pages=Math.ceil(total/PAGE_SIZE);
+ $(id).innerHTML=pages>1?`
+ <button class="btn" ${page===0?"disabled":""} onclick="${state}--;${render}()">‹ Previous</button>
+ <span class="small muted">${page+1} / ${pages}</span>
+ <button class="btn" ${page>=pages-1?"disabled":""} onclick="${state}++;${render}()">Next ›</button>`:"";
+}
 function refresh(){
  if(!data||$("mainApp").classList.contains("hidden"))return;
- let avg=data.marks.length?Math.round(data.marks.reduce((a,m)=>a+m.score/m.max*100,0)/data.marks.length):0;
- $("avgScore").textContent=avg+"%";$("testCount").textContent=data.marks.length;
- let total=0,complete=0;subjects().forEach(s=>{let ts=getTopics(s);total+=ts.length;complete+=(data.done[s]||[]).length});
+ let avg=data.marks.length?Math.round(data.marks.reduce((a,m)=>a+(Number(m.score)||0)/(Number(m.max)||100)*100,0)/data.marks.length):0;
+ $("avgScore").textContent=avg+"%";
+ $("testCount").textContent=data.marks.length;
+ let total=0,complete=0;
+ subjects().forEach(s=>{let ts=getTopics(s);total+=ts.length;complete+=(data.done[s]||[]).length});
  $("doneTopics").textContent=complete+"/"+total;
- let today=new Date().toISOString().slice(0,10);$("studyTasks").textContent=data.tasks.filter(x=>x.date===today&&!x.done).length;
+ $("studyTasks").textContent=data.tasks.filter(x=>x.date===today()&&!x.done).length;
  $("profileInfo").textContent=data.name+" · "+data.batch+" · "+data.stream;
- renderMarks();renderSyllabus();renderTasks();drawChart()
+ renderMarks();renderSyllabus();renderTasks();drawChart();
 }
 function drawChart(){
- let c=$("chart"),ctx=c.getContext("2d"),w=c.width,h=c.height;ctx.clearRect(0,0,w,h);
+ let c=$("chart"),ctx=c.getContext("2d"),w=c.width,h=c.height;
+ ctx.clearRect(0,0,w,h);
  ctx.strokeStyle="#294438";ctx.fillStyle="#9bb4a5";ctx.font="13px Arial";
- for(let i=0;i<=4;i++){let y=15+i*38;ctx.beginPath();ctx.moveTo(35,y);ctx.lineTo(w-10,y);ctx.stroke();ctx.fillText(100-i*25,4,y+4)}
+ for(let i=0;i<=4;i++){
+  let y=15+i*38;ctx.beginPath();ctx.moveTo(35,y);ctx.lineTo(w-10,y);ctx.stroke();ctx.fillText(100-i*25,4,y+4);
+ }
+ let range=$("chartRange").value,cutoff=range==="all"?null:Date.now()-Number(range)*86400000;
  let names=subjects().filter(s=>data.marks.some(m=>m.subject===s));
- if(!names.length){ctx.fillText("Add marks to display your progress",170,100);return}
  let colors=["#38d49b","#e9c76b","#7da8ff","#e889b6"];
- names.forEach((s,k)=>{let arr=data.marks.filter(m=>m.subject===s).slice(-10);ctx.strokeStyle=colors[k%4];ctx.lineWidth=3;ctx.beginPath();arr.forEach((m,i)=>{let x=45+i*(w-65)/Math.max(1,arr.length-1),y=15+(100-m.score/m.max*100)*1.52;if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)});ctx.stroke();arr.forEach((m,i)=>{let x=45+i*(w-65)/Math.max(1,arr.length-1),y=15+(100-m.score/m.max*100)*1.52;ctx.fillStyle=colors[k%4];ctx.beginPath();ctx.arc(x,y,4,0,Math.PI*2);ctx.fill()})})
+ if(!names.length){ctx.fillText("Add marks to display your progress",170,100);return}
+ let hasData=false;
+ names.forEach((s,k)=>{
+  let arr=data.marks.filter(m=>m.subject===s&&(!cutoff||new Date((m.date||"2000-01-01")+"T12:00:00").getTime()>=cutoff));
+  if(!arr.length)return;
+  hasData=true;
+  // Display sampling only. Original records remain untouched.
+  let maxPoints=35;
+  if(arr.length>maxPoints){
+   let sampled=[];
+   for(let i=0;i<maxPoints;i++)sampled.push(arr[Math.round(i*(arr.length-1)/(maxPoints-1))]);
+   arr=sampled;
+  }
+  ctx.strokeStyle=colors[k%4];ctx.fillStyle=colors[k%4];ctx.lineWidth=3;ctx.beginPath();
+  arr.forEach((m,i)=>{
+   let x=45+i*(w-65)/Math.max(1,arr.length-1);
+   let y=15+(100-(Number(m.score)||0)/(Number(m.max)||100)*100)*1.52;
+   if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+  });
+  ctx.stroke();
+  arr.forEach((m,i)=>{
+   let x=45+i*(w-65)/Math.max(1,arr.length-1);
+   let y=15+(100-(Number(m.score)||0)/(Number(m.max)||100)*100)*1.52;
+   ctx.beginPath();ctx.arc(x,y,4,0,Math.PI*2);ctx.fill();
+  });
+ });
+ if(!hasData)ctx.fillText("No results in this date range",190,100);
 }
 function exportBackup(){
- let blob=new Blob([JSON.stringify({app:"A/L Study Command Center",version:8,data},null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");
- a.href=url;a.download="AL-Study-Backup-"+new Date().toISOString().slice(0,10)+".json";a.click();URL.revokeObjectURL(url)
+ let blob=new Blob([JSON.stringify({app:"A/L Study Command Center",version:9,exportedAt:new Date().toISOString(),data},null,2)],{type:"application/json"});
+ let url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download="AL-Study-Backup-"+today()+".json";a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1500);
 }
 function importBackup(e){
- let f=e.target.files[0];if(!f)return;let r=new FileReader();
- r.onload=()=>{try{let x=JSON.parse(r.result),d=x.data||x;if(!d.name||!d.stream||!Array.isArray(d.marks)||!Array.isArray(d.tasks))throw Error();if(confirm("Replace current data with this backup?")){data=d;save();alert("Restore successful.")}}catch(err){alert("Invalid backup file.")}};
- r.readAsText(f)
+ let f=e.target.files[0];if(!f)return;
+ let r=new FileReader();
+ r.onload=()=>{
+  try{
+   let x=JSON.parse(r.result),d=normalise(x.data||x);
+   if(!d.name||!Array.isArray(d.marks)||!Array.isArray(d.tasks))throw Error();
+   if(confirm("Current data will be backed up first. Replace current profile with this backup?")){
+    exportBackup();
+    data=d;localStorage.setItem(KEY,JSON.stringify(data));
+    buildSubjects();refresh();alert("Restore successful.");
+   }
+  }catch(err){alert("Invalid backup file.");}
+  $("restoreFile").value="";
+ };
+ r.readAsText(f);
 }
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function escJs(s){return String(s).replace(/\\/g,"\\\\").replace(/'/g,"\\'")}
+function uid(){
+ return "id-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,9);
+}
+function esc(s){
+ return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function escJs(s){
+ return String(s??"").replace(/\\/g,"\\\\").replace(/'/g,"\\'").replace(/[\r\n]/g," ");
+}
 init();
 </script>
 </body>
