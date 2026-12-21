@@ -4,12 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#102b27">
-<title>A/L Study Command Center V2</title>
+<title>A/L Study Command Center V3</title>
 <style>
 :root{
 --bg:#0b1514;--panel:#122320;--panel2:#192e29;
 --border:#29423b;--green:#36c995;--text:#f0f7f3;
---muted:#9aafa6;--gold:#e5bd68;--red:#ef7777
+--muted:#9aafa6;--gold:#e5bd68;--red:#ef7777;
+--blue:#72aaff
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,"Noto Sans Sinhala",sans-serif}
@@ -81,6 +82,19 @@ input::placeholder,textarea::placeholder{color:#82988e}
 .filter-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0}
 footer{margin-top:35px;padding:18px 0;border-top:1px solid var(--border);color:var(--muted);font-size:11px;text-align:center;line-height:2}
 footer strong{color:var(--green);letter-spacing:1px}
+
+/* MCQ CHART DESIGN */
+.chart-card{background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:16px;margin:14px 0;min-width:0;overflow:hidden}
+.chart-wrap{width:100%;overflow:hidden}
+.chart-wrap svg{display:block;width:100%;height:auto}
+.chart-legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:var(--muted)}
+.legend-item{display:flex;align-items:center;gap:6px}
+.legend-dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.chart-empty{padding:25px 10px;color:var(--muted);text-align:center;font-size:13px;line-height:1.8}
+.chart-summary{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.chart-stat{background:#10221f;border:1px solid var(--border);border-radius:9px;padding:10px 13px;flex:1;min-width:100px}
+.chart-stat b{display:block;font-size:20px;margin-top:5px}
+
 @media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}.subject-grid{grid-template-columns:1fr}}
 @media(max-width:700px){
 .sidebar{transform:translateX(-100%)}
@@ -96,13 +110,14 @@ footer strong{color:var(--green);letter-spacing:1px}
 .form-grid{grid-template-columns:1fr}
 .full{grid-column:auto}
 .check-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.chart-card{padding:12px}
 }
 </style>
 </head>
 <body>
 <div class="app">
 <aside class="sidebar" id="sidebar">
-<div class="brand"><h2>◈ A/L COMMAND</h2><small>STUDY CENTER · V2</small></div>
+<div class="brand"><h2>◈ A/L COMMAND</h2><small>STUDY CENTER · V3</small></div>
 <div class="nav-title">ප්‍රධාන මෙනුව</div>
 <button class="nav-btn active" data-page="dashboard">◈ Dashboard</button>
 <button class="nav-btn" data-page="planner">▦ Study Planner</button>
@@ -139,6 +154,13 @@ footer strong{color:var(--green);letter-spacing:1px}
 </div>
 <h2 class="section-title">විෂය ප්‍රගතිය</h2>
 <div class="subject-grid" id="dashboardSubjects"></div>
+
+<div class="chart-card">
+<h2 class="section-title" style="margin-top:0">📈 MCQ ප්‍රගතිය</h2>
+<p class="subtitle">විෂය තුනේම ප්‍රතිඵල · අවසාන පරීක්ෂණ 10 · A ඉලක්කය 35/50</p>
+<div id="dashboardMcqChart" class="chart-wrap"></div>
+</div>
+
 <div class="panel-grid">
 <div><h2 class="section-title">අද දින සැලැස්ම</h2><div class="card" id="todayList"></div></div>
 <div><h2 class="section-title">ඉක්මන් ප්‍රවේශය</h2><div class="card">
@@ -192,13 +214,20 @@ footer strong{color:var(--green);letter-spacing:1px}
 </section>
 
 <section class="page" id="mcq">
-<div class="card"><h2>MCQ Tracker</h2><p class="subtitle">MCQ ප්‍රතිඵල සටහන් කරන්න.</p>
+<div class="card">
+<h2>MCQ Tracker</h2><p class="subtitle">MCQ ප්‍රතිඵල සටහන් කරන්න.</p>
 <div style="display:grid;gap:12px;max-width:520px">
 <label>විෂයය</label><select id="mcqSubject"><option>Biology</option><option>Chemistry</option><option>Physics</option></select>
-<label>ලකුණු ලබාගත් ගණන</label><input class="control" type="number" id="mcqScore" min="0">
+<label>ලකුණු ලබාගත් ගණන</label><input class="control" type="number" id="mcqScore" min="0" max="50">
 <label>මුළු ප්‍රශ්න ගණන</label><input class="control" type="number" id="mcqTotal" min="1" value="50">
 <button class="action" id="saveMcq">ප්‍රතිඵලය සුරකින්න</button>
-</div><h3 class="section-title">ප්‍රතිඵල ඉතිහාසය</h3><div id="mcqList"></div>
+</div>
+
+<h3 class="section-title">📊 MCQ ප්‍රගති ප්‍රස්තාර</h3>
+<p class="subtitle">එක් එක් විෂයේ ලකුණු වෙනස් වන ආකාරය. කහ ඉර 70% (35/50) ඉලක්කයයි.</p>
+<div id="mcqSubjectCharts"></div>
+
+<h3 class="section-title">ප්‍රතිඵල ඉතිහාසය</h3><div id="mcqList"></div>
 </div>
 </section>
 
@@ -229,10 +258,10 @@ footer strong{color:var(--green);letter-spacing:1px}
 </div></section>
 
 <footer>
-A/L STUDY COMMAND CENTER · V2 NIE SYLLABUS MANAGER<br>
-Independent student productivity tool<br>
-<strong>Created &amp; Developed by DULEN SATHMIRA</strong><br>
-All Rights Reserved
+A/L STUDY COMMAND CENTER · V3 MCQ PROGRESS
+<br>Independent student productivity tool
+<br><strong>Created &amp; Developed by DULEN SATHMIRA</strong>
+<br>All Rights Reserved
 </footer>
 </main>
 </div>
@@ -240,267 +269,921 @@ All Rights Reserved
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
+
 const SUBJECTS={
 Biology:{icon:"🧬",si:"ජීව විද්‍යාව",en:"Biology"},
 Chemistry:{icon:"⚗️",si:"රසායන විද්‍යාව",en:"Chemistry"},
 Physics:{icon:"⚛️",si:"භෞතික විද්‍යාව",en:"Physics"}
 };
-const KEYS={tasks:"asc_tasks",results:"asc_mcq",lessons:"asc_lessons",batch:"asc_batch",lang:"asc_lang"};
-function getData(k,f){try{let x=JSON.parse(localStorage.getItem(k));return x===null?f:x}catch(e){return f}}
-function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){alert("දත්ත සුරැකීමට ඉඩ ප්‍රමාණවත් නැත. Backup ලබාගන්න.");return false}}
+
+const KEYS={
+tasks:"asc_tasks",
+results:"asc_mcq",
+lessons:"asc_lessons",
+batch:"asc_batch",
+lang:"asc_lang"
+};
+
+function getData(k,f){
+try{
+let x=JSON.parse(localStorage.getItem(k));
+return x===null?f:x;
+}catch(e){return f}
+}
+
+function save(k,v){
+try{
+localStorage.setItem(k,JSON.stringify(v));
+return true;
+}catch(e){
+alert("දත්ත සුරැකීමට ඉඩ ප්‍රමාණවත් නැත. Backup ලබාගන්න.");
+return false;
+}
+}
+
 let tasks=getData(KEYS.tasks,[]);
 let results=getData(KEYS.results,[]);
 let lessons=getData(KEYS.lessons,[]);
 let batch=String(getData(KEYS.batch,"2027"));
 let lang=getData(KEYS.lang,"si");
+
 if(!Array.isArray(tasks))tasks=[];
 if(!Array.isArray(results))results=[];
 if(!Array.isArray(lessons))lessons=[];
 if(!["si","en"].includes(lang))lang="si";
-let selectedSubject="Biology",editingId=null,currentPage="dashboard";
-const today=()=>{let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const sn=s=>SUBJECTS[s]?.[lang]||s;
-const T={
-si:{done:"සම්පූර්ණයි",pending:"අසම්පූර්ණයි",weak:"දුර්වලයි",markWeak:"දුර්වල ලෙස සලකුණු කරන්න",unweak:"දුර්වල සලකුණ ඉවත් කරන්න",complete:"සම්පූර්ණ කළා",reopen:"නැවත විවෘත කරන්න",edit:"සංස්කරණය",del:"මකන්න",save:"සුරකින්න",cancel:"අවලංගු කරන්න",noLessons:"පාඩම් එකතු කර නැත.",noTasks:"සැලසුම් නැත.",noResults:"ප්‍රතිඵල නැත.",progress:"ප්‍රගතිය",total:"මුළු පාඩම්",completed:"සම්පූර්ණ පාඩම්",confirm:"මෙය මකා දැමීමට අවශ්‍යද?",theory:"Theory",mcq:"MCQ",essay:"Essay",practical:"Practical"},
-en:{done:"Completed",pending:"Pending",weak:"Weak",markWeak:"Mark weak",unweak:"Remove weak",complete:"Complete",reopen:"Reopen",edit:"Edit",del:"Delete",save:"Save",cancel:"Cancel",noLessons:"No lessons added.",noTasks:"No tasks.",noResults:"No results.",progress:"Progress",total:"Total lessons",completed:"Completed lessons",confirm:"Delete this item?",theory:"Theory",mcq:"MCQ",essay:"Essay",practical:"Practical"}
+
+let selectedSubject="Biology";
+let editingId=null;
+let currentPage="dashboard";
+
+const today=()=>{
+let d=new Date();
+return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 };
+
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+
+const sn=s=>SUBJECTS[s]?.[lang]||s;
+
+const T={
+si:{
+done:"සම්පූර්ණයි",pending:"අසම්පූර්ණයි",weak:"දුර්වලයි",
+markWeak:"දුර්වල ලෙස සලකුණු කරන්න",unweak:"දුර්වල සලකුණ ඉවත් කරන්න",
+complete:"සම්පූර්ණ කළා",reopen:"නැවත විවෘත කරන්න",
+edit:"සංස්කරණය",del:"මකන්න",save:"සුරකින්න",
+cancel:"අවලංගු කරන්න",noLessons:"පාඩම් එකතු කර නැත.",
+noTasks:"සැලසුම් නැත.",noResults:"ප්‍රතිඵල නැත.",
+progress:"ප්‍රගතිය",total:"මුළු පාඩම්",
+completed:"සම්පූර්ණ පාඩම්",
+confirm:"මෙය මකා දැමීමට අවශ්‍යද?"
+},
+en:{
+done:"Completed",pending:"Pending",weak:"Weak",
+markWeak:"Mark weak",unweak:"Remove weak",
+complete:"Complete",reopen:"Reopen",
+edit:"Edit",del:"Delete",save:"Save",
+cancel:"Cancel",noLessons:"No lessons added.",
+noTasks:"No tasks.",noResults:"No results.",
+progress:"Progress",total:"Total lessons",
+completed:"Completed lessons",
+confirm:"Delete this item?"
+}
+};
+
 const tr=k=>T[lang][k]||k;
-function subjectLessons(s){return lessons.filter(l=>l.subject===s)}
-function topicPercent(l){let a=l.work||{};return ["theory","mcq","essay","practical"].filter(k=>a[k]).length*25}
-function subjectPercent(s){let a=subjectLessons(s);if(!a.length)return 0;return Math.round(a.reduce((n,l)=>n+topicPercent(l),0)/(a.length*100)*100)}
+
+function subjectLessons(s){
+return lessons.filter(l=>l.subject===s);
+}
+
+function topicPercent(l){
+let a=l.work||{};
+return ["theory","mcq","essay","practical"].filter(k=>a[k]).length*25;
+}
+
+function subjectPercent(s){
+let a=subjectLessons(s);
+if(!a.length)return 0;
+return Math.round(a.reduce((n,l)=>n+topicPercent(l),0)/(a.length*100)*100);
+}
+
 function showPage(id){
 if(!$ (id))return;
 currentPage=id;
 document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
 document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
-$(id).classList.add("active");$("sidebar").classList.remove("open");
-const titles={dashboard:["ආයුබෝවන්!","ඔබගේ අධ්‍යයන මධ්‍යස්ථානය"],planner:["Study Planner","දෛනික සැලසුම්"],subjects:["විෂය හා විෂය නිර්දේශය","Syllabus Manager V2"],mcq:["MCQ Tracker","ප්‍රතිඵල සටහන් කිරීම"],weak:["දුර්වල පාඩම්","Weak Areas"],reports:["ප්‍රගති වාර්තා","Progress Reports"],library:["NIE Library","අධ්‍යයන සම්පත්"],settings:["සැකසුම්","App Settings"]};
-let t=titles[id];$("pageTitle").textContent=lang==="en"?({dashboard:"Welcome!",planner:"Study Planner",subjects:"Syllabus Manager",mcq:"MCQ Tracker",weak:"Weak Areas",reports:"Progress Reports",library:"NIE Library",settings:"Settings"}[id]):t[0];
-$("pageSub").textContent=lang==="en"?t[1]:t[1];
-render();window.scrollTo(0,0);
+$(id).classList.add("active");
+$("sidebar").classList.remove("open");
+
+const titles={
+dashboard:["ආයුබෝවන්!","ඔබගේ අධ්‍යයන මධ්‍යස්ථානය"],
+planner:["Study Planner","දෛනික සැලසුම්"],
+subjects:["විෂය හා විෂය නිර්දේශය","Syllabus Manager V3"],
+mcq:["MCQ Tracker","ප්‍රතිඵල සටහන් කිරීම"],
+weak:["දුර්වල පාඩම්","Weak Areas"],
+reports:["ප්‍රගති වාර්තා","Progress Reports"],
+library:["NIE Library","අධ්‍යයන සම්පත්"],
+settings:["සැකසුම්","App Settings"]
+};
+
+let t=titles[id];
+$("pageTitle").textContent=lang==="en"?({
+dashboard:"Welcome!",planner:"Study Planner",
+subjects:"Syllabus Manager",mcq:"MCQ Tracker",
+weak:"Weak Areas",reports:"Progress Reports",
+library:"NIE Library",settings:"Settings"
+}[id]):t[0];
+
+$("pageSub").textContent=t[1];
+render();
+window.scrollTo(0,0);
 }
-document.querySelectorAll(".nav-btn").forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+
+document.querySelectorAll(".nav-btn").forEach(b=>{
+b.onclick=()=>showPage(b.dataset.page);
+});
+
 $("menuBtn").onclick=()=>$("sidebar").classList.toggle("open");
-$("langBtn").onclick=()=>{lang=lang==="si"?"en":"si";save(KEYS.lang,lang);$("langBtn").textContent=lang==="si"?"EN":"සිං";render();};
+
+$("langBtn").onclick=()=>{
+lang=lang==="si"?"en":"si";
+save(KEYS.lang,lang);
 $("langBtn").textContent=lang==="si"?"EN":"සිං";
-$("batchSelect").value=batch;$("settingsBatch").value=batch;
-function setBatch(v){batch=v;save(KEYS.batch,batch);$("batchSelect").value=batch;$("settingsBatch").value=batch;$("batchValue").textContent=batch}
+render();
+};
+
+$("langBtn").textContent=lang==="si"?"EN":"සිං";
+$("batchSelect").value=batch;
+$("settingsBatch").value=batch;
+
+function setBatch(v){
+batch=v;
+save(KEYS.batch,batch);
+$("batchSelect").value=batch;
+$("settingsBatch").value=batch;
+$("batchValue").textContent=batch;
+}
+
 $("batchSelect").onchange=e=>setBatch(e.target.value);
-$("saveSettings").onclick=()=>{setBatch($("settingsBatch").value);alert("සුරකින ලදී.");};
+
+$("saveSettings").onclick=()=>{
+setBatch($("settingsBatch").value);
+alert("සුරකින ලදී.");
+};
+
 $("taskDate").value=today();
 
+/* STUDY PLANNER */
+
 $("addTask").onclick=()=>{
-let name=$("taskName").value.trim(),date=$("taskDate").value,duration=Number($("taskDuration").value);
-if(!name||!date||!Number.isInteger(duration)||duration<1||duration>1440){alert("නිවැරදි තොරතුරු ඇතුළත් කරන්න.");return}
-tasks.push({id:Date.now(),name,subject:$("taskSubject").value,date,duration,done:false});
-if(save(KEYS.tasks,tasks)){$("taskName").value="";render();alert("සුරකින ලදී.");}
-};
-function taskRow(t){
-let row=document.createElement("div");row.className="list-row";
-let info=document.createElement("div"),name=document.createElement("b"),meta=document.createElement("div");
-name.textContent=t.name;meta.className="stat-label";meta.textContent=`${sn(t.subject)} · ${t.date} · ${t.duration} min`;info.append(name,meta);
-let actions=document.createElement("div"),btn=document.createElement("button"),del=document.createElement("button");
-btn.className="action small-btn";btn.textContent=t.done?"✓":tr("complete");btn.onclick=()=>{t.done=!t.done;save(KEYS.tasks,tasks);render()};
-del.className="action danger small-btn";del.textContent="×";del.onclick=()=>{if(confirm(tr("confirm"))){tasks=tasks.filter(x=>x.id!==t.id);save(KEYS.tasks,tasks);render()}};
-actions.append(btn,del);row.append(info,actions);return row;
+let name=$("taskName").value.trim();
+let date=$("taskDate").value;
+let duration=Number($("taskDuration").value);
+
+if(!name||!date||!Number.isInteger(duration)||duration<1||duration>1440){
+alert("නිවැරදි තොරතුරු ඇතුළත් කරන්න.");
+return;
 }
+
+tasks.push({
+id:Date.now(),name,
+subject:$("taskSubject").value,
+date,duration,done:false
+});
+
+if(save(KEYS.tasks,tasks)){
+$("taskName").value="";
+render();
+alert("සුරකින ලදී.");
+}
+};
+
+function taskRow(t){
+let row=document.createElement("div");
+row.className="list-row";
+
+let info=document.createElement("div");
+let name=document.createElement("b");
+let meta=document.createElement("div");
+
+name.textContent=t.name;
+meta.className="stat-label";
+meta.textContent=`${sn(t.subject)} · ${t.date} · ${t.duration} min`;
+info.append(name,meta);
+
+let actions=document.createElement("div");
+let btn=document.createElement("button");
+let del=document.createElement("button");
+
+btn.className="action small-btn";
+btn.textContent=t.done?"✓":tr("complete");
+btn.onclick=()=>{
+t.done=!t.done;
+save(KEYS.tasks,tasks);
+render();
+};
+
+del.className="action danger small-btn";
+del.textContent="×";
+del.onclick=()=>{
+if(confirm(tr("confirm"))){
+tasks=tasks.filter(x=>x.id!==t.id);
+save(KEYS.tasks,tasks);
+render();
+}
+};
+
+actions.append(btn,del);
+row.append(info,actions);
+return row;
+}
+
 function renderTasks(){
-$("taskList").innerHTML="";$("todayList").innerHTML="";
+$("taskList").innerHTML="";
+$("todayList").innerHTML="";
+
 let sorted=tasks.slice().sort((a,b)=>a.date.localeCompare(b.date));
+
 if(!sorted.length)$("taskList").innerHTML=`<div class="empty">${tr("noTasks")}</div>`;
 sorted.forEach(t=>$("taskList").append(taskRow(t)));
+
 let todays=tasks.filter(t=>t.date===today());
 if(!todays.length)$("todayList").innerHTML=`<div class="empty">${tr("noTasks")}</div>`;
 todays.forEach(t=>$("todayList").append(taskRow(t)));
 }
+
+/* MCQ DATA */
+
 $("saveMcq").onclick=()=>{
-let score=Number($("mcqScore").value),total=Number($("mcqTotal").value);
-if(!Number.isInteger(score)||!Number.isInteger(total)||total<1||score<0||score>total){alert("නිවැරදි ලකුණු ඇතුළත් කරන්න.");return}
-results.push({id:Date.now(),subject:$("mcqSubject").value,score,total,percent:Math.round(score/total*100),date:today()});
-if(save(KEYS.results,results)){$("mcqScore").value="";render();alert("සුරකින ලදී.");}
+let score=Number($("mcqScore").value);
+let total=Number($("mcqTotal").value);
+
+if(!Number.isInteger(score)||!Number.isInteger(total)||total<1||score<0||score>total){
+alert("නිවැරදි ලකුණු ඇතුළත් කරන්න.");
+return;
+}
+
+results.push({
+id:Date.now(),
+subject:$("mcqSubject").value,
+score,total,
+percent:Math.round(score/total*100),
+date:today()
+});
+
+if(save(KEYS.results,results)){
+$("mcqScore").value="";
+render();
+alert("සුරකින ලදී.");
+}
 };
+
+/* MCQ CHART ENGINE */
+
+const CHART_COLORS={
+Biology:"#36c995",
+Chemistry:"#e5bd68",
+Physics:"#72aaff"
+};
+
+function getSubjectResults(subject){
+return results
+.filter(r=>r.subject===subject)
+.map(r=>{
+let total=Number(r.total)||0;
+let score=Number(r.score)||0;
+let percent=total>0?score/total*100:Number(r.percent)||0;
+return {...r,score,total,percent};
+})
+.sort((a,b)=>
+String(a.date||"").localeCompare(String(b.date||""))||
+Number(a.id||0)-Number(b.id||0)
+)
+.slice(-10);
+}
+
+function createMcqChart(subjects,height=250){
+const width=700;
+const left=48;
+const right=18;
+const top=28;
+const bottom=42;
+const plotWidth=width-left-right;
+const plotHeight=height-top-bottom;
+
+let svg=`
+<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="MCQ progress chart">
+`;
+
+[0,25,50,70,75,100].forEach(value=>{
+let y=top+plotHeight-(value/100)*plotHeight;
+let target=value===70;
+
+svg+=`
+<line x1="${left}" y1="${y}" x2="${width-right}" y2="${y}"
+stroke="${target?"#e5bd68":"#29423b"}"
+stroke-width="${target?2:1}"
+${target?'stroke-dasharray="6 5"':""}/>
+<text x="${left-9}" y="${y+4}"
+fill="${target?"#e5bd68":"#9aafa6"}"
+font-size="11" text-anchor="end">${value}%</text>
+`;
+});
+
+let targetY=top+plotHeight-(70/100)*plotHeight;
+svg+=`
+<text x="${width-right-2}" y="${targetY-7}"
+fill="#e5bd68" font-size="11" text-anchor="end">A Target 70%</text>
+`;
+
+subjects.forEach(subject=>{
+let data=getSubjectResults(subject);
+if(!data.length)return;
+
+let color=CHART_COLORS[subject];
+
+let xPos=i=>data.length===1
+?left+plotWidth/2
+:left+(i/(data.length-1))*plotWidth;
+
+let yPos=value=>{
+let safe=Math.max(0,Math.min(100,value));
+return top+plotHeight-(safe/100)*plotHeight;
+};
+
+let points=data.map((item,i)=>`${xPos(i)},${yPos(item.percent)}`).join(" ");
+
+if(data.length>1){
+svg+=`
+<polyline points="${points}" fill="none"
+stroke="${color}" stroke-width="3"
+stroke-linecap="round" stroke-linejoin="round"/>
+`;
+}
+
+data.forEach((item,i)=>{
+let x=xPos(i);
+let y=yPos(item.percent);
+
+svg+=`
+<circle cx="${x}" cy="${y}" r="5"
+fill="${color}" stroke="#122320" stroke-width="2">
+<title>${subject}: ${item.score}/${item.total} (${Math.round(item.percent)}%) - ${item.date||""}</title>
+</circle>
+`;
+
+if(subjects.length===1){
+svg+=`
+<text x="${x}" y="${height-16}" fill="#9aafa6"
+font-size="10" text-anchor="middle">${i+1}</text>
+`;
+}
+});
+});
+
+svg+="</svg>";
+
+let legend='<div class="chart-legend">';
+
+subjects.forEach(subject=>{
+legend+=`
+<span class="legend-item">
+<span class="legend-dot" style="background:${CHART_COLORS[subject]}"></span>
+${sn(subject)}
+</span>
+`;
+});
+
+legend+=`
+<span class="legend-item">
+<span class="legend-dot" style="background:#e5bd68"></span>
+A Target 70%
+</span></div>`;
+
+return svg+legend;
+}
+
+function renderMcqCharts(){
+
+/* DASHBOARD CHART */
+
+let dashboard=$("dashboardMcqChart");
+
+if(dashboard){
+if(!results.length){
+dashboard.innerHTML=`
+<div class="chart-empty">
+තවමත් MCQ ප්‍රතිඵල ඇතුළත් කර නැත.<br>
+ප්‍රතිඵලයක් ඇතුළත් කළ පසු ප්‍රස්තාරය මෙහි පෙන්වයි.
+</div>`;
+}else{
+dashboard.innerHTML=createMcqChart(
+["Biology","Chemistry","Physics"],220
+);
+}
+}
+
+/* INDIVIDUAL SUBJECT CHARTS */
+
+let container=$("mcqSubjectCharts");
+if(!container)return;
+
+container.innerHTML="";
+
+["Biology","Chemistry","Physics"].forEach(subject=>{
+let data=getSubjectResults(subject);
+let card=document.createElement("div");
+card.className="chart-card";
+
+let heading=document.createElement("h3");
+heading.textContent=`${SUBJECTS[subject].icon} ${sn(subject)}`;
+card.appendChild(heading);
+
+if(!data.length){
+let empty=document.createElement("div");
+empty.className="chart-empty";
+empty.textContent="මෙම විෂයට තවමත් ප්‍රතිඵල නැත.";
+card.appendChild(empty);
+}else{
+let average=Math.round(data.reduce((sum,item)=>sum+item.percent,0)/data.length);
+let best=Math.max(...data.map(x=>x.percent));
+let latest=data[data.length-1].percent;
+
+let stats=document.createElement("div");
+stats.className="chart-summary";
+stats.innerHTML=`
+<div class="chart-stat"><span class="stat-label">සාමාන්‍යය</span><b>${average}%</b></div>
+<div class="chart-stat"><span class="stat-label">හොඳම ලකුණ</span><b>${Math.round(best)}%</b></div>
+<div class="chart-stat"><span class="stat-label">අවසාන ප්‍රතිඵලය</span><b>${Math.round(latest)}%</b></div>
+`;
+card.appendChild(stats);
+
+let chart=document.createElement("div");
+chart.className="chart-wrap";
+chart.innerHTML=createMcqChart([subject],260);
+card.appendChild(chart);
+}
+
+container.appendChild(card);
+});
+}
+
 function renderMCQ(){
-let list=$("mcqList");list.innerHTML="";
-if(!results.length){list.innerHTML=`<div class="empty">${tr("noResults")}</div>`;return}
+renderMcqCharts();
+
+let list=$("mcqList");
+list.innerHTML="";
+
+if(!results.length){
+list.innerHTML=`<div class="empty">${tr("noResults")}</div>`;
+return;
+}
+
 results.slice().reverse().forEach(r=>{
-let row=document.createElement("div");row.className="list-row";
-let info=document.createElement("span");info.textContent=`${sn(r.subject)} · ${r.date}`;
-let score=document.createElement("b");score.textContent=`${r.score}/${r.total} (${r.percent}%)`;
-let del=document.createElement("button");del.className="action danger small-btn";del.textContent="×";
-del.onclick=()=>{if(confirm(tr("confirm"))){results=results.filter(x=>x.id!==r.id);save(KEYS.results,results);render()}};
-row.append(info,score,del);list.append(row);
+let row=document.createElement("div");
+row.className="list-row";
+
+let info=document.createElement("span");
+info.textContent=`${sn(r.subject)} · ${r.date}`;
+
+let score=document.createElement("b");
+let total=Number(r.total)||0;
+let marks=Number(r.score)||0;
+let percent=total>0?Math.round(marks/total*100):Number(r.percent)||0;
+score.textContent=`${marks}/${total} (${percent}%)`;
+
+let del=document.createElement("button");
+del.className="action danger small-btn";
+del.textContent="×";
+del.onclick=()=>{
+if(confirm(tr("confirm"))){
+results=results.filter(x=>x.id!==r.id);
+save(KEYS.results,results);
+render();
+}
+};
+
+row.append(info,score,del);
+list.append(row);
 });
 }
 
 /* SUBJECT AND SYLLABUS */
-document.querySelectorAll(".subject-tab").forEach(b=>b.onclick=()=>{
+
+document.querySelectorAll(".subject-tab").forEach(b=>{
+b.onclick=()=>{
 selectedSubject=b.dataset.subject;
 document.querySelectorAll(".subject-tab").forEach(x=>x.classList.toggle("active",x===b));
 renderSubjects();
+};
 });
+
 function clearForm(){
-editingId=null;$("lessonName").value="";$("lessonUnit").value="";$("lessonTopic").value="";$("lessonNote").value="";
-$("lessonGrade").value="12";$("addLessonBtn").textContent="පාඩම සුරකින්න";$("cancelEdit").style.display="none";
+editingId=null;
+$("lessonName").value="";
+$("lessonUnit").value="";
+$("lessonTopic").value="";
+$("lessonNote").value="";
+$("lessonGrade").value="12";
+$("addLessonBtn").textContent="පාඩම සුරකින්න";
+$("cancelEdit").style.display="none";
 }
+
 $("cancelEdit").onclick=clearForm;
+
 $("addLessonBtn").onclick=()=>{
 let name=$("lessonName").value.trim();
-if(!name){alert("පාඩමේ නම ඇතුළත් කරන්න.");$("lessonName").focus();return}
+
+if(!name){
+alert("පාඩමේ නම ඇතුළත් කරන්න.");
+$("lessonName").focus();
+return;
+}
+
 let item={
-grade:$("lessonGrade").value,unit:$("lessonUnit").value.trim(),
-name,topic:$("lessonTopic").value.trim(),note:$("lessonNote").value.trim()
+grade:$("lessonGrade").value,
+unit:$("lessonUnit").value.trim(),
+name,
+topic:$("lessonTopic").value.trim(),
+note:$("lessonNote").value.trim()
 };
+
 if(editingId!==null){
 let l=lessons.find(x=>x.id===editingId);
 if(l)Object.assign(l,item);
 }else{
-lessons.push({id:Date.now(),subject:selectedSubject,...item,done:false,weak:false,work:{theory:false,mcq:false,essay:false,practical:false},created:today()});
+lessons.push({
+id:Date.now(),
+subject:selectedSubject,
+...item,
+done:false,
+weak:false,
+work:{theory:false,mcq:false,essay:false,practical:false},
+created:today()
+});
 }
-if(save(KEYS.lessons,lessons)){clearForm();render();alert("සුරකින ලදී.");}
+
+if(save(KEYS.lessons,lessons)){
+clearForm();
+render();
+alert("සුරකින ලදී.");
+}
 };
+
 $("gradeFilter").onchange=renderSubjects;
 $("lessonSearch").oninput=renderSubjects;
 
 function editLesson(id){
-let l=lessons.find(x=>x.id===id);if(!l)return;
-editingId=id;$("lessonGrade").value=l.grade||"12";$("lessonUnit").value=l.unit||"";
-$("lessonName").value=l.name;$("lessonTopic").value=l.topic||"";$("lessonNote").value=l.note||"";
-$("addLessonBtn").textContent=tr("save");$("cancelEdit").style.display="inline-block";
+let l=lessons.find(x=>x.id===id);
+if(!l)return;
+
+editingId=id;
+$("lessonGrade").value=l.grade||"12";
+$("lessonUnit").value=l.unit||"";
+$("lessonName").value=l.name;
+$("lessonTopic").value=l.topic||"";
+$("lessonNote").value=l.note||"";
+$("addLessonBtn").textContent=tr("save");
+$("cancelEdit").style.display="inline-block";
 $("lessonName").scrollIntoView({behavior:"smooth",block:"center"});
 }
+
 function changeWork(id,key,value){
-let l=lessons.find(x=>x.id===id);if(!l)return;
+let l=lessons.find(x=>x.id===id);
+if(!l)return;
+
 if(!l.work)l.work={theory:false,mcq:false,essay:false,practical:false};
-l.work[key]=value;save(KEYS.lessons,lessons);render();
+l.work[key]=value;
+save(KEYS.lessons,lessons);
+render();
 }
+
 function renderSubjects(){
-document.querySelectorAll(".subject-tab").forEach(b=>b.classList.toggle("active",b.dataset.subject===selectedSubject));
-let all=subjectLessons(selectedSubject),complete=all.filter(l=>topicPercent(l)===100).length;
-let weak=all.filter(l=>l.weak).length,pct=subjectPercent(selectedSubject);
-$("subjectSummary").innerHTML=`<div class="subject">
-<div class="subject-icon">${SUBJECTS[selectedSubject].icon}</div><h3>${sn(selectedSubject)}</h3>
+document.querySelectorAll(".subject-tab").forEach(b=>
+b.classList.toggle("active",b.dataset.subject===selectedSubject)
+);
+
+let all=subjectLessons(selectedSubject);
+let complete=all.filter(l=>topicPercent(l)===100).length;
+let weak=all.filter(l=>l.weak).length;
+let pct=subjectPercent(selectedSubject);
+
+$("subjectSummary").innerHTML=`
+<div class="subject">
+<div class="subject-icon">${SUBJECTS[selectedSubject].icon}</div>
+<h3>${sn(selectedSubject)}</h3>
 <div class="progress-line"><span>${tr("progress")}</span><b>${pct}%</b></div>
 <div class="progress"><div style="width:${pct}%"></div></div>
 <div class="progress-line"><span>${tr("total")}: ${all.length}</span><span>${tr("completed")}: ${complete}</span></div>
-<div class="progress-line" style="margin-top:8px"><span>${tr("weak")}: ${weak}</span><span>${all.length-complete} ${tr("pending")}</span></div></div>`;
-let grade=$("gradeFilter").value,search=$("lessonSearch").value.toLowerCase().trim();
-let filtered=all.filter(l=>(grade==="all"||String(l.grade||"12")===grade)&&
-`${l.name} ${l.unit||""} ${l.topic||""}`.toLowerCase().includes(search));
-let list=$("lessonList");list.innerHTML="";
-if(!filtered.length){list.innerHTML=`<div class="empty">${tr("noLessons")}</div>`;return}
-filtered.sort((a,b)=>Number(a.grade||12)-Number(b.grade||12)||(a.unit||"").localeCompare(b.unit||""));
+<div class="progress-line" style="margin-top:8px"><span>${tr("weak")}: ${weak}</span><span>${all.length-complete} ${tr("pending")}</span></div>
+</div>`;
+
+let grade=$("gradeFilter").value;
+let search=$("lessonSearch").value.toLowerCase().trim();
+
+let filtered=all.filter(l=>
+(grade==="all"||String(l.grade||"12")===grade)&&
+`${l.name} ${l.unit||""} ${l.topic||""}`.toLowerCase().includes(search)
+);
+
+let list=$("lessonList");
+list.innerHTML="";
+
+if(!filtered.length){
+list.innerHTML=`<div class="empty">${tr("noLessons")}</div>`;
+return;
+}
+
+filtered.sort((a,b)=>
+Number(a.grade||12)-Number(b.grade||12)||
+(a.unit||"").localeCompare(b.unit||"")
+);
+
 filtered.forEach(l=>{
 if(!l.work)l.work={theory:false,mcq:false,essay:false,practical:false};
-let card=document.createElement("div");card.className="topic-card";
-let head=document.createElement("div");head.className="topic-head";
-let info=document.createElement("div");info.style.minWidth="0";
-let title=document.createElement("div");title.className="topic-name";title.textContent=l.name;
-let meta=document.createElement("div");meta.className="topic-meta";
+
+let card=document.createElement("div");
+card.className="topic-card";
+
+let head=document.createElement("div");
+head.className="topic-head";
+
+let info=document.createElement("div");
+info.style.minWidth="0";
+
+let title=document.createElement("div");
+title.className="topic-name";
+title.textContent=l.name;
+
+let meta=document.createElement("div");
+meta.className="topic-meta";
 meta.textContent=`${l.grade||"12"} ශ්‍රේණිය · ${l.unit||"ඒකකයක් නැත"}${l.topic?" · "+l.topic:""}${l.note?" · "+l.note:""}`;
-info.append(title,meta);head.append(info);card.append(head);
-let tags=document.createElement("div");tags.className="badge-line";
-tags.innerHTML=`<span class="tag">${topicPercent(l)}% ${tr("progress")}</span>${l.weak?`<span class="tag weak">${tr("weak")}</span>`:""}`;
+
+info.append(title,meta);
+head.append(info);
+card.append(head);
+
+let tags=document.createElement("div");
+tags.className="badge-line";
+tags.innerHTML=`
+<span class="tag">${topicPercent(l)}% ${tr("progress")}</span>
+${l.weak?`<span class="tag weak">${tr("weak")}</span>`:""}
+`;
 card.append(tags);
-let checks=document.createElement("div");checks.className="check-grid";
+
+let checks=document.createElement("div");
+checks.className="check-grid";
+
 [["theory","Theory"],["mcq","MCQ"],["essay","Essay"],["practical","Practical"]].forEach(([key,label])=>{
-let wrap=document.createElement("label");wrap.className="check-item";
-let cb=document.createElement("input");cb.type="checkbox";cb.checked=!!l.work[key];
+let wrap=document.createElement("label");
+wrap.className="check-item";
+
+let cb=document.createElement("input");
+cb.type="checkbox";
+cb.checked=!!l.work[key];
 cb.onchange=()=>changeWork(l.id,key,cb.checked);
-let text=document.createElement("span");text.textContent=label;
-wrap.append(cb,text);checks.append(wrap);
+
+let text=document.createElement("span");
+text.textContent=label;
+
+wrap.append(cb,text);
+checks.append(wrap);
 });
+
 card.append(checks);
-let actions=document.createElement("div");actions.className="topic-actions";
-let weakBtn=document.createElement("button");weakBtn.className="action secondary small-btn";weakBtn.textContent=l.weak?tr("unweak"):tr("markWeak");weakBtn.onclick=()=>{l.weak=!l.weak;save(KEYS.lessons,lessons);render()};
-let edit=document.createElement("button");edit.className="action secondary small-btn";edit.textContent=tr("edit");edit.onclick=()=>editLesson(l.id);
-let del=document.createElement("button");del.className="action danger small-btn";del.textContent=tr("del");del.onclick=()=>{if(confirm(tr("confirm"))){lessons=lessons.filter(x=>x.id!==l.id);save(KEYS.lessons,lessons);render()}};
-actions.append(weakBtn,edit,del);card.append(actions);list.append(card);
+
+let actions=document.createElement("div");
+actions.className="topic-actions";
+
+let weakBtn=document.createElement("button");
+weakBtn.className="action secondary small-btn";
+weakBtn.textContent=l.weak?tr("unweak"):tr("markWeak");
+weakBtn.onclick=()=>{
+l.weak=!l.weak;
+save(KEYS.lessons,lessons);
+render();
+};
+
+let edit=document.createElement("button");
+edit.className="action secondary small-btn";
+edit.textContent=tr("edit");
+edit.onclick=()=>editLesson(l.id);
+
+let del=document.createElement("button");
+del.className="action danger small-btn";
+del.textContent=tr("del");
+del.onclick=()=>{
+if(confirm(tr("confirm"))){
+lessons=lessons.filter(x=>x.id!==l.id);
+save(KEYS.lessons,lessons);
+render();
+}
+};
+
+actions.append(weakBtn,edit,del);
+card.append(actions);
+list.append(card);
 });
 }
 
 /* WEAK AREAS */
+
 function renderWeak(){
-let list=$("weakList");list.innerHTML="";
+let list=$("weakList");
+list.innerHTML="";
+
 let arr=lessons.filter(l=>l.weak);
-if(!arr.length){list.innerHTML='<div class="empty">දුර්වල ලෙස සලකුණු කළ පාඩම් නැත.</div>';return}
+
+if(!arr.length){
+list.innerHTML='<div class="empty">දුර්වල ලෙස සලකුණු කළ පාඩම් නැත.</div>';
+return;
+}
+
 arr.forEach(l=>{
-let row=document.createElement("div");row.className="list-row";
-let info=document.createElement("div"),name=document.createElement("b"),meta=document.createElement("div");
-name.textContent=l.name;meta.className="stat-label";meta.textContent=`${sn(l.subject)} · ${l.grade||"12"} ශ්‍රේණිය · ${l.unit||""}`;
+let row=document.createElement("div");
+row.className="list-row";
+
+let info=document.createElement("div");
+let name=document.createElement("b");
+let meta=document.createElement("div");
+
+name.textContent=l.name;
+meta.className="stat-label";
+meta.textContent=`${sn(l.subject)} · ${l.grade||"12"} ශ්‍රේණිය · ${l.unit||""}`;
+
 info.append(name,meta);
-let btn=document.createElement("button");btn.className="action secondary small-btn";btn.textContent=tr("unweak");
-btn.onclick=()=>{l.weak=false;save(KEYS.lessons,lessons);render()};
-row.append(info,btn);list.append(row);
+
+let btn=document.createElement("button");
+btn.className="action secondary small-btn";
+btn.textContent=tr("unweak");
+btn.onclick=()=>{
+l.weak=false;
+save(KEYS.lessons,lessons);
+render();
+};
+
+row.append(info,btn);
+list.append(row);
 });
 }
 
 /* DASHBOARD AND REPORTS */
+
 function renderDashboard(){
 $("dashboardSubjects").innerHTML="";
+
 Object.keys(SUBJECTS).forEach(s=>{
-let arr=subjectLessons(s),p=subjectPercent(s),card=document.createElement("div");
-card.className="subject";card.innerHTML=`<div class="subject-icon">${SUBJECTS[s].icon}</div><h3>${sn(s)}</h3>
-<p>${arr.length} ${tr("total")}</p><div class="progress"><div style="width:${p}%"></div></div>
-<div class="progress-line"><span>${tr("progress")}</span><b>${p}%</b></div>`;
-card.onclick=()=>{selectedSubject=s;showPage("subjects")};card.style.cursor="pointer";
+let arr=subjectLessons(s);
+let p=subjectPercent(s);
+let card=document.createElement("div");
+
+card.className="subject";
+card.innerHTML=`
+<div class="subject-icon">${SUBJECTS[s].icon}</div>
+<h3>${sn(s)}</h3>
+<p>${arr.length} ${tr("total")}</p>
+<div class="progress"><div style="width:${p}%"></div></div>
+<div class="progress-line"><span>${tr("progress")}</span><b>${p}%</b></div>
+`;
+
+card.onclick=()=>{
+selectedSubject=s;
+showPage("subjects");
+};
+card.style.cursor="pointer";
 $("dashboardSubjects").append(card);
 });
-let done=tasks.filter(t=>t.done);$("completedCount").textContent=done.length;
-let mins=done.filter(t=>t.date===today()).reduce((n,t)=>n+Number(t.duration||0),0);
+
+let done=tasks.filter(t=>t.done);
+$("completedCount").textContent=done.length;
+
+let mins=done.filter(t=>t.date===today())
+.reduce((n,t)=>n+Number(t.duration||0),0);
+
 $("studyHours").textContent=(mins/60).toFixed(1)+" h";
-let avg=results.length?Math.round(results.reduce((n,r)=>n+r.percent,0)/results.length):null;
+
+let avg=results.length
+?Math.round(results.reduce((n,r)=>{
+let total=Number(r.total)||0;
+return n+(total>0?(Number(r.score)||0)/total*100:Number(r.percent)||0);
+},0)/results.length)
+:null;
+
 $("mcqAverage").textContent=avg===null?"--%":avg+"%";
 $("batchValue").textContent=batch;
+
+/* DASHBOARD MCQ CHART */
+renderMcqCharts();
 }
+
 function renderReports(){
-let area=$("reportContent");area.innerHTML="";
+let area=$("reportContent");
+area.innerHTML="";
+
 Object.keys(SUBJECTS).forEach(s=>{
-let arr=subjectLessons(s),p=subjectPercent(s);
+let arr=subjectLessons(s);
+let p=subjectPercent(s);
 let done=arr.filter(l=>topicPercent(l)===100).length;
-let card=document.createElement("div");card.className="subject";card.style.marginBottom="12px";
-card.innerHTML=`<h3>${SUBJECTS[s].icon} ${sn(s)}</h3>
+
+let card=document.createElement("div");
+card.className="subject";
+card.style.marginBottom="12px";
+
+card.innerHTML=`
+<h3>${SUBJECTS[s].icon} ${sn(s)}</h3>
 <div class="progress-line"><span>${tr("progress")}</span><b>${p}%</b></div>
 <div class="progress"><div style="width:${p}%"></div></div>
 <div class="progress-line"><span>${tr("completed")}: ${done}/${arr.length}</span><span>${tr("weak")}: ${arr.filter(l=>l.weak).length}</span></div>
-<div class="progress-line" style="margin-top:8px"><span>12 ශ්‍රේණිය: ${arr.filter(l=>l.grade==="12").length}</span><span>13 ශ්‍රේණිය: ${arr.filter(l=>l.grade==="13").length}</span></div>`;
+<div class="progress-line" style="margin-top:8px"><span>12 ශ්‍රේණිය: ${arr.filter(l=>l.grade==="12").length}</span><span>13 ශ්‍රේණිය: ${arr.filter(l=>l.grade==="13").length}</span></div>
+`;
+
 area.append(card);
 });
 }
+
 function render(){
-renderDashboard();renderTasks();renderSubjects();renderMCQ();renderWeak();renderReports();
+renderDashboard();
+renderTasks();
+renderSubjects();
+renderMCQ();
+renderWeak();
+renderReports();
 }
 
-/* BACKUP: V1 DATA IS RETAINED */
+/* BACKUP AND RESTORE - ORIGINAL STORAGE KEYS RETAINED */
+
 $("exportData").onclick=()=>{
-let data={app:"AL Study Command Center",version:2,exportedAt:new Date().toISOString(),tasks,results,lessons,batch,lang};
+let data={
+app:"AL Study Command Center",
+version:3,
+exportedAt:new Date().toISOString(),
+tasks,results,lessons,batch,lang
+};
+
 let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
-let url=URL.createObjectURL(blob),a=document.createElement("a");
-a.href=url;a.download="AL-Study-Command-Center-Backup.json";a.click();
+let url=URL.createObjectURL(blob);
+let a=document.createElement("a");
+
+a.href=url;
+a.download="AL-Study-Command-Center-Backup.json";
+a.click();
+
 setTimeout(()=>URL.revokeObjectURL(url),1500);
 };
+
 $("importButton").onclick=()=>$("importFile").click();
+
 $("importFile").onchange=async e=>{
-let file=e.target.files[0];if(!file)return;
+let file=e.target.files[0];
+if(!file)return;
+
 try{
 let data=JSON.parse(await file.text());
-if(!data||!Array.isArray(data.tasks)||!Array.isArray(data.results)||!Array.isArray(data.lessons))throw Error("invalid");
+
+if(!data||!Array.isArray(data.tasks)||!Array.isArray(data.results)||!Array.isArray(data.lessons)){
+throw Error("invalid");
+}
+
 if(!confirm("දැනට ඇති දත්ත වෙනුවට Backup දත්ත ඇතුළත් කරන්නද?"))return;
+
 let newBatch=String(data.batch||"2027");
 if(!["2027","2028","2029","2030","2031"].includes(newBatch))newBatch="2027";
-if(!save(KEYS.tasks,data.tasks)||!save(KEYS.results,data.results)||!save(KEYS.lessons,data.lessons))throw Error("storage");
-tasks=data.tasks;results=data.results;lessons=data.lessons;batch=newBatch;
+
+if(!save(KEYS.tasks,data.tasks)||
+!save(KEYS.results,data.results)||
+!save(KEYS.lessons,data.lessons)){
+throw Error("storage");
+}
+
+tasks=data.tasks;
+results=data.results;
+lessons=data.lessons;
+batch=newBatch;
+
 lang=["si","en"].includes(data.lang)?data.lang:lang;
-save(KEYS.batch,batch);save(KEYS.lang,lang);
-$("batchSelect").value=batch;$("settingsBatch").value=batch;
+
+save(KEYS.batch,batch);
+save(KEYS.lang,lang);
+
+$("batchSelect").value=batch;
+$("settingsBatch").value=batch;
 $("langBtn").textContent=lang==="si"?"EN":"සිං";
-render();alert("Backup සාර්ථකව ලබාගත්තා.");
-}catch(err){alert("Backup ගොනුව නිවැරදි නැත හෝ සුරැකීමට නොහැකි විය.");}
-finally{e.target.value=""}
+
+render();
+alert("Backup සාර්ථකව ලබාගත්තා.");
+
+}catch(err){
+alert("Backup ගොනුව නිවැරදි නැත හෝ සුරැකීමට නොහැකි විය.");
+}finally{
+e.target.value="";
+}
 };
 
 $("batchValue").textContent=batch;
 $("langBtn").textContent=lang==="si"?"EN":"සිං";
+
 render();
 </script>
 </body>
