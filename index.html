@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102b27">
+<title>A/L Study Command Center</title>
+
+<style>
+:root {
+  --bg:#0b1514;
+  --panel:#122320;
+  --panel2:#192e29;
+  --border:#29423b;
+  --green:#36c995;
+  --text:#f0f7f3;
+  --muted:#9aafa6;
+  --gold:#e5bd68;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,"Noto Sans Sinhala",sans-serif;
+}
+button,select{font:inherit}
+button{cursor:pointer}
+.app{min-height:100vh;display:flex}
+.sidebar{
+  width:250px;
+  background:#10221f;
+  border-right:1px solid var(--border);
+  padding:22px 15px;
+  position:fixed;
+  inset:0 auto 0 0;
+  overflow-y:auto;
+  z-index:5;
+}
+.brand{
+  padding:8px 10px 25px;
+  border-bottom:1px solid var(--border);
+}
+.brand h2{
+  margin:0;
+  color:var(--green);
+  font-size:20px;
+}
+.brand small{color:var(--muted)}
+.nav-title{
+  color:var(--muted);
+  font-size:11px;
+  margin:25px 10px 10px;
+  letter-spacing:1px;
+}
+.nav-btn{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  width:100%;
+  border:0;
+  background:transparent;
+  color:#c1d1ca;
+  padding:13px 12px;
+  border-radius:10px;
+  text-align:left;
+  margin:3px 0;
+}
+.nav-btn:hover,.nav-btn.active{
+  background:#1c3a32;
+  color:var(--green);
+}
+.main{
+  width:calc(100% - 250px);
+  margin-left:250px;
+  padding:25px;
+  max-width:1600px;
+}
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
+  margin-bottom:25px;
+}
+.top-actions{display:flex;gap:9px;align-items:center}
+select,.control{
+  background:var(--panel);
+  border:1px solid var(--border);
+  color:var(--text);
+  padding:10px 13px;
+  border-radius:9px;
+}
+.page-title{font-size:25px;margin:0 0 7px}
+.subtitle{color:var(--muted);font-size:13px}
+.card{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:20px;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:15px;
+  margin-bottom:20px;
+}
+.stat-label{font-size:13px;color:var(--muted)}
+.stat-value{font-size:27px;font-weight:bold;margin:12px 0}
+.stat-note{font-size:12px;color:var(--green)}
+.section-title{
+  font-size:17px;
+  margin:25px 0 14px;
+}
+.subject-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:15px;
+}
+.subject{
+  background:var(--panel2);
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:18px;
+}
+.subject-icon{font-size:26px}
+.subject h3{margin:12px 0 6px;font-size:17px}
+.subject p{font-size:12px;color:var(--muted)}
+.progress{
+  background:#294139;
+  height:7px;
+  border-radius:10px;
+  overflow:hidden;
+  margin:12px 0;
+}
+.progress div{
+  height:100%;
+  background:var(--green);
+  width:0%;
+}
+.panel-grid{
+  display:grid;
+  grid-template-columns:1.5fr 1fr;
+  gap:15px;
+}
+.action{
+  background:#1c4035;
+  color:var(--green);
+  border:1px solid #315c4c;
+  padding:10px 14px;
+  border-radius:9px;
+}
+.action:hover{background:#285444}
+.page{display:none}
+.page.active{display:block}
+.list-row{
+  padding:13px 0;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+}
+.empty{
+  text-align:center;
+  padding:35px 10px;
+  color:var(--muted);
+}
+.mobile-menu{display:none}
+footer{
+  margin-top:35px;
+  padding:18px 0;
+  border-top:1px solid var(--border);
+  color:var(--muted);
+  font-size:11px;
+  text-align:center;
+}
+@media(max-width:1000px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .subject-grid{grid-template-columns:1fr}
+}
+@media(max-width:700px){
+  .sidebar{
+    transform:translateX(-100%);
+    transition:.25s;
+  }
+  .sidebar.open{transform:translateX(0)}
+  .main{
+    margin:0;
+    width:100%;
+    padding:16px;
+  }
+  .mobile-menu{display:block}
+  .panel-grid{grid-template-columns:1fr}
+  .page-title{font-size:21px}
+  .grid{gap:9px}
+  .card{padding:14px}
+  .stat-value{font-size:22px}
+  .topbar{align-items:flex-start}
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <h2>◈ A/L COMMAND</h2>
+    <small>STUDY CENTER</small>
+  </div>
+
+  <div class="nav-title" data-i="overview">ප්‍රධාන මෙනුව</div>
+
+  <button class="nav-btn active" data-page="dashboard">◈ <span data-i="dashboard">Dashboard</span></button>
+  <button class="nav-btn" data-page="planner">▦ <span data-i="planner">Study Planner</span></button>
+  <button class="nav-btn" data-page="subjects">◉ <span data-i="subjects">Subjects</span></button>
+
+  <div class="nav-title" data-i="performance">කාර්යසාධනය</div>
+  <button class="nav-btn" data-page="mcq">✎ <span data-i="mcq">MCQ Tracker</span></button>
+  <button class="nav-btn" data-page="weak">⌁ <span data-i="weak">Weak Areas</span></button>
+  <button class="nav-btn" data-page="reports">▥ <span data-i="reports">Reports</span></button>
+
+  <div class="nav-title" data-i="resources">ඉගෙනුම් සම්පත්</div>
+  <button class="nav-btn" data-page="library">▤ <span data-i="library">NIE Library</span></button>
+  <button class="nav-btn" data-page="settings">⚙ <span data-i="settings">Settings</span></button>
+</aside>
+
+<main class="main">
+
+  <header class="topbar">
+    <div style="display:flex;gap:12px;align-items:center">
+      <button class="action mobile-menu" id="menuBtn">☰</button>
+      <div>
+        <h1 class="page-title" id="pageTitle">ආයුබෝවන්!</h1>
+        <div class="subtitle" id="pageSub">ඔබගේ අධ්‍යයන මධ්‍යස්ථානයට සාදරයෙන් පිළිගනිමු.</div>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <select id="batchSelect" aria-label="A/L Batch">
+        <option value="2027">2027 A/L</option>
+        <option value="2028">2028 A/L</option>
+        <option value="2029">2029 A/L</option>
+        <option value="2030">2030 A/L</option>
+        <option value="2031">2031 A/L</option>
+      </select>
+      <button class="action" id="langBtn">EN</button>
+    </div>
+  </header>
+
+  <section class="page active" id="dashboard">
+    <div class="grid">
+      <div class="card">
+        <div class="stat-label" data-i="studytime">අධ්‍යයන පැය</div>
+        <div class="stat-value">0.0 h</div>
+        <div class="stat-note" data-i="today">අද</div>
+      </div>
+      <div class="card">
+        <div class="stat-label" data-i="completed">සම්පූර්ණ කළ වැඩ</div>
+        <div class="stat-value">0</div>
+        <div class="stat-note" data-i="tasks">අද දින</div>
+      </div>
+      <div class="card">
+        <div class="stat-label" data-i="mcqaverage">MCQ සාමාන්‍යය</div>
+        <div class="stat-value">--%</div>
+        <div class="stat-note" data-i="performance">ප්‍රතිඵල</div>
+      </div>
+      <div class="card">
+        <div class="stat-label" data-i="batch">ඔබගේ කණ්ඩායම</div>
+        <div class="stat-value" id="batchValue">2027</div>
+        <div class="stat-note">G.C.E. A/L</div>
+      </div>
+    </div>
+
+    <h2 class="section-title" data-i="subjects">විෂයයන්</h2>
+
+    <div class="subject-grid">
+      <div class="subject">
+        <div class="subject-icon">🧬</div>
+        <h3 data-i="biology">ජීව විද්‍යාව</h3>
+        <p data-i="bioDesc">Biology Progress</p>
+        <div class="progress"><div></div></div>
+        <small class="stat-label">0%</small>
+      </div>
+      <div class="subject">
+        <div class="subject-icon">⚗️</div>
+        <h3 data-i="chemistry">රසායන විද්‍යාව</h3>
+        <p data-i="chemDesc">Chemistry Progress</p>
+        <div class="progress"><div></div></div>
+        <small class="stat-label">0%</small>
+      </div>
+      <div class="subject">
+        <div class="subject-icon">⚛️</div>
+        <h3 data-i="physics">භෞතික විද්‍යාව</h3>
+        <p data-i="physDesc">Physics Progress</p>
+        <div class="progress"><div></div></div>
+        <small class="stat-label">0%</small>
+      </div>
+    </div>
+
+    <div class="panel-grid">
+      <div>
+        <h2 class="section-title" data-i="todayplan">අද දින සැලැස්ම</h2>
+        <div class="card" id="todayList">
+          <div class="empty" data-i="noTasks">අදට සැලසුම් කළ වැඩ නැත.</div>
+        </div>
+      </div>
+      <div>
+        <h2 class="section-title" data-i="quick">ඉක්මන් ප්‍රවේශය</h2>
+        <div class="card">
+          <button class="action" onclick="showPage('planner')" style="width:100%;margin-bottom:10px" data-i="addStudy">+ පාඩමක් සැලසුම් කරන්න</button>
+          <button class="action" onclick="showPage('mcq')" style="width:100%;margin-bottom:10px" data-i="addMCQ">+ MCQ ප්‍රතිඵලයක්</button>
+          <button class="action" onclick="showPage('subjects')" style="width:100%" data-i="viewSubjects">විෂයයන් බලන්න</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="planner">
+    <div class="card">
+      <h2 data-i="planner">Study Planner</h2>
+      <p class="subtitle" data-i="plannerDesc">ඔබගේ දෛනික පාඩම් සැලසුම් කරන්න.</p>
+      <div style="display:grid;gap:12px;max-width:500px">
+        <label data-i="subject">විෂයය</label>
+        <select id="taskSubject">
+          <option value="Biology">Biology</option>
+          <option value="Chemistry">Chemistry</option>
+          <option value="Physics">Physics</option>
+        </select>
+        <label data-i="taskName">පාඩම / කාර්යය</label>
+        <input class="control" id="taskName" placeholder="පාඩමේ නම..." />
+        <label data-i="taskDate">දිනය</label>
+        <input class="control" type="date" id="taskDate"/>
+        <label data-i="duration">කාලය (මිනිත්තු)</label>
+        <input class="control" type="number" min="1" id="taskDuration" value="60"/>
+        <button class="action" id="addTask" data-i="saveTask">සැලසුම සුරකින්න</button>
+      </div>
+      <h3 class="section-title" data-i="allTasks">සියලුම සැලසුම්</h3>
+      <div id="taskList"></div>
+    </div>
+  </section>
+
+  <section class="page" id="subjects">
+    <div class="card">
+      <h2 data-i="subjects">විෂය කළමනාකරණය</h2>
+      <p class="subtitle" data-i="subjectInfo">විෂයයන් තුනේම අධ්‍යයන ප්‍රගතිය.</p>
+      <div class="subject-grid" style="margin-top:20px">
+        <div class="subject"><div class="subject-icon">🧬</div><h3>Biology</h3><p data-i="bioDesc">ජීව විද්‍යාව</p></div>
+        <div class="subject"><div class="subject-icon">⚗️</div><h3>Chemistry</h3><p data-i="chemDesc">රසායන විද්‍යාව</p></div>
+        <div class="subject"><div class="subject-icon">⚛️</div><h3>Physics</h3><p data-i="physDesc">භෞතික විද්‍යාව</p></div>
+      </div>
+      <div class="empty" data-i="subjectComing">පාඩම් ඒකක කළමනාකරණය මීළඟ අදියරේදී එකතු වේ.</div>
+    </div>
+  </section>
+
+  <section class="page" id="mcq">
+    <div class="card">
+      <h2 data-i="mcq">MCQ Tracker</h2>
+      <p class="subtitle" data-i="mcqDesc">ඔබගේ MCQ ප්‍රතිඵල සටහන් කරන්න.</p>
+      <div style="display:grid;gap:12px;max-width:500px">
+        <label data-i="subject">විෂයය</label>
+        <select id="mcqSubject">
+          <option value="Biology">Biology</option>
+          <option value="Chemistry">Chemistry</option>
+          <option value="Physics">Physics</option>
+        </select>
+        <label data-i="marks">ලකුණු ලබාගත් ගණන</label>
+        <input class="control" type="number" id="mcqScore" min="0" placeholder="උදා: 35"/>
+        <label data-i="total">මුළු ප්‍රශ්න ගණන</label>
+        <input class="control" type="number" id="mcqTotal" min="1" value="50"/>
+        <button class="action" id="saveMcq" data-i="saveResult">ප්‍රතිඵලය සුරකින්න</button>
+      </div>
+      <h3 class="section-title" data-i="history">ප්‍රතිඵල ඉතිහාසය</h3>
+      <div id="mcqList"></div>
+    </div>
+  </section>
+
+  <section class="page" id="weak">
+    <div class="card">
+      <h2 data-i="weak">Weak Areas</h2>
+      <div class="empty" data-i="weakComing">දුර්වල පාඩම් හඳුනාගැනීමේ පද්ධතිය මීළඟ අදියරේදී එක්වේ.</div>
+    </div>
+  </section>
+
+  <section class="page" id="reports">
+    <div class="card">
+      <h2 data-i="reports">Progress Reports</h2>
+      <div class="empty" data-i="reportsComing">විස්තරාත්මක වාර්තා මීළඟ අදියරේදී එක්වේ.</div>
+    </div>
+  </section>
+
+  <section class="page" id="library">
+    <div class="card">
+      <h2 data-i="library">NIE Resource Library</h2>
+      <p class="subtitle" data-i="libraryDesc">නිල විෂය නිර්දේශයට අනුකූල අධ්‍යයන සම්පත්.</p>
+      <div class="list-row"><b>Biology</b><span class="stat-label">Grade 12 / 13</span></div>
+      <div class="list-row"><b>Chemistry</b><span class="stat-label">Grade 12 / 13</span></div>
+      <div class="list-row"><b>Physics</b><span class="stat-label">Grade 12 / 13</span></div>
+      <p class="subtitle" data-i="libraryComing">නිවැරදි NIE පාඩම් ඒකක සහ අන්තර්ගතය පසුව එකතු වේ.</p>
+    </div>
+  </section>
+
+  <section class="page" id="settings">
+    <div class="card">
+      <h2 data-i="settings">Settings</h2>
+      <p class="subtitle" data-i="settingsDesc">ඔබගේ අධ්‍යයන ගිණුමේ මූලික සැකසුම්.</p>
+      <div style="display:grid;gap:14px;max-width:450px">
+        <label data-i="batch">A/L කණ්ඩායම</label>
+        <select id="settingsBatch">
+          <option value="2027">2027</option>
+          <option value="2028">2028</option>
+          <option value="2029">2029</option>
+          <option value="2030">2030</option>
+          <option value="2031">2031</option>
+        </select>
+        <button class="action" id="saveSettings" data-i="saveSettings">සැකසුම් සුරකින්න</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    A/L STUDY COMMAND CENTER · FOUNDATION V1<br>
+    Independent student productivity tool
+  </footer>
+
+</main>
+</div>
+
+<script>
+const translations = {
+si:{
+overview:"ප්‍රධාන මෙනුව",dashboard:"Dashboard",
+planner:"Study Planner",subjects:"විෂයයන්",
+performance:"කාර්යසාධනය",mcq:"MCQ Tracker",
+weak:"දුර්වල පාඩම්",reports:"ප්‍රගති වාර්තා",
+resources:"අධ්‍යයන සම්පත්",library:"NIE පුස්තකාලය",
+settings:"සැකසුම්",studytime:"අධ්‍යයන පැය",
+today:"අද",completed:"සම්පූර්ණ කළ වැඩ",
+tasks:"අද දින",mcqaverage:"MCQ සාමාන්‍යය",
+performance:"ප්‍රතිඵල",batch:"ඔබගේ කණ්ඩායම",
+biology:"ජීව විද්‍යාව",chemistry:"රසායන විද්‍යාව",
+physics:"භෞතික විද්‍යාව",bioDesc:"Biology ප්‍රගතිය",
+chemDesc:"Chemistry ප්‍රගතිය",physDesc:"Physics ප්‍රගතිය",
+todayplan:"අද දින සැලැස්ම",noTasks:"අදට සැලසුම් කළ වැඩ නැත.",
+quick:"ඉක්මන් ප්‍රවේශය",addStudy:"+ පාඩමක් සැලසුම් කරන්න",
+addMCQ:"+ MCQ ප්‍රතිඵලයක්",viewSubjects:"විෂයයන් බලන්න",
+plannerDesc:"ඔබගේ දෛනික පාඩම් සැලසුම් කරන්න.",
+subject:"විෂයය",taskName:"පාඩම / කාර්යය",
+taskDate:"දිනය",duration:"කාලය (මිනිත්තු)",
+saveTask:"සැලසුම සුරකින්න",allTasks:"සියලුම සැලසුම්",
+subjectInfo:"විෂයයන් තුනේම අධ්‍යයන ප්‍රගතිය.",
+subjectComing:"පාඩම් ඒකක කළමනාකරණය මීළඟ අදියරේදී එකතු වේ.",
+mcqDesc:"ඔබගේ MCQ ප්‍රතිඵල සටහන් කරන්න.",
+marks:"ලකුණු ලබාගත් ගණන",total:"මුළු ප්‍රශ්න ගණන",
+saveResult:"ප්‍රතිඵලය සුරකින්න",history:"ප්‍රතිඵල ඉතිහාසය",
+weakComing:"දුර්වල පාඩම් හඳුනාගැනීමේ පද්ධතිය මීළඟ අදියරේදී එක්වේ.",
+reportsComing:"විස්තරාත්මක වාර්තා මීළඟ අදියරේදී එක්වේ.",
+libraryDesc:"නිල විෂය නිර්දේශයට අනුකූල අධ්‍යයන සම්පත්.",
+libraryComing:"නිවැරදි NIE පාඩම් ඒකක සහ අන්තර්ගතය පසුව එකතු වේ.",
+settingsDesc:"ඔබගේ අධ්‍යයන සැකසුම්.",
+saveSettings:"සැකසුම් සුරකින්න"
+},
+en:{
+overview:"MAIN MENU",dashboard:"Dashboard",
+planner:"Study Planner",subjects:"Subjects",
+performance:"PERFORMANCE",mcq:"MCQ Tracker",
+weak:"Weak Areas",reports:"Progress Reports",
+resources:"RESOURCES",library:"NIE Library",
+settings:"Settings",studytime:"Study Hours",
+today:"Today",completed:"Completed Tasks",tasks:"Today",
+mcqaverage:"MCQ Average",performance:"Performance",
+batch:"Your Batch",biology:"Biology",
+chemistry:"Chemistry",physics:"Physics",
+bioDesc:"Biology Progress",chemDesc:"Chemistry Progress",
+physDesc:"Physics Progress",todayplan:"Today's Plan",
+noTasks:"No tasks planned for today.",
+quick:"Quick Access",addStudy:"+ Add Study Task",
+addMCQ:"+ Add MCQ Result",viewSubjects:"View Subjects",
+plannerDesc:"Plan your daily study sessions.",
+subject:"Subject",taskName:"Lesson / Task",
+taskDate:"Date",duration:"Duration (minutes)",
+saveTask:"Save Plan",allTasks:"All Plans",
+subjectInfo:"Track all three subjects.",
+subjectComing:"Lesson management will be added in the next phase.",
+mcqDesc:"Record your MCQ results.",
+marks:"Marks obtained",total:"Total questions",
+saveResult:"Save Result",history:"Result History",
+weakComing:"Weak area detection will be added in the next phase.",
+reportsComing:"Detailed reports will be added in the next phase.",
+libraryDesc:"Learning resources aligned with the official syllabus.",
+libraryComing:"NIE lesson units and content will be added later.",
+settingsDesc:"Manage your study settings.",
+saveSettings:"Save Settings"
+}
+};
+
+const titles={
+dashboard:["ආයුබෝවන්!","ඔබගේ අධ්‍යයන මධ්‍යස්ථානය"],
+planner:["Study Planner","ඔබගේ දෛනික සැලැස්ම"],
+subjects:["විෂය කළමනාකරණය","විෂයයන් තුන"],
+mcq:["MCQ Tracker","ප්‍රතිඵල සටහන් කිරීම"],
+weak:["දුර්වල පාඩම්","ඔබගේ අවධානය යොමු කළ යුතු කොටස්"],
+reports:["ප්‍රගති වාර්තා","ඔබගේ අධ්‍යයන ප්‍රගතිය"],
+library:["NIE Library","විෂය සම්පත්"],
+settings:["සැකසුම්","App Settings"]
+};
+
+let lang=localStorage.getItem("asc_lang")||"si";
+let currentPage="dashboard";
+
+function getData(key, fallback){
+ try{
+  const value=JSON.parse(localStorage.getItem(key));
+  return value===null?fallback:value;
+ }catch(e){return fallback}
+}
+function saveData(key,value){
+ localStorage.setItem(key,JSON.stringify(value));
+}
+
+let tasks=getData("asc_tasks",[]);
+let results=getData("asc_mcq",[]);
+
+function translate(){
+ document.documentElement.lang=lang;
+ document.querySelectorAll("[data-i]").forEach(el=>{
+  const key=el.dataset.i;
+  if(translations[lang][key]) el.textContent=translations[lang][key];
+ });
+ document.getElementById("langBtn").textContent=lang==="si"?"EN":"සිං";
+ const t=titles[currentPage];
+ document.getElementById("pageTitle").textContent=
+ lang==="si"?t[0]:({
+ dashboard:"Welcome!",
+ planner:"Study Planner",subjects:"Subjects",
+ mcq:"MCQ Tracker",weak:"Weak Areas",
+ reports:"Progress Reports",library:"NIE Library",
+ settings:"Settings"
+ }[currentPage]);
+ document.getElementById("pageSub").textContent=
+ lang==="si"?t[1]:({
+ dashboard:"Welcome to your study workspace.",
+ planner:"Manage your daily study sessions.",
+ subjects:"Manage your A/L subjects.",
+ mcq:"Record your examination results.",
+ weak:"Identify topics needing attention.",
+ reports:"Review your learning progress.",
+ library:"Study resources and syllabus.",
+ settings:"Personalize your workspace."
+ }[currentPage]);
+}
+
+function showPage(id){
+ currentPage=id;
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.querySelectorAll(".nav-btn").forEach(b=>b.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelector(`[data-page="${id}"]`).classList.add("active");
+ document.getElementById("sidebar").classList.remove("open");
+ translate();
+ render();
+ window.scrollTo(0,0);
+}
+
+document.querySelectorAll(".nav-btn").forEach(btn=>{
+ btn.addEventListener("click",()=>showPage(btn.dataset.page));
+});
+
+document.getElementById("menuBtn").onclick=()=>{
+ document.getElementById("sidebar").classList.toggle("open");
+};
+
+document.getElementById("langBtn").onclick=()=>{
+ lang=lang==="si"?"en":"si";
+ localStorage.setItem("asc_lang",lang);
+ translate();
+};
+
+const batchSelect=document.getElementById("batchSelect");
+const settingsBatch=document.getElementById("settingsBatch");
+
+let batch=getData("asc_batch","2027");
+batchSelect.value=batch;
+settingsBatch.value=batch;
+document.getElementById("batchValue").textContent=batch;
+
+batchSelect.onchange=()=>{
+ batch=batchSelect.value;
+ settingsBatch.value=batch;
+ document.getElementById("batchValue").textContent=batch;
+ saveData("asc_batch",batch);
+};
+
+document.getElementById("saveSettings").onclick=()=>{
+ batch=settingsBatch.value;
+ batchSelect.value=batch;
+ document.getElementById("batchValue").textContent=batch;
+ saveData("asc_batch",batch);
+ alert(lang==="si"?"සැකසුම් සුරකින ලදී.":"Settings saved.");
+};
+
+document.getElementById("taskDate").value=
+new Date().toISOString().slice(0,10);
+
+document.getElementById("addTask").onclick=()=>{
+ const name=document.getElementById("taskName").value.trim();
+ const subject=document.getElementById("taskSubject").value;
+ const date=document.getElementById("taskDate").value;
+ const duration=Number(document.getElementById("taskDuration").value);
+
+ if(!name||!date||!duration||duration<1){
+  alert("කරුණාකර සියලු තොරතුරු නිවැරදිව ඇතුළත් කරන්න.");
+  return;
+ }
+
+ tasks.push({
+  id:Date.now(),name,subject,date,duration,done:false
+ });
+ saveData("asc_tasks",tasks);
+ document.getElementById("taskName").value="";
+ render();
+ alert(lang==="si"?"සැලැස්ම සුරකින ලදී.":"Plan saved.");
+};
+
+document.getElementById("saveMcq").onclick=()=>{
+ const subject=document.getElementById("mcqSubject").value;
+ const score=Number(document.getElementById("mcqScore").value);
+ const total=Number(document.getElementById("mcqTotal").value);
+
+ if(!Number.isInteger(score)||!Number.isInteger(total)||
+ total<1||score<0||score>total){
+  alert("කරුණාකර නිවැරදි ලකුණු ඇතුළත් කරන්න.");
+  return;
+ }
+ results.push({
+  id:Date.now(),subject,score,total,
+  percent:Math.round(score/total*100),
+  date:new Date().toLocaleDateString()
+ });
+ saveData("asc_mcq",results);
+ document.getElementById("mcqScore").value="";
+ render();
+ alert(lang==="si"?"ප්‍රතිඵලය සුරකින ලදී.":"Result saved.");
+};
+
+function render(){
+ const list=document.getElementById("taskList");
+ const todayList=document.getElementById("todayList");
+ const today=new Date().toISOString().slice(0,10);
+
+ list.innerHTML="";
+ todayList.innerHTML="";
+
+ if(!tasks.length){
+  list.innerHTML='<div class="empty">No study plans yet.</div>';
+  todayList.innerHTML='<div class="empty">No tasks planned for today.</div>';
+ }else{
+  tasks.slice().sort((a,b)=>a.date.localeCompare(b.date)).forEach(task=>{
+   const row=document.createElement("div");
+   row.className="list-row";
+   const info=document.createElement("div");
+   const name=document.createElement("b");
+   name.textContent=task.name;
+   const detail=document.createElement("div");
+   detail.className="stat-label";
+   detail.textContent=`${task.subject} · ${task.date} · ${task.duration} min`;
+   info.append(name,detail);
+   const action=document.createElement("button");
+   action.className="action";
+   action.textContent=task.done?"✓":"○";
+   action.onclick=()=>{
+    task.done=!task.done;
+    saveData("asc_tasks",tasks);
+    render();
+   };
+   row.append(info,action);
+   list.append(row);
+   if(task.date===today){
+    todayList.append(row.cloneNode(true));
+   }
+  });
+  if(!todayList.children.length)
+   todayList.innerHTML='<div class="empty">No tasks for today.</div>';
+ }
+
+ const mcqList=document.getElementById("mcqList");
+ mcqList.innerHTML="";
+ results.slice().reverse().forEach(r=>{
+  const row=document.createElement("div");
+  row.className="list-row";
+  const info=document.createElement("span");
+  info.textContent=`${r.subject} · ${r.date}`;
+  const score=document.createElement("b");
+  score.textContent=`${r.score}/${r.total} (${r.percent}%)`;
+  row.append(info,score);
+  mcqList.append(row);
+ });
+
+ const avg=results.length?
+ Math.round(results.reduce((s,r)=>s+r.percent,0)/results.length):null;
+ document.querySelector("#dashboard .grid .card:nth-child(3) .stat-value")
+ .textContent=avg===null?"--%":avg+"%";
+
+ const completed=tasks.filter(t=>t.done).length;
+ document.querySelector("#dashboard .grid .card:nth-child(2) .stat-value")
+ .textContent=completed;
+}
+
+translate();
+render();
+</script>
+</body>
+</html>
