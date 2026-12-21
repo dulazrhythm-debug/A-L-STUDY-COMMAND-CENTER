@@ -1,0 +1,11 @@
+
+{
+  "name": "A/L Study Command Center",
+  "short_name": "A/L Command",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#081713",
+  "theme_color": "#0b211c",
+  "description": "Offline A/L study planner for Biology and Mathematics streams"
+}
